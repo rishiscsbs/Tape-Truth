@@ -80,3 +80,24 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.range {
+  appearance: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 20px #ffffffaa;
+}
+.range::-moz-range-thumb {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}

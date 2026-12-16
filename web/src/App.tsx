@@ -4,6 +4,7 @@ import Layout from "./components/Layout";
 import Home from "./pages/Home";
 
 const Analyze = lazy(() => import("./pages/Analyze"));
+const Night = lazy(() => import("./pages/Night"));
 const Result = lazy(() => import("./pages/Result"));
 const Retake = lazy(() => import("./pages/Retake"));
 const Scan = lazy(() => import("./pages/Scan"));
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="scan" element={<Scan />} />
         <Route path="analyze" element={<Analyze />} />
         <Route path="result/:id" element={<Result />} />
+        <Route path="night/:id" element={<Night />} />
         <Route path="retake" element={<Retake />} />
         <Route path="settings" element={<Settings />} />
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { CircleAlert, CircleCheck, ExternalLink, FileDown, LoaderCircle, Save, ScanLine, TriangleAlert } from "lucide-react";
+import { CircleAlert, CircleCheck, ExternalLink, FileDown, LoaderCircle, Moon, Save, ScanLine, TriangleAlert } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { CountUp } from "../components/CountUp";
@@ -107,6 +107,7 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
 
       <motion.div variants={rise} className="grid grid-cols-2 gap-3">
         {fresh && <GlowButton tone="green" className="col-span-2" onClick={() => (toast(t("res.saved")), nav("/records"))}><Save />{t("res.save")}</GlowButton>}
+        {r.visibility_m !== null && <GlowButton tone="blue" className="col-span-2" onClick={() => nav(`/night/${rec.id}`)}><Moon />{t("res.night")}</GlowButton>}
         <GlowButton ghost className="!px-3" onClick={pdf} disabled={saving}>{saving ? <LoaderCircle className="animate-spin" /> : <FileDown />}{t("res.pdf")}</GlowButton>
         <GlowButton ghost className="!px-3" onClick={() => nav("/scan")}><ScanLine />{t("res.again")}</GlowButton>
         <a href={verifyLink(rec.id)} target="_blank" rel="noreferrer" className="btn-ghost col-span-2"><ExternalLink />{t("res.verifyOpen")}</a>

@@ -5,13 +5,12 @@ import * as THREE from "three";
 const BODY_W = 2.5;
 const BODY_H = 2.7;
 const FLOOR = 1.05; // height of the cargo box above the road
-const TAPE = 0.09; // tape width
 const PIECE = 0.25; // length of one red or white block
 
 type Piece = { pos: [number, number, number]; size: [number, number, number]; red: boolean };
 
 /** Red / white blocks around the rear outline and along both sides. */
-function tapePieces(length: number): Piece[] {
+function tapePieces(length: number, TAPE: number): Piece[] {
   const out: Piece[] = [];
   const run = (n: number, at: (i: number) => [number, number, number], size: [number, number, number]) => {
     for (let i = 0; i < n; i++) out.push({ pos: at(i), size, red: i % 2 === 0 });
@@ -30,7 +29,7 @@ function tapePieces(length: number): Piece[] {
 }
 
 /** One instanced mesh per colour, so the whole tape costs two draw calls. */
-function Tape({ pieces, color, glow }: { pieces: Piece[]; color: string; glow: () => number }) {
+function Tape({ pieces, color, base = color, glow }: { pieces: Piece[]; color: string; base?: string; glow: () => number }) {
   const mesh = useRef<THREE.InstancedMesh>(null);
   const mat = useRef<THREE.MeshStandardMaterial>(null);
   useEffect(() => {
@@ -50,17 +49,17 @@ function Tape({ pieces, color, glow }: { pieces: Piece[]; color: string; glow: (
   return (
     <instancedMesh ref={mesh} args={[undefined, undefined, pieces.length]}>
       <boxGeometry />
-      <meshStandardMaterial ref={mat} color={color} emissive={color} emissiveIntensity={0} roughness={0.6} toneMapped={false} />
+      <meshStandardMaterial ref={mat} color={base} emissive={color} emissiveIntensity={0} roughness={0.6} toneMapped={false} />
     </instancedMesh>
   );
 }
 
 /** Low-poly truck seen from behind; the rear face is at z = 0. `glow` is read every frame. */
-export function Truck({ glow, length = 6 }: { glow: () => number; length?: number }) {
+export function Truck({ glow, length = 6, tape = 0.09, night }: { glow: () => number; length?: number; tape?: number; night?: boolean }) {
   const [red, white] = useMemo(() => {
-    const all = tapePieces(length);
+    const all = tapePieces(length, tape);
     return [all.filter((p) => p.red), all.filter((p) => !p.red)];
-  }, [length]);
+  }, [length, tape]);
   return (
     <group>
       <mesh position={[0, FLOOR + BODY_H / 2, -length / 2]}>
@@ -86,8 +85,8 @@ export function Truck({ glow, length = 6 }: { glow: () => number; length?: numbe
         </mesh>
       )))}
       <mesh position={[0, 1.75, -length - 0.9]}><boxGeometry args={[2.3, 2.2, 1.6]} /><meshStandardMaterial color="#7a2a22" /></mesh>
-      <Tape pieces={red} color="#ff2a2a" glow={glow} />
-      <Tape pieces={white} color="#ffffff" glow={glow} />
+      <Tape pieces={red} color="#ff2a2a" base={night ? "#1c0606" : undefined} glow={glow} />
+      <Tape pieces={white} color="#ffffff" base={night ? "#1c1c1c" : undefined} glow={glow} />
     </group>
   );
 }
