@@ -51,6 +51,14 @@ def test_analyze_and_detail(client, scans):
         assert r.status_code == 200 and r.headers["content-type"] == "image/jpeg"
 
 
+def test_result_scores_and_pdf(client, scans):
+    s = scans[0]
+    assert s["confidence"] == "HIGH" and s["visibility_m"] > 60 and s["coverage"]["gaps"] == []
+    r = client.get(f"/api/records/{s['record_id']}/pdf", headers=AUTH)
+    assert r.status_code == 200 and r.content.startswith(b"%PDF")
+    assert r.content.count(b"/Type /Page\n") == 1  # one page
+
+
 def test_list_filters(client, scans):
     def ids(**q):
         return [r["id"] for r in client.get("/api/records", params=q, headers=AUTH).json()]

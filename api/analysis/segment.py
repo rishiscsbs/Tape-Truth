@@ -28,6 +28,7 @@ class Strip:
     saturated_frac: float
     bbox: tuple[int, int, int, int]  # x, y, w, h in px
     mask: np.ndarray = field(repr=False, compare=False)
+    core: np.ndarray | None = field(default=None, repr=False, compare=False)  # pixels scored for RI
 
 
 @dataclass
@@ -152,7 +153,8 @@ def score_strip(mask: np.ndarray, maps: RetroMaps, lin_f: np.ndarray, ppm: float
     hot = mask & (maps.g > cfg.HOTSPOT_RATIO * max(g_med, 1e-6))
     hot_frac = hot.sum() / mask.sum()
     hotspot = bool(hot.any() and hot_frac < cfg.MAX_HOTSPOT_AREA_FRAC)
-    body = mask & ~hot
+    core = cv2.erode(mask.astype(np.uint8), _kernel(2 * cfg.SCORE_INSET_MM, ppm)).astype(bool) & ~hot
+    body = core if core.any() else mask & ~hot
     colour = classify_colour(maps.g_rgb[body], cfg)
     factor = cfg.COLOR_RI_FACTOR.get(colour, 1.0) if cfg.COLOR_NORMALISE_RI else 1.0
     ri_abs = maps.ri[body]
@@ -177,6 +179,7 @@ def score_strip(mask: np.ndarray, maps: RetroMaps, lin_f: np.ndarray, ppm: float
         saturated_frac=sat,
         bbox=(int(xs.min()), int(ys.min()), int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)),
         mask=mask,
+        core=body,
     )
 
 

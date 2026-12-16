@@ -4,14 +4,17 @@ from dataclasses import asdict
 from datetime import date, datetime, time, timedelta
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi import APIRouter, HTTPException, Query, Request, Response
 from fastapi.responses import FileResponse
 from sqlmodel import select
 
 from config import settings
 from deps import RecordDep, SessionDep, verify_url
+from i18n import PDF_STRINGS
 from models import Record, utc_iso
+from pdf import build_pdf
 from routers.analyze import overlay_urls
+from routers.verify import qr_png
 from signing import check_record
 
 router = APIRouter(prefix="/records")
@@ -65,6 +68,7 @@ def record_detail(rec: RecordDep, session: SessionDep, request: Request) -> dict
         "signature": rec.signature,
         "integrity": {**asdict(integrity), "valid": integrity.valid},
         "verify_url": verify_url(request, rec.id),
+        "pdf_url": f"/api/records/{rec.id}/pdf",
         "qr_url": f"/verify/{rec.id}/qr.png",
     }
 
@@ -76,3 +80,14 @@ def record_image(rec: RecordDep, name: Literal["frame_a", "frame_f", "mask", "he
     if not path.is_file():
         raise HTTPException(404, "Image not found")
     return FileResponse(path)
+
+
+@router.get("/{record_id}/pdf")
+def record_pdf(rec: RecordDep, session: SessionDep, request: Request) -> Response:
+    """One-page report (FR-20)."""
+    url = verify_url(request, rec.id)
+    folder = settings.STORAGE_DIR / rec.id
+    images = [(PDF_STRINGS["detected"], folder / "mask.jpg"), (PDF_STRINGS["heatmap"], folder / "heatmap.jpg")]
+    data = build_pdf(rec, images, qr_png(url), check_record(session, rec).valid, url)
+    return Response(data, media_type="application/pdf",
+                    headers={"Content-Disposition": f'inline; filename="tape-truth-{rec.id}.pdf"'})

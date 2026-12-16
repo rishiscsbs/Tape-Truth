@@ -20,7 +20,7 @@ EXPECTED = {
     "fake_glossy": ("FAIL", "possible_counterfeit", True),
     "fake_red_matte": ("FAIL", "possible_counterfeit", True),
     "white_sticker": ("FAIL", "no_tape", False),
-    "tape_with_gaps": ("PASS", "ri_ok", False),
+    "tape_with_gaps": ("FAIL", "coverage_gap", False),
     "two_strips": ("MARGINAL", "ri_marginal", False),
     "exposure_change": ("PASS", "ri_ok", False),
     "beam_falloff": ("PASS", "ri_ok", False),

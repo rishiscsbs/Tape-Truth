@@ -35,12 +35,19 @@ def result_payload(res: AnalysisResult) -> dict:
     """JSON-ready AnalysisResult (TRS §5), without URLs."""
     return {
         "verdict": res.verdict,
+        "confidence": res.confidence,
         "reasons": [{"code": r.code, "message": r.message, "params": r.params} for r in res.reasons],
         "ri_tape": _round(res.ri_tape),
         "ri_p10": _round(res.ri_p10),
         "ri_tape_abs": _round(res.ri_tape_abs),
         "counterfeit": res.counterfeit,
         "tape_colour": res.tape_colour,
+        "visibility_m": None if res.visibility_m is None else round(res.visibility_m),
+        "visibility_indicative": True,  # always label as indicative in the UI
+        "coverage": res.coverage and {
+            "length_m": _round(res.coverage.length_m, 2),
+            "gaps": [{"strip": g.strip, "start_m": _round(g.start_m, 2), "len_m": _round(g.len_m, 2)}
+                     for g in res.coverage.gaps]},
         "pose": res.pose and {"distance_m": _round(res.pose.distance_m, 2), "tilt_deg": _round(res.pose.tilt_deg, 1)},
         "strips": [{"colour": s.colour, "length_mm": _round(s.length_mm, 0), "ri": _round(s.ri),
                     "ri_p10": _round(s.ri_p10), "counterfeit": s.counterfeit, "bbox": list(s.bbox)}
@@ -132,7 +139,7 @@ def analyze_pair(
             device_profile_id=device_profile_id, img_a_path=path_a, img_f_path=path_f,
             img_a_sha256=sha256_hex(data_a), img_f_sha256=sha256_hex(data_f),
             result_json=json.dumps(payload, sort_keys=True), verdict=res.verdict,
-            confidence=payload.get("confidence"), app_version=settings.APP_VERSION,
+            confidence=res.confidence, app_version=settings.APP_VERSION,
             prev_hash=last.record_hash if last else GENESIS, record_hash="", signature="",
         )
         seal(rec, key)

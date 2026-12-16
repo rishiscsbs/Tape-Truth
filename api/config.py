@@ -103,6 +103,7 @@ class Settings(BaseSettings):
     CARD_EXCLUDE_MM: float = 10.0  # grow card polygon before excluding it
     MORPH_OPEN_MM: float = 3.0
     MORPH_CLOSE_MM: float = 5.0
+    SCORE_INSET_MM: float = 6.0  # score only the strip interior; its blurred rim is not tape
     COLOR_SMOOTH_MM: float = 2.0  # smoothing of flash-only colour image
     # Colour mask (TRS §4.4 step 1). Computed on the flash-only image white-balanced
     # by W, so it works at night when Frame A is black. G = brightness vs W.
@@ -113,7 +114,7 @@ class Settings(BaseSettings):
     NEUTRAL_MAX_SPREAD: float = 0.15  # max-min chroma for "white"
     # Grouping of pieces of one strip (e.g. split by gaps)
     MERGE_ANGLE_DEG: float = 15.0
-    MERGE_GAP_MM: float = 150.0
+    MERGE_GAP_MM: float = 400.0  # wider holes count as separate strips, not as gaps
     # Colour-normalised RI: tape colour's expected fraction of white (AIS 090 /
     # ECE 104 class C minimum R_A: white 250, yellow 170, red 60). RI 1.0 then
     # means "as good as new tape of that colour". Verdict uses normalised RI;
@@ -123,6 +124,7 @@ class Settings(BaseSettings):
 
     # --- Coverage (FR-13) ---
     MAX_GAP_MM: float = 50.0
+    COVERAGE_BAND_FRAC: float = 0.5  # central part of the strip width sampled for gaps
 
     # --- Verdict (TRS §4.7, FR-15) — placeholders, set from data ---
     T_FAIL: float = 0.25

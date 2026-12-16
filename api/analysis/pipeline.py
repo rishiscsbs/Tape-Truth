@@ -5,11 +5,14 @@ import numpy as np
 
 from analysis import card
 from analysis import preprocess as pp
+from analysis.confidence import confidence
+from analysis.coverage import Coverage, measure_coverage
 from analysis.pose import Pose, estimate_pose, pose_reasons
 from analysis.retro import retro_maps
 from analysis.segment import Strip, segment
 from analysis.types import Reason
 from analysis.verdict import RETAKE, decide
+from analysis.visibility import visibility_m
 from config import Settings, settings
 
 
@@ -29,6 +32,9 @@ class AnalysisResult:
     ri_p10: float | None = None
     ri_tape_abs: float | None = None  # vs the white reference, for visibility
     counterfeit: bool = False
+    confidence: str | None = None  # None for RETAKE
+    visibility_m: float | None = None  # indicative
+    coverage: Coverage | None = None
     tape_colour: str | None = None
     pose: Pose | None = None
     strips: list[Strip] = field(default_factory=list)
@@ -132,17 +138,25 @@ def analyze(frame_a: np.ndarray, frame_f: np.ndarray, *, focal_px: float | None 
     tape_mask = np.zeros(shape, bool)
     for s in seg.strips:
         tape_mask |= s.mask
-    v = decide(reasons, seg.strips, cfg)
+    if reasons:
+        return _retake(reasons, pose=pose, quality=q)
+    cov = measure_coverage(seg.strips, maps.ri, ppm, cfg)
+    v = decide(reasons, seg.strips, cfg, cov.gaps)
 
-    res = AnalysisResult(verdict=v.verdict, reasons=v.reasons, pose=pose, strips=seg.strips, quality=q,
+    res = AnalysisResult(verdict=v.verdict, reasons=v.reasons, pose=pose, strips=seg.strips, quality=q, coverage=cov,
                          debug=Debug(maps.ri, tape_mask, seg.candidate, h_card))
+    spread = None
     if seg.strips:
         # pooled RI over all strips, each normalised by its own colour factor
-        abs_vals = np.concatenate([maps.ri[s.mask] for s in seg.strips])
-        norm_vals = np.concatenate([maps.ri[s.mask] * (s.ri / max(s.ri_abs, 1e-6)) for s in seg.strips])
+        abs_vals = np.concatenate([maps.ri[s.core] for s in seg.strips])
+        norm_vals = np.concatenate([maps.ri[s.core] * (s.ri / max(s.ri_abs, 1e-6)) for s in seg.strips])
         res.ri_tape = float(np.median(norm_vals))
         res.ri_p10 = float(np.percentile(norm_vals, cfg.RI_PERCENTILE_LOW))
         res.ri_tape_abs = float(np.median(abs_vals))
+        res.visibility_m = visibility_m(res.ri_tape_abs, cfg)
+        p10, p90 = np.percentile(norm_vals, [10, 90])
+        spread = float(p90 / max(p10, 1e-6))
         res.counterfeit = any(s.counterfeit for s in seg.strips)
         res.tape_colour = max(seg.strips, key=lambda s: s.area_mm2).colour
+    res.confidence = confidence(pose, target, spread, cfg=cfg)
     return res
