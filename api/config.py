@@ -31,6 +31,16 @@ class Settings(BaseSettings):
     SIGNING_KEY_B64: str = ""  # Ed25519 private key, base64 (FR-18)
     INSPECTOR_TOKEN: str = ""  # Bearer token for /api/* except health
 
+    # --- Records / uploads (FR-7, FR-17..19) ---
+    PUBLIC_BASE_URL: str = ""  # e.g. https://tape-truth.example; empty = use request host
+    MAX_UPLOAD_MB: float = 20.0  # per image
+    MAX_IMAGE_MP: float = 60.0  # decoded size limit
+    # Indian plates (TN01AB1234, DL1CAB1234) and BH series (22BH1234AA), after
+    # upper-casing and removing spaces / hyphens.
+    PLATE_REGEX: str = r"^(?:[A-Z]{2}\d{1,2}[A-Z]{0,3}\d{4}|\d{2}BH\d{4}[A-Z]{1,2})$"
+    OVERLAY_ALPHA: float = 0.5
+    HEATMAP_MAX_RI: float = 1.0  # RI shown as the hottest colour
+
     # --- Pre-processing (TRS §4.1, FR-8) ---
     MAX_LONG_SIDE_PX: int = 2000  # NFR-1 downscale
     MAX_REPROJ_ERR_PX: float = 3.0  # homography A→F alignment tolerance
@@ -51,7 +61,7 @@ class Settings(BaseSettings):
     DIST_TOL_M: float = 0.3
     MAX_TILT_DEG: float = 15.0
     OBSERVATION_ANGLE_DEG: float = 0.33
-    FOCAL_FRACTION_OF_WIDTH: float = 0.8  # approx focal length if intrinsics unknown
+    FOCAL_FRACTION_OF_WIDTH: float = 0.8  # approx focal / long image side if unknown
     MAX_PAIR_GAP_MS: int = 300  # Frame A → Frame F
     STABLE_HOLD_S: float = 0.5  # in range this long before auto-capture
 

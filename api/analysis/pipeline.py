@@ -41,8 +41,11 @@ def _retake(reasons: list[Reason], **kw) -> AnalysisResult:
 
 
 def analyze(frame_a: np.ndarray, frame_f: np.ndarray, *, focal_px: float | None = None,
-            target_distance_m: float | None = None, cfg: Settings = settings) -> AnalysisResult:
-    """frame_a / frame_f: BGR uint8 (flash off / on). focal_px refers to the input resolution."""
+            target_distance_m: float | None = None, gain_correction: float = 1.0,
+            cfg: Settings = settings) -> AnalysisResult:
+    """frame_a / frame_f: BGR uint8 (flash off / on). focal_px refers to the input resolution.
+
+    gain_correction: per-device RI multiplier (FR-23)."""
     if frame_a.shape != frame_f.shape:
         return _retake([Reason("size_mismatch", "The two photos have different sizes")])
     frame_a, scale = pp.downscale(frame_a, cfg.MAX_LONG_SIDE_PX)
@@ -80,7 +83,7 @@ def analyze(frame_a: np.ndarray, frame_f: np.ndarray, *, focal_px: float | None 
     reasons: list[Reason] = []
 
     # Pose (TRS §4.2)
-    focal = focal_px * scale if focal_px else cfg.FOCAL_FRACTION_OF_WIDTH * shape[1]
+    focal = focal_px * scale if focal_px else cfg.FOCAL_FRACTION_OF_WIDTH * max(shape)
     pose = estimate_pose(mk_f, (shape[1], shape[0]), focal)
     target = target_distance_m or cfg.DEFAULT_TARGET_DISTANCE_M
     reasons += pose_reasons(pose, target, cfg.DIST_TOL_M, cfg.MAX_TILT_DEG)
@@ -108,6 +111,7 @@ def analyze(frame_a: np.ndarray, frame_f: np.ndarray, *, focal_px: float | None 
 
     # Retro-gain (TRS §4.3)
     maps = retro_maps(lin_a, lin_f, w_mask, r_mask)
+    maps.ri *= gain_correction
     q["d_w"], q["g_r"] = maps.d_w, maps.g_r
     if maps.d_w < cfg.MIN_FLASH_SIGNAL:
         reasons.append(Reason("no_flash", "Flash not detected in the second photo", {"d_w": round(maps.d_w, 4)}))

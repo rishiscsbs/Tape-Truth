@@ -77,6 +77,19 @@ def test_downscales_large_input():
     assert r.quality["scale"] == 0.5 and r.verdict == "PASS"
 
 
+def test_portrait_photo_distance_without_known_focal():
+    p = synth("new_tape_dusk", image_size=(1500, 2000))
+    r = analyze(p.frame_a, p.frame_f)
+    assert r.verdict == "PASS", r.reasons
+    assert r.pose.distance_m == pytest.approx(p.truth["card_distance_m"], rel=0.05)
+
+
+def test_gain_correction_scales_ri():
+    p = synth("new_tape_dusk")
+    base, half = analyze(p.frame_a, p.frame_f), analyze(p.frame_a, p.frame_f, gain_correction=0.5)
+    assert half.ri_tape == pytest.approx(base.ri_tape / 2, rel=0.01)
+
+
 def test_blur_threshold_triggers():
     p = synth("new_tape_dusk", motion_blur_px=4.0)
     r = analyze(p.frame_a, p.frame_f, cfg=Settings(MAX_BLUR_SIGMA_PX=1.0))

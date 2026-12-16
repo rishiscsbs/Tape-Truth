@@ -6,6 +6,7 @@ import numpy as np
 
 from analysis import card
 from analysis.types import Reason
+from config import Settings, settings
 
 
 @dataclass(frozen=True)
@@ -43,3 +44,8 @@ def pose_reasons(pose: Pose, target_m: float, tol_m: float, max_tilt_deg: float)
         reasons.append(Reason("tilted", f"Tilted {pose.tilt_deg:.0f}° (max {max_tilt_deg:.0f}°); hold straight",
                               {"tilt_deg": round(pose.tilt_deg, 1), "max_deg": max_tilt_deg}))
     return reasons
+
+
+def matched_distance_m(flash_gap_mm: float, cfg: Settings = settings) -> float:
+    """Capture distance giving the standard observation angle for this phone (TRS §4.6)."""
+    return flash_gap_mm / 1000 / float(np.tan(np.radians(cfg.OBSERVATION_ANGLE_DEG)))

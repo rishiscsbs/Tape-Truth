@@ -155,7 +155,7 @@ def rotation(yaw_deg: float, roll_deg: float, extra: np.ndarray | None = None) -
 
 def intrinsics(case: Case) -> np.ndarray:
     w, h = case.image_size
-    f = settings.FOCAL_FRACTION_OF_WIDTH * w
+    f = settings.FOCAL_FRACTION_OF_WIDTH * max(w, h)
     return np.array([[f, 0, w / 2], [0, f, h / 2], [0, 0, 1]])
 
 
