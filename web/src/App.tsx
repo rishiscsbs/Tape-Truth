@@ -1,20 +1,18 @@
-import { useEffect, useState } from "react";
-import { t } from "./i18n";
+import { lazy } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout";
+import Home from "./pages/Home";
+
+const Settings = lazy(() => import("./pages/Settings"));
 
 export default function App() {
-  const [status, setStatus] = useState(t("health.checking"));
-
-  useEffect(() => {
-    fetch("/api/health")
-      .then((r) => r.json())
-      .then((j) => setStatus(t("health.ok", { version: j.version })))
-      .catch(() => setStatus(t("health.down")));
-  }, []);
-
   return (
-    <main style={{ fontFamily: "system-ui", padding: 16 }}>
-      <h1>{t("app.title")}</h1>
-      <p>{status}</p>
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="settings" element={<Settings />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
   );
 }
