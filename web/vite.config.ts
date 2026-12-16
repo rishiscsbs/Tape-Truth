@@ -11,6 +11,7 @@ const allowedHosts = [".ngrok-free.app", ".ngrok-free.dev", ".trycloudflare.com"
 
 // `--mode phone` serves https with a self-signed certificate (the camera needs https).
 export default defineConfig(({ mode }) => ({
+  cacheDir: `node_modules/.vite-${mode}`, // so `dev` and `dev:phone` can run side by side
   plugins: [
     react(),
     mode === "phone" && basicSsl(),
@@ -27,10 +28,16 @@ export default defineConfig(({ mode }) => ({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,woff2}"],
+        globIgnores: ["**/overpass-{cyrillic,vietnamese}*"],
         navigateFallbackDenylist: [/^\/api/, /^\/verify/],
       },
     }),
   ],
+  // Lazy screens use these; bundling them at startup avoids a reload on first visit.
+  optimizeDeps: {
+    include: ["three", "@react-three/fiber", "@react-three/drei", "@react-three/postprocessing", "recharts", "leaflet", "qrcode.react", "idb"],
+  },
+  build: { chunkSizeWarningLimit: 1000 }, // three.js alone; loaded only by the 3D screens
   server: { host: true, port: 5173, proxy, allowedHosts },
   preview: { host: true, port: 4173, proxy, allowedHosts },
 }));

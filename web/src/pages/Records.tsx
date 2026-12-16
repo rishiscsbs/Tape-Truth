@@ -2,9 +2,11 @@ import { AnimatePresence, motion, useAnimationControls, type PanInfo } from "fra
 import { Check, ClipboardList, FileDown, GitCompareArrows, List, Map as MapIcon, Moon, X } from "lucide-react";
 import { forwardRef, lazy, Suspense, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { PendingScans } from "../components/PendingScans";
 import { Card, Chip, errorText, GlowButton, LoadError, Page, rise, Skeleton, Skeletons, stagger, toast, TONE, VerdictTag, type Tone } from "../components/ui";
 import { formatDate, t, useLang } from "../i18n";
 import { api, downloadPdf, useLoad, type ApiError, type RecordSummary } from "../lib/api";
+import { useQueue } from "../lib/queue";
 
 const RecordsMap = lazy(() => import("../components/RecordsMap"));
 const FILTERS = ["PASS", "MARGINAL", "FAIL"] as const;
@@ -56,7 +58,8 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ r, picking, picke
 export default function Records() {
   useLang();
   const nav = useNavigate();
-  const { data, error, reload } = useLoad(() => api.records({ limit: "500" }), []);
+  const queued = useQueue().length;
+  const { data, error, reload } = useLoad(() => api.records({ limit: "500" }), [queued]); // a synced scan becomes a record
   const [verdict, setVerdict] = useState<(typeof FILTERS)[number] | null>(null);
   const [search, setSearch] = useState("");
   const [map, setMap] = useState(false);
@@ -79,6 +82,7 @@ export default function Records() {
         </>
       )}
     >
+      <PendingScans />
       {error ? <LoadError error={error} retry={reload} /> : !data ? <Skeletons n={5} /> : !data.length ? (
         <Card className="p-8 text-center">
           <ClipboardList size={52} className="mx-auto text-slate-400" />

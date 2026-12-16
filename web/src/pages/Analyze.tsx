@@ -1,10 +1,11 @@
 import { animate, AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { LoadError, Page } from "../components/ui";
+import { LoadError, Page, toast } from "../components/ui";
 import { t, type Key } from "../i18n";
 import { ApiError } from "../lib/api";
-import { getPending, runPending } from "../lib/flow";
+import { getPending, runPending, setPending } from "../lib/flow";
+import { enqueue } from "../lib/queue";
 
 const MIN_MS = 2400; // long enough to see what is happening
 const STEP_MS = 1300;
@@ -60,7 +61,18 @@ export default function Analyze() {
         await wait(350);
         nav(to, { replace: true, state: { fresh: true } });
       },
-      (e) => setError(e instanceof ApiError ? e : new ApiError(-1, "")),
+      async (e) => {
+        if (!(e instanceof ApiError && e.offline)) return setError(e instanceof ApiError ? e : new ApiError(-1, ""));
+        try {
+          await enqueue(scan);
+        } catch {
+          toast(t("q.full"), "red");
+          return setError(e);
+        }
+        setPending(null);
+        toast(t("q.queued"), "amber");
+        nav("/records", { replace: true });
+      },
     );
   }, [scan, attempt, nav]);
 

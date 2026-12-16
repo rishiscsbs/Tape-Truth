@@ -3,6 +3,7 @@ import { ClipboardList, ScanLine, Settings, Truck, type LucideIcon } from "lucid
 import { Component, Suspense, type ReactNode } from "react";
 import { Link, NavLink, useLocation, useOutlet } from "react-router-dom";
 import { LANGS, setLang, t, useLang, type Key, type Lang } from "../i18n";
+import { SyncBadge } from "./SyncBadge";
 import { GlowButton, Page, Skeletons, Toasts } from "./ui";
 
 const NAV: [string, Key, LucideIcon][] = [
@@ -40,7 +41,7 @@ class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   }
 }
 
-export default function Layout({ badge }: { badge?: ReactNode }) {
+export default function Layout() {
   useLang();
   const { pathname } = useLocation();
   const outlet = useOutlet();
@@ -51,7 +52,7 @@ export default function Layout({ badge }: { badge?: ReactNode }) {
           <span aria-hidden className="h-4 w-10 rounded-sm shadow-[0_0_14px_#ff3b3b99]" style={{ background: "repeating-linear-gradient(90deg,#ff3b3b 0 10px,#fff 10px 20px)" }} />
           {t("app.title")}
         </Link>
-        <div className="flex items-center gap-2">{badge}<LangSwitch /></div>
+        <div className="flex items-center gap-2"><SyncBadge /><LangSwitch /></div>
       </header>
       <AnimatePresence mode="wait">
         <motion.div key={pathname} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.15 }}>

@@ -109,3 +109,10 @@
 .dark-map.leaflet-container {
   background: #0a0f1e;
 }
+
+/* Tamil words are long: keep nav and stat labels inside their boxes */
+:lang(ta) nav a,
+:lang(ta) dl dt {
+  font-size: 0.72rem;
+  letter-spacing: -0.02em;
+}
