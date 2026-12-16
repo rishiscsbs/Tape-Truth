@@ -1,0 +1,25 @@
+services:
+  api:
+    build: ./api
+    env_file: .env
+    environment:
+      STORAGE_DIR: /data/storage
+      DATABASE_URL: sqlite:////data/storage/tape_truth.db
+    volumes:
+      - ./api:/app/api
+      - ./storage:/data/storage
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+
+  web:
+    build: ./web
+    environment:
+      API_URL: http://api:8000
+    volumes:
+      - ./web:/app/web
+      - /app/web/node_modules
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api

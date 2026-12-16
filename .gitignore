@@ -1,0 +1,33 @@
+# Secrets (NFR-7)
+.env
+*.pem
+*.key
+
+# Runtime data and real inspection images
+storage/
+data/raw/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Regenerable synthetic fixtures (python scripts/make_synthetic.py)
+api/tests/fixtures/synthetic/
+
+*.tsbuildinfo

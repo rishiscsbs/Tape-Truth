@@ -1,0 +1,1 @@
+{ "app.title": "Tape-Truth", "health.checking": "Checking server…", "health.ok": "Server OK (v{version})", "health.down": "Server unreachable" }
