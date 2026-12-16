@@ -1,0 +1,119 @@
+import { AnimatePresence, motion, useAnimationControls, type PanInfo } from "framer-motion";
+import { Check, ClipboardList, FileDown, GitCompareArrows, List, Map as MapIcon, Moon, X } from "lucide-react";
+import { forwardRef, lazy, Suspense, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Card, Chip, errorText, GlowButton, LoadError, Page, rise, Skeleton, Skeletons, stagger, toast, TONE, VerdictTag, type Tone } from "../components/ui";
+import { formatDate, t, useLang } from "../i18n";
+import { api, downloadPdf, useLoad, type ApiError, type RecordSummary } from "../lib/api";
+
+const RecordsMap = lazy(() => import("../components/RecordsMap"));
+const FILTERS = ["PASS", "MARGINAL", "FAIL"] as const;
+const ACTIONS_W = 192;
+
+type RowProps = { r: RecordSummary; picking: boolean; picked: boolean; onPick: () => void; onCompare: () => void };
+
+const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ r, picking, picked, onPick, onCompare }, ref) {
+  const nav = useNavigate();
+  const slide = useAnimationControls();
+  const [open, setOpen] = useState(false);
+  const [dragged, setDragged] = useState(false);
+  const settle = (next: boolean) => {
+    setOpen(next);
+    void slide.start({ x: next ? -ACTIONS_W : 0 });
+  };
+  const end = (_: unknown, i: PanInfo) => {
+    settle(i.offset.x + i.velocity.x * 0.2 < (open ? ACTIONS_W / 3 : -ACTIONS_W / 3));
+    setTimeout(() => setDragged(false), 50); // swallow the click that follows a drag
+  };
+  const pdf = () => downloadPdf(r.id, r.plate).catch((e) => toast(errorText(e as ApiError), "red"));
+  const act = "flex flex-1 flex-col items-center justify-center gap-1 text-xs font-bold";
+  return (
+    <motion.li ref={ref} layout variants={rise} exit={{ opacity: 0, scale: 0.9 }} className="relative overflow-hidden rounded-2xl">
+      <div className="absolute inset-y-px right-px flex rounded-r-2xl" style={{ width: ACTIONS_W }} {...{ inert: open ? undefined : "" }}>
+        <button className={`${act} bg-[#1d3a73]`} onClick={() => nav(`/night/${r.id}`)}><Moon size={22} />{t("night.title")}</button>
+        <button className={`${act} bg-[#5c4310]`} onClick={() => (settle(false), onCompare())}><GitCompareArrows size={22} />{t("rec.compare")}</button>
+        <button className={`${act} bg-[#14523a]`} onClick={pdf}><FileDown size={22} />PDF</button>
+      </div>
+      <motion.button
+        drag={picking ? false : "x"} dragDirectionLock dragConstraints={{ left: -ACTIONS_W, right: 0 }} dragElastic={0.08}
+        onDragStart={() => setDragged(true)} onDragEnd={end} animate={slide} transition={{ type: "spring", stiffness: 420, damping: 36 }}
+        aria-pressed={picking ? picked : undefined}
+        onClick={() => dragged || (picking ? onPick() : open ? settle(false) : nav(`/result/${r.id}`))}
+        className={`relative flex min-h-20 w-full items-center gap-3 rounded-2xl border bg-night-800 p-4 text-left ${picked ? "border-[#6ea8ff]" : "border-white/10"}`}
+        style={{ touchAction: "pan-y" }}
+      >
+        {picking && <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 ${picked ? "border-[#6ea8ff] bg-[#6ea8ff] text-night-950" : "border-white/40"}`}>{picked && <Check size={18} />}</span>}
+        <span className="min-w-0 flex-1">
+          <span className="block text-xl font-extrabold tracking-wide">{r.plate}</span>
+          <span className="block text-slate-400">{formatDate(r.captured_at)} · {t(`zone.${r.zone}`)}</span>
+        </span>
+        <VerdictTag verdict={r.verdict} />
+      </motion.button>
+    </motion.li>
+  );
+});
+
+export default function Records() {
+  useLang();
+  const nav = useNavigate();
+  const { data, error, reload } = useLoad(() => api.records({ limit: "500" }), []);
+  const [verdict, setVerdict] = useState<(typeof FILTERS)[number] | null>(null);
+  const [search, setSearch] = useState("");
+  const [map, setMap] = useState(false);
+  const [picks, setPicks] = useState<string[] | null>(null); // null = not comparing
+
+  const shown = useMemo(() => {
+    const q = search.replace(/[\s-]/g, "").toUpperCase();
+    return (data ?? []).filter((r) => (!verdict || r.verdict === verdict) && r.plate.includes(q));
+  }, [data, verdict, search]);
+  const located = useMemo(() => shown.filter((r) => r.lat !== null && r.lon !== null), [shown]);
+  const pick = (id: string) => setPicks((p) => (p?.includes(id) ? p.filter((x) => x !== id) : [...(p ?? []).slice(-1), id]));
+
+  return (
+    <Page
+      title={t("rec.title")}
+      action={!!data?.length && (
+        <>
+          <button className="icon-btn" aria-label={t("rec.compare")} aria-pressed={!!picks} onClick={() => (setPicks(picks ? null : []), setMap(false))}>{picks ? <X /> : <GitCompareArrows />}</button>
+          <button className="icon-btn" aria-label={t(map ? "rec.list" : "rec.map")} onClick={() => (setMap(!map), setPicks(null))}>{map ? <List /> : <MapIcon />}</button>
+        </>
+      )}
+    >
+      {error ? <LoadError error={error} retry={reload} /> : !data ? <Skeletons n={5} /> : !data.length ? (
+        <Card className="p-8 text-center">
+          <ClipboardList size={52} className="mx-auto text-slate-400" />
+          <p className="mt-4 text-xl font-bold">{t("rec.empty")}</p><p className="mt-1 text-slate-400">{t("rec.emptyHint")}</p>
+          <GlowButton className="mt-5" onClick={() => nav("/scan")}>{t("home.start")}</GlowButton>
+        </Card>
+      ) : (
+        <>
+          <input className="field mb-3" type="search" placeholder={t("rec.search")} aria-label={t("rec.search")} value={search} onChange={(e) => setSearch(e.target.value)} />
+          <div className="no-scrollbar -mx-4 mb-4 flex gap-2 overflow-x-auto px-4 py-1">
+            <Chip active={!verdict} onClick={() => setVerdict(null)}>{t("rec.all")} {data.length}</Chip>
+            {FILTERS.map((v) => <Chip key={v} tone={TONE[v] as Tone} active={verdict === v} onClick={() => setVerdict(verdict === v ? null : v)}>{t(`v.${v}`)} {data.filter((r) => r.verdict === v).length}</Chip>)}
+          </div>
+          {map ? (
+            located.length ? <Suspense fallback={<Skeleton className="h-[60dvh]" />}><RecordsMap records={located} /></Suspense> : <Card className="p-6 text-center text-lg">{t("rec.noGps")}</Card>
+          ) : (
+            <>
+              <p className="mb-3 text-slate-400">{picks ? t("rec.pick") : t("rec.swipe")}</p>
+              <motion.ul className="space-y-3" variants={stagger} initial="hidden" animate="show">
+                <AnimatePresence mode="popLayout">
+                  {shown.map((r) => <Row key={r.id} r={r} picking={!!picks} picked={!!picks?.includes(r.id)} onPick={() => pick(r.id)} onCompare={() => setPicks([r.id])} />)}
+                </AnimatePresence>
+              </motion.ul>
+              {!shown.length && <p className="py-8 text-center text-lg text-slate-400">{t("rec.noMatch")}</p>}
+            </>
+          )}
+        </>
+      )}
+      <AnimatePresence>
+        {picks?.length === 2 && (
+          <motion.div initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }} className="sticky bottom-28 z-30 mt-4">
+            <GlowButton tone="blue" className="w-full" onClick={() => nav(`/compare/${picks[0]}/${picks[1]}`)}><GitCompareArrows />{t("rec.go")}</GlowButton>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </Page>
+  );
+}
