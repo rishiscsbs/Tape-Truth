@@ -72,13 +72,13 @@ export function GlowButton({ tone = "red", ghost, className = "", ...rest }: { t
   );
 }
 
-export function Chip({ active, tone = "blue", children, ...rest }: { active?: boolean; tone?: Tone } & HTMLMotionProps<"button">) {
+export function Chip({ active, tone = "blue", className = "", children, ...rest }: { active?: boolean; tone?: Tone } & HTMLMotionProps<"button">) {
   return (
     <motion.button
       type="button"
       whileTap={{ scale: 0.93 }}
       aria-pressed={active}
-      className={`min-h-11 shrink-0 rounded-full border px-4 font-semibold transition-colors ${active ? "text-white" : "border-white/15 text-slate-300"}`}
+      className={`${className} min-h-11 shrink-0 rounded-full border px-4 font-semibold transition-colors ${active ? "text-white" : "border-white/15 text-slate-300"}`}
       style={active ? { borderColor: HEX[tone], background: HEX[tone] + "33", boxShadow: `0 0 16px ${HEX[tone]}55` } : undefined}
       {...rest}
     >

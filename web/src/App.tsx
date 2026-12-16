@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 const Analyze = lazy(() => import("./pages/Analyze"));
 const Result = lazy(() => import("./pages/Result"));
 const Retake = lazy(() => import("./pages/Retake"));
+const Scan = lazy(() => import("./pages/Scan"));
 const Settings = lazy(() => import("./pages/Settings"));
 
 export default function App() {
@@ -13,6 +14,7 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+        <Route path="scan" element={<Scan />} />
         <Route path="analyze" element={<Analyze />} />
         <Route path="result/:id" element={<Result />} />
         <Route path="retake" element={<Retake />} />
