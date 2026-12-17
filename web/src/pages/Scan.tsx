@@ -86,7 +86,7 @@ export default function Scan() {
         </div>
       </Card>
 
-      <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl border border-[var(--line)] bg-night-950 p-1">
+      <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl border border-[var(--line)] bg-cream-2 p-1">
         {(["camera", "upload"] as const).map((m) => (
           <button key={m} aria-pressed={mode === m} onClick={() => setMode(m)} className="relative flex min-h-12 items-center justify-center gap-2 font-medium">
             {mode === m && <motion.span layoutId="mode" className="absolute inset-0 rounded-lg bg-night-600" />}

@@ -55,7 +55,14 @@ function Tape({ pieces, color, base = color, glow }: { pieces: Piece[]; color: s
 }
 
 /** Low-poly truck seen from behind; the rear face is at z = 0. `glow` is read every frame. */
-export function Truck({ glow, length = 6, tape = 0.09, night }: { glow: () => number; length?: number; tape?: number; night?: boolean }) {
+// Colour per part: the night scene keeps the original paint, the hero renders the truck in black and white.
+const PAINT = {
+  colour: { body: "#26375c", seam: "#0b1120", metal: "#8592ad", chassis: "#111827", bumper: "#3a455e", lamp: "#5a1016", plate: "#d9c24a", tyre: "#0a0c12", cab: "#7a2a22" },
+  mono: { body: "#e6e4df", seam: "#1c1c1c", metal: "#9a9a9a", chassis: "#1c1c1c", bumper: "#4a4a4a", lamp: "#2b2b2b", plate: "#cfcfcf", tyre: "#141414", cab: "#3c3c3c" },
+};
+
+export function Truck({ glow, length = 6, tape = 0.09, night, mono }: { glow: () => number; length?: number; tape?: number; night?: boolean; mono?: boolean }) {
+  const c = PAINT[mono ? "mono" : "colour"];
   const [red, white] = useMemo(() => {
     const all = tapePieces(length, tape);
     return [all.filter((p) => p.red), all.filter((p) => !p.red)];
@@ -64,27 +71,27 @@ export function Truck({ glow, length = 6, tape = 0.09, night }: { glow: () => nu
     <group>
       <mesh position={[0, FLOOR + BODY_H / 2, -length / 2]}>
         <boxGeometry args={[BODY_W, BODY_H, length]} />
-        <meshStandardMaterial color="#26375c" roughness={0.75} metalness={0.2} />
+        <meshStandardMaterial color={c.body} roughness={0.75} metalness={0.2} />
       </mesh>
       {/* door seam, hinges and handles */}
-      <mesh position={[0, FLOOR + BODY_H / 2, 0.006]}><boxGeometry args={[0.03, BODY_H - 0.3, 0.01]} /><meshStandardMaterial color="#0b1120" /></mesh>
+      <mesh position={[0, FLOOR + BODY_H / 2, 0.006]}><boxGeometry args={[0.03, BODY_H - 0.3, 0.01]} /><meshStandardMaterial color={c.seam} /></mesh>
       {[-0.18, 0.18].map((x) => (
-        <mesh key={x} position={[x, FLOOR + BODY_H / 2, 0.03]}><boxGeometry args={[0.05, BODY_H - 0.5, 0.04]} /><meshStandardMaterial color="#8592ad" metalness={0.7} roughness={0.4} /></mesh>
+        <mesh key={x} position={[x, FLOOR + BODY_H / 2, 0.03]}><boxGeometry args={[0.05, BODY_H - 0.5, 0.04]} /><meshStandardMaterial color={c.metal} metalness={0.7} roughness={0.4} /></mesh>
       ))}
       {/* chassis and bumper */}
-      <mesh position={[0, 0.85, -length / 2]}><boxGeometry args={[1, 0.3, length]} /><meshStandardMaterial color="#111827" /></mesh>
-      <mesh position={[0, 0.62, -0.1]}><boxGeometry args={[2.3, 0.18, 0.14]} /><meshStandardMaterial color="#3a455e" metalness={0.4} roughness={0.5} /></mesh>
+      <mesh position={[0, 0.85, -length / 2]}><boxGeometry args={[1, 0.3, length]} /><meshStandardMaterial color={c.chassis} /></mesh>
+      <mesh position={[0, 0.62, -0.1]}><boxGeometry args={[2.3, 0.18, 0.14]} /><meshStandardMaterial color={c.bumper} metalness={0.4} roughness={0.5} /></mesh>
       {/* unlit tail lamps and plate */}
       {[-1, 1].map((s) => (
-        <mesh key={s} position={[s * 0.95, 0.85, 0.01]}><boxGeometry args={[0.34, 0.14, 0.04]} /><meshStandardMaterial color="#5a1016" roughness={0.3} /></mesh>
+        <mesh key={s} position={[s * 0.95, 0.85, 0.01]}><boxGeometry args={[0.34, 0.14, 0.04]} /><meshStandardMaterial color={c.lamp} roughness={0.3} /></mesh>
       ))}
-      <mesh position={[0, 0.85, 0.01]}><boxGeometry args={[0.6, 0.16, 0.02]} /><meshStandardMaterial color="#d9c24a" /></mesh>
+      <mesh position={[0, 0.85, 0.01]}><boxGeometry args={[0.6, 0.16, 0.02]} /><meshStandardMaterial color={c.plate} /></mesh>
       {[-0.95, 0.95].flatMap((x) => [-1.1, -length + 1].map((z) => (
         <mesh key={`${x}${z}`} position={[x, 0.5, z]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.5, 0.5, 0.45, 14]} /><meshStandardMaterial color="#0a0c12" roughness={1} />
+          <cylinderGeometry args={[0.5, 0.5, 0.45, 14]} /><meshStandardMaterial color={c.tyre} roughness={1} />
         </mesh>
       )))}
-      <mesh position={[0, 1.75, -length - 0.9]}><boxGeometry args={[2.3, 2.2, 1.6]} /><meshStandardMaterial color="#7a2a22" /></mesh>
+      <mesh position={[0, 1.75, -length - 0.9]}><boxGeometry args={[2.3, 2.2, 1.6]} /><meshStandardMaterial color={c.cab} /></mesh>
       <Tape pieces={red} color="#ff2a2a" base={night ? "#1c0606" : undefined} glow={glow} />
       <Tape pieces={white} color="#ffffff" base={night ? "#1c1c1c" : undefined} glow={glow} />
     </group>

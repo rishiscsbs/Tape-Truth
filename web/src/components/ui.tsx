@@ -6,9 +6,11 @@ import { useNavigate } from "react-router-dom";
 import { t } from "../i18n";
 import type { ApiError, Verdict } from "../lib/api";
 
-/** Verdict colours carry meaning; `brand` is the headlight-white primary action, `blue` the accent. */
-export const HEX: Record<Tone, string> = { red: "#e5484d", amber: "#e0a13a", green: "#4cc38a", blue: "#6ea8ff", brand: "#eef0f5" };
+/** Fills and borders. Verdicts: sage pass, ochre marginal, brick fail. `brand` is the burnt-orange action; `blue` is ink. */
+export const HEX: Record<Tone, string> = { red: "#a33f2c", amber: "#b5832b", green: "#6f8f6a", blue: "#1c1c1c", brand: "#e0603a" };
 export const FILL = HEX;
+/** The same roles darkened for text on cream (≥4.5:1). */
+export const TONE_INK: Record<Tone, string> = { red: "#8f3524", amber: "#7a5714", green: "#46633f", blue: "#1c1c1c", brand: "#a8401f" };
 export type Tone = "red" | "amber" | "green" | "blue" | "brand";
 export const TONE: Record<Verdict, Tone> = { PASS: "green", MARGINAL: "amber", FAIL: "red", RETAKE: "amber" };
 
@@ -16,15 +18,15 @@ export const TONE: Record<Verdict, Tone> = { PASS: "green", MARGINAL: "amber", F
 export function Page({ title, back, action, children }: { title?: string; back?: boolean; action?: ReactNode; children: ReactNode }) {
   const nav = useNavigate();
   return (
-    <motion.main className="mx-auto w-full max-w-xl px-4 pb-32 pt-4" variants={stagger} initial="hidden" animate="show">
+    <motion.main className="mx-auto w-full max-w-2xl px-4 pb-32 pt-6 lg:pb-24 lg:pt-10" variants={stagger} initial="hidden" animate="show">
       {title && (
-        <motion.div variants={rise} className="mb-6 flex min-h-12 items-center gap-3">
+        <motion.div variants={rise} className="mb-8 flex min-h-12 items-end gap-3">
           {back && (
             <button className="icon-btn" aria-label={t("common.back")} onClick={() => (history.state?.idx > 0 ? nav(-1) : nav("/"))}>
               <ArrowLeft />
             </button>
           )}
-          <h1 className="flex-1 text-3xl font-medium">{title}</h1>
+          <h1 className="min-w-0 flex-1 break-words font-display text-5xl leading-[0.95]">{title}</h1>
           {action}
         </motion.div>
       )}
@@ -81,7 +83,7 @@ export const rise = { hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0, tr
 export function VerdictTag({ verdict }: { verdict: Verdict }) {
   const c = HEX[TONE[verdict]];
   return (
-    <span className="rounded-md px-2 py-1 text-sm font-medium" style={{ color: c, background: c + "1f" }}>
+    <span className="rounded-md border px-2 py-1 font-mono text-xs uppercase tracking-[0.1em]" style={{ color: TONE_INK[TONE[verdict]], borderColor: c + "66", background: c + "14" }}>
       {t(`v.${verdict}`)}
     </span>
   );
@@ -137,7 +139,7 @@ export function Toasts() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: EASE }}
-            className="flex items-center gap-3 rounded-xl border border-[var(--line-strong)] bg-night-700 px-5 py-3 font-medium"
+            className="flex items-center gap-3 rounded-xl border border-[var(--line)] bg-cream px-5 py-3 font-medium shadow-[0_12px_28px_-14px_rgb(28_28_28/0.45)]"
           >
             <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: HEX[m.tone] }} />
             {m.text}

@@ -7,8 +7,8 @@ import { t, useLang, type Key } from "../i18n";
 import { SyncBadge } from "./SyncBadge";
 import { GlowButton, Page, Skeletons, Toasts } from "./ui";
 
-/** Red-and-white conspicuity tape: the logo mark and the active-tab marker, nowhere else. */
-const TAPE = "repeating-linear-gradient(90deg,#e5484d 0 8px,#eef0f5 8px 16px)";
+/** Red-and-white conspicuity tape: the logo mark and the active-nav marker, nowhere else. */
+const TAPE = "repeating-linear-gradient(90deg,#c8372a 0 7px,#f4f1ec 7px 14px)";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 // Bottom navigation. Scan sits in the middle as the one primary action.
@@ -75,14 +75,30 @@ export default function Layout() {
     },
     { axis: "x", filterTaps: true, pointer: { touch: true }, swipe: { distance: 60, velocity: 0.4 } },
   );
+  const isHome = pathname === "/";
   return (
     <>
-      <header className="mx-auto flex h-16 max-w-xl items-center justify-between gap-3 px-4">
-        <Link to="/" className="flex min-h-12 items-center gap-3 text-xl font-medium">
-          <span aria-hidden className="h-3 w-8 rounded-sm" style={{ background: TAPE }} />
-          {t("app.title")}
+      <header className={`relative z-50 mx-auto flex h-16 items-center justify-between gap-4 px-4 lg:px-[5%] ${isHome ? "" : "max-w-none"}`}>
+        <Link to="/" className="flex min-h-12 items-center gap-3" aria-label={t("app.title")}>
+          <span aria-hidden className="h-2.5 w-7 rounded-[2px]" style={{ background: TAPE }} />
+          <span className="font-mono text-sm uppercase leading-none tracking-[0.18em]">
+            {t("app.title")}
+            <span className="mt-1 block text-[10px] tracking-[0.2em] text-ink-2">{t("hero.sub")}</span>
+          </span>
         </Link>
-        <SyncBadge />
+        <nav aria-label={t("app.title")} className="hidden items-center gap-8 lg:flex">
+          {NAV.slice(1).map(([to, key]) => {
+            const active = SECTION[first(pathname)] === to;
+            return (
+              <Link key={to} to={to} aria-current={active ? "page" : undefined} className={`relative py-2 font-mono text-xs uppercase tracking-[0.18em] transition-colors ${active ? "text-ink" : "text-ink-2 hover:text-ink"}`}>
+                {t(key)}
+                {active && <motion.span layoutId="nav-tape-top" aria-hidden className="absolute inset-x-0 -bottom-0.5 h-[3px]" style={{ background: TAPE }} transition={{ duration: 0.3, ease: EASE }} />}
+              </Link>
+            );
+          })}
+          <SyncBadge />
+        </nav>
+        <div className="lg:hidden"><SyncBadge /></div>
       </header>
       <div {...bind()} style={{ touchAction: "pan-y" }} className="overflow-x-clip">
       <AnimatePresence mode="wait" custom={dir.current} initial={false}>
@@ -91,19 +107,19 @@ export default function Layout() {
           transition={{ duration: 0.24, ease: EASE }}
         >
           <Boundary>
-            <Suspense fallback={<div className="mx-auto max-w-xl p-4 pt-10"><Skeletons /></div>}>{outlet}</Suspense>
+            <Suspense fallback={<div className="mx-auto max-w-2xl p-4 pt-10"><Skeletons /></div>}>{outlet}</Suspense>
           </Boundary>
         </motion.div>
       </AnimatePresence>
       </div>
-      <nav aria-label={t("app.title")} className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-night-800/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+      <nav aria-label={t("app.title")} className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-cream/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
         <div className="mx-auto flex max-w-xl px-2">
           {NAV.map(([to, key, Icon]) => {
             const active = SECTION[first(pathname)] === to;
             return (
-              <Link key={to} to={to} aria-current={active ? "page" : undefined} className={`relative flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-sm font-medium transition-colors ${active ? "text-fg" : "text-fg-3 hover:text-fg-2"}`}>
-                {active && <motion.span layoutId="nav-tape" aria-hidden className="absolute inset-x-4 top-0 h-1 rounded-b-sm" style={{ background: TAPE }} transition={{ duration: 0.3, ease: EASE }} />}
-                {to === "/scan" ? <span className="grid h-8 w-12 place-items-center rounded-lg bg-fg text-night-900"><Icon /></span> : <span className="grid h-8 place-items-center"><Icon /></span>}
+              <Link key={to} to={to} aria-current={active ? "page" : undefined} className={`relative flex min-h-16 flex-1 flex-col items-center justify-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors ${active ? "text-ink" : "text-ink-2"}`}>
+                {active && <motion.span layoutId="nav-tape" aria-hidden className="absolute inset-x-4 top-0 h-[3px]" style={{ background: TAPE }} transition={{ duration: 0.3, ease: EASE }} />}
+                {to === "/scan" ? <span className="grid h-8 w-12 place-items-center bg-accent text-ink"><Icon /></span> : <span className="grid h-8 place-items-center"><Icon /></span>}
                 <span>{t(key)}</span>
               </Link>
             );

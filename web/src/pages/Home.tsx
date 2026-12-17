@@ -1,22 +1,18 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { LoaderCircle, ScanLine } from "lucide-react";
-import { lazy, useState } from "react";
+import { motion } from "framer-motion";
+import { LoaderCircle } from "lucide-react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Lazy3D } from "../components/Lazy3D";
+import { Hero, HeroNotes } from "../components/hero/Hero";
 import { Truck2D } from "../components/Truck2D";
-import { Card, GlowButton, HEX, Page, rise, stagger, toast, type Tone } from "../components/ui";
+import { rise, stagger, toast, TONE_INK, type Tone } from "../components/ui";
 import { t, useLang } from "../i18n";
 import { prepareDemo, type DemoKind } from "../lib/flow";
-import { hasWebGL } from "../lib/webgl";
-
-const HeroScene = lazy(() => import("../three/HeroScene"));
 
 const DEMOS: [DemoKind, Tone, number][] = [["good", "green", 1], ["faded", "amber", 0.35], ["fake", "red", 0.02]];
 
 export default function Home() {
   useLang();
   const nav = useNavigate();
-  const still = !!useReducedMotion();
   const [busy, setBusy] = useState<DemoKind | null>(null);
   const demo = async (kind: DemoKind) => {
     setBusy(kind);
@@ -29,30 +25,31 @@ export default function Home() {
     }
   };
   return (
-    <Page>
-      <div className="relative -mx-4 h-[34dvh] min-h-64 overflow-hidden [mask-image:linear-gradient(transparent,#000_18%,#000_85%,transparent)] sm:mx-0 sm:rounded-2xl">
-        <Lazy3D fallback={<Truck2D className="mx-auto h-full py-4" />}><HeroScene still={still} /></Lazy3D>
-        {hasWebGL() && <p className="pointer-events-none absolute inset-x-0 bottom-6 text-center text-sm text-fg-2">{t("home.drag")}</p>}
+    <main className="pb-32 lg:pb-24">
+      <Hero />
+      <div className="mx-auto mt-12 max-w-5xl space-y-16 px-4 lg:px-8">
+        <HeroNotes />
+        <motion.section variants={stagger} initial="hidden" animate="show" aria-labelledby="demo-title">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
+            <h2 id="demo-title" className="font-display text-4xl leading-none">{t("home.demo")}</h2>
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-2">{t("home.demoHint")}</p>
+          </div>
+          <div className="grid grid-cols-3 gap-3 lg:gap-6">
+            {DEMOS.map(([kind, tone, glow]) => (
+              <motion.button
+                key={kind} variants={rise} disabled={!!busy} onClick={() => demo(kind)}
+                className="card-float lift flex flex-col items-center px-2 pb-4 pt-4 disabled:opacity-60 lg:pb-6"
+              >
+                <span className="relative h-20 lg:h-32">
+                  <Truck2D glow={glow} mono className="h-full" />
+                  {busy === kind && <LoaderCircle className="absolute inset-0 m-auto animate-spin" />}
+                </span>
+                <span className="mt-3 text-center font-mono text-xs uppercase leading-tight tracking-[0.12em]" style={{ color: TONE_INK[tone] }}>{t(`demo.${kind}`)}</span>
+              </motion.button>
+            ))}
+          </div>
+        </motion.section>
       </div>
-      <motion.h1 variants={rise} className="mt-2 text-4xl font-medium leading-tight">{t("home.title")}</motion.h1>
-      <motion.p variants={rise} className="mt-3 text-lg text-fg-2">{t("home.sub")}</motion.p>
-      <GlowButton variants={rise} className="mt-5 w-full" onClick={() => nav("/scan")}><ScanLine />{t("home.start")}</GlowButton>
-
-      <motion.h2 variants={rise} className="mt-10 text-xl font-medium">{t("home.demo")}</motion.h2>
-      <motion.p variants={rise} className="mb-4 text-fg-2">{t("home.demoHint")}</motion.p>
-      <motion.div variants={stagger} className="grid grid-cols-3 gap-3">
-        {DEMOS.map(([kind, tone, glow]) => (
-          <Card key={kind} variants={rise} className="overflow-hidden">
-            <button disabled={!!busy} onClick={() => demo(kind)} className="flex w-full flex-col items-center px-2 pb-4 pt-3 font-medium disabled:opacity-60">
-              <span className="relative h-20">
-                <Truck2D glow={glow} className="h-full" />
-                {busy === kind && <LoaderCircle className="absolute inset-0 m-auto animate-spin" />}
-              </span>
-              <span className="mt-2 text-center leading-tight" style={{ color: HEX[tone] }}>{t(`demo.${kind}`)}</span>
-            </button>
-          </Card>
-        ))}
-      </motion.div>
-    </Page>
+    </main>
   );
 }

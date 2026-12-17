@@ -4,17 +4,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Ink ramp: a highway at night. Surfaces stay neutral; colour lives in verdicts and the night scenes.
-        night: { 950: "#07080d", 900: "#0b0d14", 800: "#11141c", 700: "#1a1e28", 600: "#232836" },
-        fg: { DEFAULT: "#eef0f5", 2: "#a3a9b8", 3: "#7a8296" },
-        accent: "#6ea8ff",
-        // Verdict colours, toned to sit inside the ramp
-        neon: "#e5484d",
-        amber: "#e0a13a",
-        go: "#4cc38a",
+        // Ink on a dusty-blue sky, cream cards, one burnt-orange action.
+        ink: { DEFAULT: "#1c1c1c", 2: "#3a4249", 3: "#555b61" },
+        cream: { DEFAULT: "#f4f1ec", 2: "#ebe6dd", 3: "#e1dacd" },
+        accent: "#e0603a",
+        // Legacy role names used across the operate screens, mapped onto the same world.
+        night: { 950: "#1c1c1c", 900: "#f4f1ec", 800: "#f4f1ec", 700: "#ebe6dd", 600: "#e1dacd" },
+        fg: { DEFAULT: "#1c1c1c", 2: "#3a4249", 3: "#555b61" },
+        neon: "#a33f2c",
+        amber: "#b5832b",
+        go: "#6f8f6a",
       },
-      // Overpass descends from US highway sign lettering; Tamil / Hindi fall back to system fonts.
-      fontFamily: { sans: ['"Overpass Variable"', "system-ui", "sans-serif"] },
+      fontFamily: {
+        sans: ['"Inter Variable"', "Inter", "system-ui", "sans-serif"],
+        display: ['"Instrument Serif"', "Georgia", "serif"],
+        mono: ['"JetBrains Mono Variable"', "ui-monospace", "monospace"],
+      },
     },
   },
 };
