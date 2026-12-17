@@ -52,7 +52,7 @@ export default function Fleet() {
                 <motion.li key={g[0].plate} variants={rise} className={`flex items-center row ${on ? "border-accent/60" : "border-[var(--line)]"}`}>
                   <button aria-pressed={on} onClick={() => (setPlate(g[0].plate), scrollTo({ top: 0, behavior: "smooth" }))} className="min-h-20 flex-1 p-4 text-left">
                     <span className="block text-xl font-medium tracking-wide">{g[0].plate}</span>
-                    <span className="text-fg-3">{t("fleet.scans", { n: g.length })}{" · "}{formatDate(g[0].captured_at)}</span>
+                    <span className="text-fg-3">{t("fleet.scans", { n: g.length })}<span aria-hidden className="mx-2">·</span>{formatDate(g[0].captured_at)}</span>
                   </button>
                   <Link to={`/result/${g[0].id}`} className="grid min-h-12 place-items-center px-4"><VerdictTag verdict={g[0].verdict} /></Link>
                 </motion.li>

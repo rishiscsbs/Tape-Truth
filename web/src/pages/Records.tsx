@@ -65,7 +65,7 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ i, r, picking, pi
         {picking && <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 ${picked ? "border-[#6ea8ff] bg-[#6ea8ff] text-night-950" : "border-white/40"}`}>{picked && <Check size={18} />}</span>}
         <span className="min-w-0 flex-1">
           <span className="block text-xl font-medium tracking-wide">{r.plate}</span>
-          <span className="block text-fg-3">{formatDate(r.captured_at)} · {t(`zone.${r.zone}`)}</span>
+          <span className="block text-fg-3">{formatDate(r.captured_at)}<span aria-hidden className="mx-2">·</span>{t(`zone.${r.zone}`)}</span>
         </span>
         <VerdictTag verdict={r.verdict} />
       </motion.button>
