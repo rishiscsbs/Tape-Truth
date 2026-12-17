@@ -27,6 +27,10 @@
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
   }
+  .has-cursor,
+  .has-cursor * {
+    cursor: none !important;
+  }
   :focus-visible {
     outline: 3px solid var(--cyan);
     outline-offset: 3px;

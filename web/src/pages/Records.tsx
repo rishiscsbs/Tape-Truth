@@ -1,8 +1,10 @@
 import { AnimatePresence, motion, useAnimationControls, type PanInfo } from "framer-motion";
-import { Check, ClipboardList, FileDown, GitCompareArrows, List, Map as MapIcon, Moon, X } from "lucide-react";
-import { forwardRef, lazy, Suspense, useMemo, useState } from "react";
+import { Check, ClipboardList, ExternalLink, FileDown, GitCompareArrows, List, Map as MapIcon, Moon, X } from "lucide-react";
+import { forwardRef, lazy, Suspense, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Sheet } from "../components/motion";
 import { PendingScans } from "../components/PendingScans";
+import { PullToRefresh } from "../components/PullToRefresh";
 import { Card, Chip, errorText, GlowButton, LoadError, Page, rise, Skeleton, Skeletons, stagger, toast, TONE, VerdictTag, type Tone } from "../components/ui";
 import { formatDate, t, useLang } from "../i18n";
 import { api, downloadPdf, useLoad, type ApiError, type RecordSummary } from "../lib/api";
@@ -27,6 +29,18 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ r, picking, picke
     settle(i.offset.x + i.velocity.x * 0.2 < (open ? ACTIONS_W / 3 : -ACTIONS_W / 3));
     setTimeout(() => setDragged(false), 50); // swallow the click that follows a drag
   };
+  const [menu, setMenu] = useState(false);
+  const press = useRef<number>();
+  const startPress = () => {
+    if (picking) return;
+    press.current = window.setTimeout(() => {
+      navigator.vibrate?.(25);
+      setDragged(true); // swallow the click after the long press
+      setTimeout(() => setDragged(false), 400);
+      setMenu(true);
+    }, 500);
+  };
+  const stopPress = () => clearTimeout(press.current);
   const pdf = () => downloadPdf(r.id, r.plate).catch((e) => toast(errorText(e as ApiError), "red"));
   const act = "flex flex-1 flex-col items-center justify-center gap-1 text-xs font-bold";
   return (
@@ -38,7 +52,9 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ r, picking, picke
       </div>
       <motion.button
         drag={picking ? false : "x"} dragDirectionLock dragConstraints={{ left: -ACTIONS_W, right: 0 }} dragElastic={0.08}
-        onDragStart={() => setDragged(true)} onDragEnd={end} animate={slide} transition={{ type: "spring", stiffness: 420, damping: 36 }}
+        onDragStart={() => (stopPress(), setDragged(true))}
+        onPointerDown={startPress} onPointerUp={stopPress} onPointerCancel={stopPress} onPointerLeave={stopPress}
+        onContextMenu={(e) => e.preventDefault()} onDragEnd={end} animate={slide} transition={{ type: "spring", stiffness: 420, damping: 36 }}
         aria-pressed={picking ? picked : undefined}
         onClick={() => dragged || (picking ? onPick() : open ? settle(false) : nav(`/result/${r.id}`))}
         className={`relative flex min-h-20 w-full items-center gap-3 row p-4 text-left ${picked ? "border-[#22d3ee]" : "border-white/10"}`}
@@ -51,6 +67,28 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ r, picking, picke
         </span>
         <VerdictTag verdict={r.verdict} />
       </motion.button>
+      <AnimatePresence>
+        {menu && (
+          <Sheet label={r.plate} onClose={() => setMenu(false)}>
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <h2 className="grad-text text-2xl font-black tracking-wide">{r.plate}</h2>
+              <VerdictTag verdict={r.verdict} />
+            </div>
+            <motion.div className="grid grid-cols-2 gap-3" variants={stagger} initial="hidden" animate="show">
+              {([
+                [ExternalLink, t("rec.open"), () => nav(`/result/${r.id}`)],
+                [Moon, t("night.title"), () => nav(`/night/${r.id}`)],
+                [GitCompareArrows, t("rec.compare"), () => (setMenu(false), onCompare())],
+                [FileDown, "PDF", () => (setMenu(false), pdf())],
+              ] as const).map(([Icon, label, go]) => (
+                <motion.button key={label} variants={rise} whileTap={{ scale: 0.95 }} onClick={go} className="row flex min-h-24 flex-col items-center justify-center gap-2 font-bold">
+                  <Icon size={28} className="text-hot" />{label}
+                </motion.button>
+              ))}
+            </motion.div>
+          </Sheet>
+        )}
+      </AnimatePresence>
     </motion.li>
   );
 });
@@ -82,6 +120,7 @@ export default function Records() {
         </>
       )}
     >
+      <PullToRefresh onRefresh={() => (reload(), new Promise((r) => setTimeout(r, 700)))}>
       <PendingScans />
       {error ? <LoadError error={error} retry={reload} /> : !data ? <Skeletons n={5} /> : !data.length ? (
         <Card className="p-8 text-center">
@@ -100,7 +139,7 @@ export default function Records() {
             located.length ? <Suspense fallback={<Skeleton className="h-[60dvh]" />}><RecordsMap records={located} /></Suspense> : <Card className="p-6 text-center text-lg">{t("rec.noGps")}</Card>
           ) : (
             <>
-              <p className="mb-3 text-slate-400">{picks ? t("rec.pick") : t("rec.swipe")}</p>
+              <p className="mb-3 text-slate-400">{picks ? t("rec.pick") : `${t("rec.swipe")} · ${t("rec.hold")}`}</p>
               <motion.ul className="space-y-3" variants={stagger} initial="hidden" animate="show">
                 <AnimatePresence mode="popLayout">
                   {shown.map((r) => <Row key={r.id} r={r} picking={!!picks} picked={!!picks?.includes(r.id)} onPick={() => pick(r.id)} onCompare={() => setPicks([r.id])} />)}
@@ -111,6 +150,7 @@ export default function Records() {
           )}
         </>
       )}
+      </PullToRefresh>
       <AnimatePresence>
         {picks?.length === 2 && (
           <motion.div initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }} className="fixed inset-x-4 bottom-28 z-30 mx-auto max-w-[34rem]">

@@ -63,13 +63,37 @@ export function Card({ glow, tilt, className = "", children, ...rest }: { glow?:
   );
 }
 
-export function GlowButton({ tone = "brand", ghost, className = "", ...rest }: { tone?: Tone; ghost?: boolean } & HTMLMotionProps<"button">) {
+const PRESS = { type: "spring", stiffness: 500, damping: 15 } as const;
+
+/** Magnetic pull towards a hovering mouse. */
+export function useMagnet(strength = 0.25) {
+  const still = useReducedMotion();
+  const x = useSpring(0, { stiffness: 250, damping: 15 });
+  const y = useSpring(0, { stiffness: 250, damping: 15 });
+  return {
+    style: { x, y },
+    onPointerMove: (e: PointerEvent<HTMLElement>) => {
+      if (still || e.pointerType !== "mouse") return;
+      const b = e.currentTarget.getBoundingClientRect();
+      x.set((e.clientX - b.left - b.width / 2) * strength);
+      y.set((e.clientY - b.top - b.height / 2) * strength);
+    },
+    onPointerLeave: () => (x.set(0), y.set(0)),
+  };
+}
+
+export function GlowButton({ tone = "brand", ghost, className = "", style, ...rest }: { tone?: Tone; ghost?: boolean } & HTMLMotionProps<"button">) {
+  const magnet = useMagnet(className.includes("w-full") ? 0.08 : 0.22);
   return (
     <motion.button
       type="button"
       whileTap={{ scale: 0.95 }}
+      whileHover={{ scale: 1.02 }}
+      transition={PRESS}
       className={`${ghost ? "btn-ghost" : "btn"} ${className}`}
-      style={{ "--tone": HEX[tone], "--fill": FILL[tone] } as never}
+      onPointerMove={magnet.onPointerMove}
+      onPointerLeave={magnet.onPointerLeave}
+      style={{ "--tone": HEX[tone], "--fill": FILL[tone], ...magnet.style, ...style } as never}
       {...rest}
     />
   );
@@ -80,6 +104,7 @@ export function Chip({ active, tone = "blue", className = "", children, ...rest 
     <motion.button
       type="button"
       whileTap={{ scale: 0.93 }}
+      transition={PRESS}
       aria-pressed={active}
       className={`${className} min-h-11 shrink-0 rounded-full border px-4 font-semibold transition-colors ${active ? "text-white" : "border-white/15 text-slate-300"}`}
       style={active ? { borderColor: HEX[tone], background: HEX[tone] + "33", boxShadow: `0 0 16px ${HEX[tone]}55` } : undefined}

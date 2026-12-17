@@ -5,6 +5,7 @@ import { Component, Suspense, useRef, type ReactNode } from "react";
 import { Link, NavLink, useLocation, useNavigate, useOutlet } from "react-router-dom";
 import { LANGS, setLang, t, useLang, type Key, type Lang } from "../i18n";
 import { Aurora } from "./Aurora";
+import { Cursor, TapBurst } from "./FX";
 import { SyncBadge } from "./SyncBadge";
 import { GlowButton, Page, Skeletons, Toasts } from "./ui";
 
@@ -115,6 +116,8 @@ export default function Layout() {
         </div>
       </nav>
       <Toasts />
+      <TapBurst />
+      <Cursor />
     </>
   );
 }

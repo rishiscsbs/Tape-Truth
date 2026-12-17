@@ -38,7 +38,7 @@
   "night.seen": "Driver can see the tape", "night.unseen": "Driver cannot see the tape", "night.note": "Indicative simulation, low-beam headlamps.", "night.none": "This record has no visibility estimate",
 
   "rec.title": "Records", "rec.search": "Search plate", "rec.all": "All", "rec.empty": "No records yet", "rec.emptyHint": "Finished scans appear here.", "rec.noMatch": "No records match", "rec.list": "List", "rec.map": "Map", "rec.noGps": "No records with a location. Turn on location in Settings.",
-  "rec.compare": "Compare", "rec.pick": "Choose two records", "rec.swipe": "Swipe a record left for actions", "rec.go": "Compare these two",
+  "rec.compare": "Compare", "rec.pick": "Choose two records", "rec.swipe": "Swipe a record left for actions", "rec.go": "Compare these two", "rec.open": "Open", "rec.hold": "Long-press for quick actions, pull down to refresh",
   "cmp.title": "Compare", "cmp.ri": "Reflectivity", "cmp.worst": "Weakest part", "cmp.vis": "Visible from (indicative)", "cmp.len": "Reflective length",
 
   "fleet.title": "Fleet", "fleet.pick": "Choose a vehicle", "fleet.chart": "Reflectivity over time", "fleet.scans": "{n} scans", "fleet.empty": "Scan a vehicle to start its history", "fleet.one": "Scan this vehicle again later to see a trend.", "fleet.pass": "Pass level", "fleet.fail": "Fail level",
