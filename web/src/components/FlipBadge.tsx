@@ -15,7 +15,7 @@ export function FlipBadge({ record }: { record: RecordDetail }) {
   const style = { borderColor: c + "66", background: "#11141c" };
   return (
     <button onClick={() => setBack(!back)} aria-label={t("res.flip")} className="block h-80 w-full [perspective:1100px]">
-      <motion.div className="relative h-full w-full [transform-style:preserve-3d]" animate={{ rotateY: back ? 180 : 0 }} transition={{ type: "spring", stiffness: 110, damping: 15 }}>
+      <motion.div className="relative h-full w-full [transform-style:preserve-3d]" animate={{ rotateY: back ? 180 : 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
         <div className={face} style={style} aria-hidden={back}>
           {ok ? <ShieldCheck className="icon-lg" /> : <ShieldAlert className="icon-lg" />}
           <p className="mt-3 text-3xl font-medium tracking-wide">{record.plate}</p>

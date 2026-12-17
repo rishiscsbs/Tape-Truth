@@ -1,7 +1,7 @@
 /** Shared building blocks: cards, buttons, toasts, loaders. */
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, type HTMLMotionProps } from "framer-motion";
+import { AnimatePresence, motion, type HTMLMotionProps } from "framer-motion";
 import { ArrowLeft, RotateCw } from "lucide-react";
-import { useEffect, useState, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { t } from "../i18n";
 import type { ApiError, Verdict } from "../lib/api";
@@ -33,61 +33,27 @@ export function Page({ title, back, action, children }: { title?: string; back?:
   );
 }
 
-/** Glass card. With `tilt` it leans towards a hovering mouse in 3D. */
-export function Card({ glow, tilt, className = "", children, ...rest }: { glow?: Tone; tilt?: boolean } & HTMLMotionProps<"div">) {
-  const still = useReducedMotion();
-  const rx = useSpring(useMotionValue(0), { stiffness: 200, damping: 18 });
-  const ry = useSpring(useMotionValue(0), { stiffness: 200, damping: 18 });
-  const move = (e: PointerEvent<HTMLDivElement>) => {
-    if (!tilt || still || e.pointerType !== "mouse") return;
-    const b = e.currentTarget.getBoundingClientRect();
-    ry.set(((e.clientX - b.left) / b.width - 0.5) * 12);
-    rx.set(-((e.clientY - b.top) / b.height - 0.5) * 12);
-  };
+/** One easing curve for every transition. */
+export const EASE = [0.22, 1, 0.36, 1] as const;
+const PRESS = { duration: 0.15, ease: EASE } as const;
+
+/** Card: a raised surface with a hairline. `glow` tints the hairline with a verdict colour. */
+export function Card({ glow, className = "", style, children, ...rest }: { glow?: Tone } & HTMLMotionProps<"div">) {
   return (
-    <motion.div
-      className={`glass ${className}`}
-      style={{ rotateX: rx, rotateY: ry, transformPerspective: 800, ...(glow && { borderColor: HEX[glow] + "55" }) } as never}
-      onPointerMove={move}
-      onPointerLeave={() => (rx.set(0), ry.set(0))}
-      {...rest}
-    >
+    <motion.div className={`glass ${className}`} style={{ ...(glow && { borderColor: HEX[glow] + "55" }), ...style }} {...rest}>
       {children}
     </motion.div>
   );
 }
 
-const PRESS = { type: "spring", stiffness: 500, damping: 15 } as const;
-
-/** Magnetic pull towards a hovering mouse. */
-export function useMagnet(strength = 0.25) {
-  const still = useReducedMotion();
-  const x = useSpring(0, { stiffness: 250, damping: 15 });
-  const y = useSpring(0, { stiffness: 250, damping: 15 });
-  return {
-    style: { x, y },
-    onPointerMove: (e: PointerEvent<HTMLElement>) => {
-      if (still || e.pointerType !== "mouse") return;
-      const b = e.currentTarget.getBoundingClientRect();
-      x.set((e.clientX - b.left - b.width / 2) * strength);
-      y.set((e.clientY - b.top - b.height / 2) * strength);
-    },
-    onPointerLeave: () => (x.set(0), y.set(0)),
-  };
-}
-
 export function GlowButton({ tone = "brand", ghost, className = "", style, ...rest }: { tone?: Tone; ghost?: boolean } & HTMLMotionProps<"button">) {
-  const magnet = useMagnet(className.includes("w-full") ? 0.08 : 0.22);
   return (
     <motion.button
       type="button"
-      whileTap={{ scale: 0.95 }}
-      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.97 }}
       transition={PRESS}
-      className={`${ghost ? "btn-ghost" : "btn"} ${className}`}
-      onPointerMove={magnet.onPointerMove}
-      onPointerLeave={magnet.onPointerLeave}
-      style={{ "--tone": HEX[tone], "--fill": FILL[tone], ...magnet.style, ...style } as never}
+      className={`${ghost ? "btn-ghost" : "btn"} transition-colors ${className}`}
+      style={{ "--tone": HEX[tone], "--fill": FILL[tone], ...style } as never}
       {...rest}
     />
   );
@@ -97,7 +63,7 @@ export function Chip({ active, tone = "blue", className = "", children, ...rest 
   return (
     <motion.button
       type="button"
-      whileTap={{ scale: 0.93 }}
+      whileTap={{ scale: 0.97 }}
       transition={PRESS}
       aria-pressed={active}
       className={`${className} min-h-12 shrink-0 rounded-[10px] border px-4 font-medium transition-colors ${active ? "text-fg" : "border-[var(--line)] text-fg-2"}`}
@@ -109,8 +75,8 @@ export function Chip({ active, tone = "blue", className = "", children, ...rest 
   );
 }
 
-export const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.06, delayChildren: 0.04 } } };
-export const rise = { hidden: { opacity: 0, y: 24, scale: 0.97 }, show: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 340, damping: 26 } } } as const;
+export const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
+export const rise = { hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: EASE } } } as const;
 
 /** Section that slides in when scrolled into view. */
 export function Reveal({ className = "", children, ...rest }: HTMLMotionProps<"section">) {
@@ -176,9 +142,10 @@ export function Toasts() {
           <motion.div
             key={m.id}
             layout
-            initial={{ opacity: 0, y: -30, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: EASE }}
             className="flex items-center gap-3 rounded-xl border border-[var(--line-strong)] bg-night-700 px-5 py-3 font-medium"
           >
             <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: HEX[m.tone] }} />

@@ -91,7 +91,7 @@ export default function Analyze() {
       <div className="mt-7"><Ring done={done} /></div>
       <div className="mt-5 h-16 text-center text-xl font-medium" role="status">
         <AnimatePresence mode="wait">
-          <motion.p key={step} initial={{ opacity: 0, y: 10 }} animate={still ? { opacity: 1, y: 0 } : { opacity: [0, 1, 0.55, 1], y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: still ? 0.2 : 1.2 }}>
+          <motion.p key={step} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.24 }}>
             {t(`an.${step}` as Key)}…
           </motion.p>
         </AnimatePresence>

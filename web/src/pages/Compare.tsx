@@ -21,7 +21,7 @@ export default function Compare() {
         <>
           <div className="grid grid-cols-2 gap-3">
             {data.map((r, i) => (
-              <Card key={i} tilt glow={TONE[r.verdict]} className="p-4 text-center">
+              <Card key={i} glow={TONE[r.verdict]} className="p-4 text-center">
                 <p className="text-sm font-medium text-fg-3">{i === 0 ? "A" : "B"}</p>
                 <p className="mb-2 break-all text-lg font-medium">{r.plate}</p>
                 <VerdictTag verdict={r.verdict} />

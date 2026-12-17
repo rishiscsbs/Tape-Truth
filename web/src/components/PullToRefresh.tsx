@@ -5,6 +5,7 @@ import { RefreshCw } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 const TRIGGER = 80;
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function PullToRefresh({ onRefresh, children }: { onRefresh: () => Promise<unknown> | void; children: ReactNode }) {
   const y = useMotionValue(0);
@@ -21,12 +22,12 @@ export function PullToRefresh({ onRefresh, children }: { onRefresh: () => Promis
       if (pull >= TRIGGER) {
         navigator.vibrate?.(15);
         setBusy(true);
-        animate(y, 60, { type: "spring", stiffness: 300, damping: 25 });
+        animate(y, 60, { duration: 0.2, ease: EASE });
         Promise.resolve(onRefresh()).finally(() => {
           setBusy(false);
-          animate(y, 0, { type: "spring", stiffness: 260, damping: 18 });
+          animate(y, 0, { duration: 0.3, ease: EASE });
         });
-      } else animate(y, 0, { type: "spring", stiffness: 500, damping: 16 });
+      } else animate(y, 0, { duration: 0.3, ease: EASE });
     },
     { axis: "y", filterTaps: true, pointer: { touch: true } },
   );

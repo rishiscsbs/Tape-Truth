@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { t } from "../i18n";
 
-const SPRING = { type: "spring", stiffness: 380, damping: 34 } as const;
+const SPRING = { duration: 0.36, ease: [0.22, 1, 0.36, 1] } as const; // sheets and expanding cards
 
 /** Bottom sheet: slides up, drag the handle (or the sheet) down to close. Render inside <AnimatePresence>. */
 export function Sheet({ onClose, label, children }: { onClose: () => void; label: string; children: ReactNode }) {

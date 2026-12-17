@@ -29,10 +29,10 @@ export function SyncBadge() {
   return (
     <AnimatePresence>
       {queue.length > 0 && (
-        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={{ type: "spring", stiffness: 400, damping: 18 }}>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
           <Link to="/records" aria-label={t("q.pending", { n: queue.length })} className="flex min-h-11 items-center gap-2 rounded-xl border border-amber/60 bg-amber/15 px-3 font-medium text-amber">
-            <motion.span animate={waiting ? { y: [0, -3, 0] } : { y: 0 }} transition={{ duration: 1.2, repeat: waiting ? Infinity : 0 }}><CloudUpload /></motion.span>
-            <motion.span key={queue.length} initial={{ scale: 1.8 }} animate={{ scale: 1 }}>{queue.length}</motion.span>
+            <CloudUpload />
+            <span className="tabular-nums">{queue.length}</span>
           </Link>
         </motion.div>
       )}

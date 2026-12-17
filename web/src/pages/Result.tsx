@@ -5,9 +5,8 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { CountUp } from "../components/CountUp";
 import { FlipBadge } from "../components/FlipBadge";
 import { ProgressRing } from "../components/ProgressRing";
-import { confettiBurst } from "../lib/celebrate";
 import { HeatmapCompare } from "../components/HeatmapCompare";
-import { Card, errorText, GlowButton, HEX, LoadError, Page, rise, Skeletons, stagger, toast, TONE } from "../components/ui";
+import { Card, EASE, errorText, GlowButton, HEX, LoadError, Page, rise, Skeletons, stagger, toast, TONE } from "../components/ui";
 import { reasonText, t, useLang } from "../i18n";
 import { api, downloadPdf, useLoad, verifyLink, type ApiError, type RecordDetail } from "../lib/api";
 import { vibrateFor } from "../lib/feedback";
@@ -26,12 +25,7 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
 
   useEffect(() => {
     if (fresh) vibrateFor(rec.verdict);
-    if (rec.verdict === "PASS") {
-      const id = setTimeout(() => void confettiBurst(), 450);
-      return () => clearTimeout(id);
-    }
   }, [fresh, rec.verdict]);
-  const fail = rec.verdict === "FAIL";
 
   const pdf = async () => {
     setSaving(true);
@@ -43,14 +37,12 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
     <motion.div className="space-y-8" variants={stagger} initial="hidden" animate="show">
       <motion.section
         className="glass px-5 pb-6 pt-8 text-center" variants={rise} style={{ borderColor: c + "55" }}
-        animate={still ? undefined : { opacity: 1, y: 0, x: fail ? [0, -14, 12, -10, 8, -5, 3, 0] : 0 }}
-        transition={{ x: { delay: 0.55, duration: 0.6 }, default: { duration: 0.3 } }}
       >
         <motion.p
           className="mx-auto w-fit rounded-2xl border-4 px-6 pb-1 pt-2 text-4xl font-semibold"
           style={{ color: c, borderColor: c }}
-          initial={still ? false : { scale: 3.2, opacity: 0, rotate: -22 }} animate={{ scale: 1, opacity: 1, rotate: -5 }}
-          transition={{ type: "spring", stiffness: 380, damping: 17, delay: 0.15 }}
+          initial={still ? false : { scale: 1.15, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.36, ease: EASE, delay: 0.15 }}
         >
           {t(`v.${rec.verdict}`)}
         </motion.p>
@@ -77,7 +69,7 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
 
       {r.counterfeit && (
         <motion.div role="alert" variants={rise} className="flex gap-4 rounded-2xl border border-neon/50 bg-neon/10 p-5">
-          <motion.span animate={still ? undefined : { scale: [1, 1.2, 1] }} transition={{ duration: 1.1, repeat: Infinity }} className="text-neon"><TriangleAlert /></motion.span>
+          <span className="text-neon"><TriangleAlert /></span>
           <div><h2 className="text-xl font-medium">{t("res.fakeT")}</h2><p className="mt-1 text-fg">{t("res.fakeD")}</p></div>
         </motion.div>
       )}
@@ -85,13 +77,13 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
       <motion.section variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}>
         <h2 className="mb-3 text-xl font-medium">{t("res.why")}</h2>
         <ul className="flex flex-wrap gap-2">
-          {r.reasons.map((x, i) => {
+          {r.reasons.map((x) => {
             const good = GOOD_REASONS.has(x.code);
             const k = HEX[good ? "green" : rec.verdict === "MARGINAL" ? "amber" : "red"];
             return (
-              <motion.li key={x.code} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.6 + i * 0.12, type: "spring" }} className="flex min-h-11 items-center gap-2 rounded-lg border px-3 py-2" style={{ borderColor: k + "55", background: k + "14" }}>
+              <li key={x.code} className="flex min-h-11 items-center gap-2 rounded-lg border px-3 py-2" style={{ borderColor: k + "55", background: k + "14" }}>
                 {good ? <CircleCheck className="text-fg-2" /> : <CircleAlert className="text-fg-2" />}{reasonText(x)}
-              </motion.li>
+              </li>
             );
           })}
         </ul>

@@ -4,8 +4,6 @@ import { useDrag } from "@use-gesture/react";
 import { Component, Suspense, useRef, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useOutlet } from "react-router-dom";
 import { t, useLang, type Key } from "../i18n";
-import { Cursor, TapBurst } from "./FX";
-import { SmoothScroll } from "./SmoothScroll";
 import { SyncBadge } from "./SyncBadge";
 import { GlowButton, Page, Skeletons, Toasts } from "./ui";
 
@@ -35,9 +33,9 @@ const first = (path: string) => path.split("/")[1] ?? "";
 const rankOf = (path: string) => RANK[first(path)] ?? 0;
 
 const slide = {
-  enter: (d: number) => ({ x: `${d * 40}%`, opacity: 0 }),
+  enter: (d: number) => ({ x: d * 32, opacity: 0 }),
   center: { x: 0, opacity: 1 },
-  exit: (d: number) => ({ x: `${d * -40}%`, opacity: 0 }),
+  exit: (d: number) => ({ x: d * -32, opacity: 0 }),
 };
 
 /** Keeps a failed screen (e.g. a chunk that did not download) from blanking the app. */
@@ -73,13 +71,12 @@ export default function Layout() {
       const i = SWIPE_TABS.indexOf(pathname); // only from a tab's own screen, not from details
       if (i < 0) return;
       const next = SWIPE_TABS[i - sx];
-      if (next) (navigator.vibrate?.(10), nav(next));
+      if (next) nav(next);
     },
     { axis: "x", filterTaps: true, pointer: { touch: true }, swipe: { distance: 60, velocity: 0.4 } },
   );
   return (
     <>
-      <SmoothScroll />
       <header className="mx-auto flex h-16 max-w-xl items-center justify-between gap-3 px-4">
         <Link to="/" className="flex min-h-12 items-center gap-3 text-xl font-medium">
           <span aria-hidden className="h-3 w-8 rounded-sm" style={{ background: TAPE }} />
@@ -91,7 +88,7 @@ export default function Layout() {
       <AnimatePresence mode="wait" custom={dir.current} initial={false}>
         <motion.div
           key={pathname} custom={dir.current} variants={slide} initial="enter" animate="center" exit="exit"
-          transition={{ x: { type: "spring", stiffness: 420, damping: 38 }, opacity: { duration: 0.18 } }}
+          transition={{ duration: 0.24, ease: EASE }}
         >
           <Boundary>
             <Suspense fallback={<div className="mx-auto max-w-xl p-4 pt-10"><Skeletons /></div>}>{outlet}</Suspense>
@@ -114,8 +111,6 @@ export default function Layout() {
         </div>
       </nav>
       <Toasts />
-      <TapBurst />
-      <Cursor />
     </>
   );
 }

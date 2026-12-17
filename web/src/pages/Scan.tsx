@@ -36,7 +36,7 @@ function PhotoInput({ on, photo, onPhoto }: { on: boolean; photo: Blob | null; o
   const Icon = on ? Zap : ZapOff;
   return (
     <label className="glass relative flex aspect-[3/4] cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden p-3 text-center focus-within:outline focus-within:outline-[3px] focus-within:outline-accent">
-      {photo && url && <motion.img initial={{ opacity: 0, scale: 1.1 }} animate={{ opacity: 1, scale: 1 }} src={url} alt="" className="absolute inset-0 h-full w-full object-cover" />}
+      {photo && url && <motion.img initial={{ opacity: 0 }} animate={{ opacity: 1 }} src={url} alt="" className="absolute inset-0 h-full w-full object-cover" />}
       {!photo && <><ImagePlus className="icon-lg text-fg-3" /><span className="text-fg-2">{t("scan.pick")}</span></>}
       <span className={`absolute inset-x-2 bottom-2 flex items-center justify-center gap-2 rounded-xl px-2 py-3 font-medium ${on ? "bg-amber text-night-950" : "bg-night-700"}`}>
         <Icon />{t(on ? "scan.photoF" : "scan.photoA")}

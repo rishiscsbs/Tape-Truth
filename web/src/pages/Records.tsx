@@ -54,7 +54,7 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ r, picking, picke
         drag={picking ? false : "x"} dragDirectionLock dragConstraints={{ left: -ACTIONS_W, right: 0 }} dragElastic={0.08}
         onDragStart={() => (stopPress(), setDragged(true))}
         onPointerDown={startPress} onPointerUp={stopPress} onPointerCancel={stopPress} onPointerLeave={stopPress}
-        onContextMenu={(e) => e.preventDefault()} onDragEnd={end} animate={slide} transition={{ type: "spring", stiffness: 420, damping: 36 }}
+        onContextMenu={(e) => e.preventDefault()} onDragEnd={end} animate={slide} transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
         aria-pressed={picking ? picked : undefined}
         onClick={() => dragged || (picking ? onPick() : open ? settle(false) : nav(`/result/${r.id}`))}
         className={`relative flex min-h-20 w-full items-center gap-3 row p-4 text-left ${picked ? "border-[#6ea8ff]" : "border-[var(--line)]"}`}
@@ -81,7 +81,7 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ r, picking, picke
                 [GitCompareArrows, t("rec.compare"), () => (setMenu(false), onCompare())],
                 [FileDown, "PDF", () => (setMenu(false), pdf())],
               ] as const).map(([Icon, label, go]) => (
-                <motion.button key={label} variants={rise} whileTap={{ scale: 0.95 }} onClick={go} className="row flex min-h-24 flex-col items-center justify-center gap-2 font-medium">
+                <motion.button key={label} variants={rise} whileTap={{ scale: 0.97 }} onClick={go} className="row flex min-h-24 flex-col items-center justify-center gap-2 font-medium">
                   <Icon  className="text-fg-2" />{label}
                 </motion.button>
               ))}
