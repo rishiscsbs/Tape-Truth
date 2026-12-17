@@ -23,7 +23,7 @@
     background: #0b0418;
   }
   body {
-    @apply min-h-dvh bg-night-950 font-sans text-slate-100 antialiased;
+    @apply min-h-dvh font-sans text-slate-100 antialiased;
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
   }

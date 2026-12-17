@@ -3,6 +3,7 @@ import { ClipboardList, ScanLine, Settings, Truck, type LucideIcon } from "lucid
 import { Component, Suspense, type ReactNode } from "react";
 import { Link, NavLink, useLocation, useOutlet } from "react-router-dom";
 import { LANGS, setLang, t, useLang, type Key, type Lang } from "../i18n";
+import { Aurora } from "./Aurora";
 import { SyncBadge } from "./SyncBadge";
 import { GlowButton, Page, Skeletons, Toasts } from "./ui";
 
@@ -47,6 +48,7 @@ export default function Layout() {
   const outlet = useOutlet();
   return (
     <>
+      <Aurora />
       <header className="mx-auto flex max-w-xl items-center justify-between gap-3 px-4 pt-4">
         <Link to="/" className="flex min-h-11 items-center gap-2.5 text-xl font-extrabold tracking-tight">
           <span aria-hidden className="h-4 w-10 rounded-sm shadow-[0_0_14px_#ff3b3b99]" style={{ background: "repeating-linear-gradient(90deg,#ff3b3b 0 10px,#fff 10px 20px)" }} />
