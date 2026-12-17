@@ -34,3 +34,6 @@ api/tests/fixtures/synthetic/
 
 # Impeccable: per-machine settings
 .impeccable/config.local.json
+
+# Claude Code local settings and skills
+.claude/
