@@ -31,13 +31,15 @@ export function Aurora() {
 
   useEffect(() => {
     target.current = (MOODS[page] ?? MOODS[""]).map(hexRgb);
-  }, [page]);
+    if (still) mood.current = target.current; // no colour fade, but still the page's mood on next paint
+  }, [page, still]);
 
   useEffect(() => {
     const cv = ref.current!;
     const ctx = cv.getContext("2d")!;
     const weak = lowEnd();
-    const scale = weak ? 0.35 : 0.5; // blobs are blurry anyway: draw small, let CSS upscale
+    // Blobs are soft anyway: draw small (≤ ~150k px) and let CSS upscale.
+    const scale = Math.min(weak ? 0.35 : 0.5, Math.sqrt(150_000 / (innerWidth * innerHeight)));
     const count = still ? 0 : weak ? 18 : 46;
     let w = 0, h = 0, raf = 0, t = 0;
     const ptr = { x: 0.5, y: 0.5, sx: 0.5, sy: 0.5 };
@@ -48,8 +50,11 @@ export function Aurora() {
     };
     const move = (e: PointerEvent) => ((ptr.x = e.clientX / innerWidth), (ptr.y = e.clientY / innerHeight));
 
-    const frame = () => {
-      t += still ? 0 : 0.0025;
+    let last = 0;
+    const frame = (now = 0) => {
+      if (weak && now - last < 32) return void (raf = requestAnimationFrame(frame));
+      last = now;
+      t += still ? 0 : weak ? 0.005 : 0.0025;
       ptr.sx += (ptr.x - ptr.sx) * 0.04;
       ptr.sy += (ptr.y - ptr.sy) * 0.04;
       mood.current = mood.current.map((c, i) => c.map((v, k) => v + (target.current[i][k] - v) * 0.03));
@@ -97,5 +102,5 @@ export function Aurora() {
     };
   }, [still]);
 
-  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 -z-10 h-full w-full" style={{ filter: "blur(28px) saturate(130%)", transform: "scale(1.1)" }} />;
+  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 -z-10 h-full w-full"  />;
 }
