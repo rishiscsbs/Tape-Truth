@@ -35,7 +35,7 @@ export function HeatmapCompare({ record }: { record: RecordDetail }) {
     zoom = { transform: `scale(${k})`, transformOrigin: `${pos((x0 + x1) / 2, size[0])}% ${pos((y0 + y1) / 2, size[1])}%` };
   }
   return (
-    <div data-noswipe className="relative overflow-hidden rounded-2xl border border-[var(--line)] bg-black focus-within:outline focus-within:outline-[3px] focus-within:outline-[#6ea8ff]">
+    <div data-noswipe className="relative overflow-hidden rounded-2xl border border-[var(--line)] bg-black focus-within:outline focus-within:outline-[3px] focus-within:outline-[#1c1c1c]">
       <img src={photo} alt={t("res.photo")} className="block w-full" style={zoom} />
       <motion.div className="absolute inset-0" style={{ clipPath: clip }}>
         <img src={heat} alt={t("res.map")} className="block w-full" style={zoom} onLoad={(e) => setSize([e.currentTarget.naturalWidth, e.currentTarget.naturalHeight])} />

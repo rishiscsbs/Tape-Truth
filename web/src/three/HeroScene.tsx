@@ -22,12 +22,12 @@ function Scene({ still }: { still: boolean }) {
   });
   return (
     <>
-      <ambientLight intensity={1.1} />
-      <directionalLight position={[4, 8, 6]} intensity={2.4} />
-      <directionalLight position={[-6, 3, -2]} intensity={0.8} />
+      <ambientLight intensity={0.45} /><hemisphereLight args={["#fff3e2", "#2a3440", 0.6]} />
+      <directionalLight position={[-2.5, 7, 10]} intensity={3.6} color="#fff1dc" />
+      <directionalLight position={[-6, 3, -2]} intensity={0.35} />
       <group position={[0, -0.2, 0]}>
         <Truck mono glow={() => glow.current} />
-        <ContactShadows position={[0, 0.001, -3]} scale={[9, 12]} blur={2.6} opacity={0.35} far={4} frames={1} />
+        <ContactShadows position={[0, 0.001, -3]} scale={[9, 12]} blur={2.2} opacity={0.55} far={4} frames={1} />
       </group>
       <OrbitControls
         target={[0, 1.6, -2]} enableZoom={false} enablePan={false} enableDamping={!still}

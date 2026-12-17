@@ -1,3 +1,4 @@
+import { Grade, Sky } from "./Sky";
 import { AnimatePresence, motion } from "framer-motion";
 import { ClipboardList, House, ScanLine, Settings, Truck, type LucideIcon } from "lucide-react";
 import { useDrag } from "@use-gesture/react";
@@ -78,6 +79,8 @@ export default function Layout() {
   const isHome = pathname === "/";
   return (
     <>
+      <Sky />
+      <Grade />
       <header className={`relative z-50 mx-auto flex h-16 items-center justify-between gap-4 px-4 lg:px-[5%] ${isHome ? "" : "max-w-none"}`}>
         <Link to="/" className="flex min-h-12 items-center gap-3" aria-label={t("app.title")}>
           <span aria-hidden className="h-2.5 w-7 rounded-[2px]" style={{ background: TAPE }} />

@@ -52,7 +52,7 @@ function View({ result, visible }: { result: Analysis; visible: number }) {
       <Card className="mt-4 p-5">
         <div className="flex items-baseline justify-between"><label htmlFor="dist" className="font-medium text-fg-2">{t("night.distance")}</label><output htmlFor="dist" className="font-display text-5xl leading-none tabular-nums">{distance} m</output></div>
         <div className="relative mt-3">
-          <input id="dist" type="range" min={0} max={MAX_M} value={distance} onChange={(e) => setDistance(+e.target.value)} className="range h-11 w-full" style={{ background: `linear-gradient(90deg, #4cc38a66 ${mark}%, #e5484d66 ${mark}%) center / 100% 10px no-repeat` }} />
+          <input id="dist" type="range" min={0} max={MAX_M} value={distance} onChange={(e) => setDistance(+e.target.value)} className="range h-11 w-full" style={{ background: `linear-gradient(90deg, #6f8f6a66 ${mark}%, #a33f2c66 ${mark}%) center / 100% 10px no-repeat` }} />
           <p className="mt-1 text-center font-medium text-neon">{t("night.beyond", { m: visible })} ({t("common.indicative")})</p>
         </div>
       </Card>

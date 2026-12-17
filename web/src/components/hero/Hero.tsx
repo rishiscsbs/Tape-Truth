@@ -29,7 +29,7 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative isolate h-[calc(100svh-8rem)] min-h-[34rem] overflow-hidden lg:h-[calc(100svh-4rem)] lg:min-h-[40rem]">
       {/* The word sits behind everything; the truck covers its middle letters. */}
-      <p aria-hidden className="hero-word pointer-events-none absolute inset-x-0 top-[30%] z-0 select-none text-center lg:top-[14%]">VISIBLE</p>
+      <p aria-hidden className="hero-word pointer-events-none absolute inset-x-0 top-[25%] z-0 select-none text-center lg:top-[14%]">VISIBLE</p>
 
       <OrbitLayer theta={theta} layer="back" className="z-10" />
       <div className="absolute inset-x-0 bottom-[14%] top-[12%] z-20 lg:bottom-[10%]">

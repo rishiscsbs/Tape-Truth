@@ -6,23 +6,23 @@ import { Sheet } from "./motion";
 import { GlowButton } from "./ui";
 
 const loop = { duration: 2.4, repeat: Infinity, ease: "easeInOut" } as const;
-const tape = <path d="M112 84h150" stroke="#e5484d" strokeWidth="14" strokeDasharray="20 20" />;
+const tape = <path d="M112 84h150" stroke="#a33f2c" strokeWidth="14" strokeDasharray="20 20" />;
 const tapeWhite = <path d="M132 84h130" stroke="#fff" strokeWidth="14" strokeDasharray="20 20" />;
 const card = (
   <g>
     <rect x="40" y="60" width="62" height="46" rx="4" fill="#fff" />
     {[[44, 64], [86, 64], [44, 90], [86, 90]].map(([x, y]) => <rect key={`${x}${y}`} x={x} y={y} width="12" height="12" fill="#05070f" />)}
-    <rect x="72" y="77" width="11" height="11" fill="#e0a13a" />
+    <rect x="72" y="77" width="11" height="11" fill="#b5832b" />
   </g>
 );
-const phone = <rect x="-13" y="-24" width="26" height="48" rx="5" fill="#0a0f1e" stroke="#6ea8ff" strokeWidth="3" />;
+const phone = <rect x="-13" y="-24" width="26" height="48" rx="5" fill="#0a0f1e" stroke="#1c1c1c" strokeWidth="3" />;
 
 const ART: ReactNode[] = [
   <>{tape}{tapeWhite}<motion.g animate={{ x: [-50, 0, 0], opacity: [0, 1, 1], rotate: [-12, 0, 0] }} transition={loop}>{card}</motion.g></>,
   <>
     <g transform="translate(0 -30)">{card}{tape}{tapeWhite}</g>
     <motion.g animate={{ y: [110, 152, 152], x: [150, 150, 150] }} transition={loop}>{phone}</motion.g>
-    <motion.path d="M70 88v64" stroke="#4cc38a" strokeWidth="4" strokeDasharray="6 5" animate={{ pathLength: [0, 1, 1] }} transition={loop} />
+    <motion.path d="M70 88v64" stroke="#6f8f6a" strokeWidth="4" strokeDasharray="6 5" animate={{ pathLength: [0, 1, 1] }} transition={loop} />
   </>,
   <>
     <motion.g animate={{ opacity: [0.25, 0.25, 1, 1, 0.25] }} transition={loop}>{card}{tape}{tapeWhite}</motion.g>
@@ -49,7 +49,7 @@ export function Onboarding({ onClose }: { onClose: () => void }) {
           </motion.div>
         </AnimatePresence>
         <div className="mb-5 flex justify-center gap-2" aria-hidden>
-          {ART.map((_, k) => <motion.span key={k} className="h-2 rounded-full" animate={{ width: k === i ? 28 : 8, backgroundColor: k === i ? "#6ea8ff" : "#ffffff44" }} />)}
+          {ART.map((_, k) => <motion.span key={k} className="h-2 rounded-full" animate={{ width: k === i ? 28 : 8, backgroundColor: k === i ? "#1c1c1c" : "#1c1c1c33" }} />)}
         </div>
         <GlowButton autoFocus className="w-full" onClick={() => (i < 2 ? setI(i + 1) : close())}>{t(i < 2 ? "common.next" : "on.start")}</GlowButton>
       </div>

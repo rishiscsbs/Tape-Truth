@@ -74,7 +74,7 @@ export default function Scan() {
           <label className="label" htmlFor="plate">{t("scan.plate")}</label>
           <input
             id="plate" value={plate} maxLength={14} autoCapitalize="characters" autoComplete="off" spellCheck={false} placeholder="TN 01 AB 1234"
-            className="field border-2 text-center font-mono text-2xl font-medium tracking-widest" style={{ borderColor: valid ? "#4cc38a" : touched ? "#e5484d" : undefined }}
+            className="field border-2 text-center font-mono text-2xl font-medium tracking-widest" style={{ borderColor: valid ? "#6f8f6a" : touched ? "#a33f2c" : undefined }}
             onChange={(e) => setPlate(e.target.value.toUpperCase())} onBlur={() => setTouched(plate !== "")}
             aria-invalid={touched && !valid} aria-describedby="plate-hint"
           />

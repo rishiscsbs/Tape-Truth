@@ -12,7 +12,7 @@ export default function Retake() {
   return (
     <Page title={t("v.RETAKE")}>
       <Card glow="amber" className="p-5">
-        <h2 className="font-display text-3xl text-amber">{t("res.retakeT")}</h2>
+        <h2 className="font-display text-3xl text-ochre">{t("res.retakeT")}</h2>
         <ul className="mt-4 space-y-3 text-lg">
           {res.reasons.map((r) => <li key={r.code} className="rounded-2xl bg-amber/10 p-4">{reasonText(r)}</li>)}
         </ul>

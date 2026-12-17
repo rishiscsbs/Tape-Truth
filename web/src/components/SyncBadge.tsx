@@ -30,7 +30,7 @@ export function SyncBadge() {
     <AnimatePresence>
       {queue.length > 0 && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
-          <Link to="/records" aria-label={t("q.pending", { n: queue.length })} className="flex min-h-11 items-center gap-2 rounded-xl border border-amber/60 bg-amber/15 px-3 font-medium text-amber">
+          <Link to="/records" aria-label={t("q.pending", { n: queue.length })} className="flex min-h-11 items-center gap-2 rounded-xl border border-amber/60 bg-amber/15 px-3 font-medium text-ochre">
             <CloudUpload />
             <span className="tabular-nums">{queue.length}</span>
           </Link>

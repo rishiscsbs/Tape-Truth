@@ -59,10 +59,10 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ i, r, picking, pi
         onContextMenu={(e) => e.preventDefault()} onDragEnd={end} animate={slide} transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
         aria-pressed={picking ? picked : undefined}
         onClick={() => dragged || (picking ? onPick() : open ? settle(false) : nav(`/result/${r.id}`))}
-        className={`relative flex min-h-20 w-full items-center gap-3 row p-4 text-left ${picked ? "border-[#6ea8ff]" : "border-[var(--line)]"}`}
+        className={`relative flex min-h-20 w-full items-center gap-3 row p-4 text-left ${picked ? "border-[#1c1c1c]" : "border-[var(--line)]"}`}
         style={{ touchAction: "pan-y" }}
       >
-        {picking && <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 ${picked ? "border-[#6ea8ff] bg-[#6ea8ff] text-night-950" : "border-white/40"}`}>{picked && <Check size={18} />}</span>}
+        {picking && <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 ${picked ? "border-[#1c1c1c] bg-[#1c1c1c] text-night-950" : "border-ink/40"}`}>{picked && <Check size={18} />}</span>}
         <span className="min-w-0 flex-1">
           <span className="block font-mono text-lg font-medium tracking-wider">{r.plate}</span>
           <span className="block text-fg-3">{formatDate(r.captured_at)}<span aria-hidden className="mx-2">·</span>{t(`zone.${r.zone}`)}</span>

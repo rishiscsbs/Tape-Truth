@@ -24,8 +24,8 @@ function Ring({ done }: { done: boolean }) {
   return (
     <div className="relative mx-auto h-36 w-36">
       <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90" aria-hidden>
-        <circle cx="60" cy="60" r={R} fill="none" stroke="#ffffff1a" strokeWidth="9" />
-        <motion.circle cx="60" cy="60" r={R} fill="none" stroke="#6ea8ff" strokeWidth="9" strokeLinecap="round" strokeDasharray={2 * Math.PI * R} style={{ strokeDashoffset: offset }} />
+        <circle cx="60" cy="60" r={R} fill="none" stroke="#1c1c1c1a" strokeWidth="9" />
+        <motion.circle cx="60" cy="60" r={R} fill="none" stroke="#1c1c1c" strokeWidth="9" strokeLinecap="round" strokeDasharray={2 * Math.PI * R} style={{ strokeDashoffset: offset }} />
       </svg>
       <motion.span className="absolute inset-0 grid place-items-center font-mono text-2xl tabular-nums">{label}</motion.span>
     </div>

@@ -6,7 +6,7 @@ import { CountUp } from "../components/CountUp";
 import { FlipBadge } from "../components/FlipBadge";
 import { ProgressRing } from "../components/ProgressRing";
 import { HeatmapCompare } from "../components/HeatmapCompare";
-import { Card, EASE, errorText, GlowButton, HEX, LoadError, Page, rise, Skeletons, stagger, toast, TONE } from "../components/ui";
+import { Card, EASE, errorText, GlowButton, HEX, LoadError, Page, rise, Skeletons, stagger, toast, TONE, TONE_INK } from "../components/ui";
 import { reasonText, t, useLang } from "../i18n";
 import { api, downloadPdf, useLoad, verifyLink, type ApiError, type RecordDetail } from "../lib/api";
 import { vibrateFor } from "../lib/feedback";
@@ -40,7 +40,7 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
       >
         <motion.p
           className="mx-auto w-fit rounded-2xl border-4 px-6 pb-1 pt-2 font-display text-5xl uppercase leading-none"
-          style={{ color: c, borderColor: c }}
+          style={{ color: TONE_INK[tone], borderColor: c }}
           initial={still ? false : { scale: 1.15, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.36, ease: EASE, delay: 0.15 }}
         >

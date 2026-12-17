@@ -58,7 +58,7 @@ function Tape({ pieces, color, base = color, glow }: { pieces: Piece[]; color: s
 // Colour per part: the night scene keeps the original paint, the hero renders the truck in black and white.
 const PAINT = {
   colour: { body: "#26375c", seam: "#0b1120", metal: "#8592ad", chassis: "#111827", bumper: "#3a455e", lamp: "#5a1016", plate: "#d9c24a", tyre: "#0a0c12", cab: "#7a2a22" },
-  mono: { body: "#e6e4df", seam: "#1c1c1c", metal: "#9a9a9a", chassis: "#1c1c1c", bumper: "#4a4a4a", lamp: "#2b2b2b", plate: "#cfcfcf", tyre: "#141414", cab: "#3c3c3c" },
+  mono: { body: "#f3f1ec", seam: "#0d0d0d", metal: "#6e6e6e", chassis: "#0d0d0d", bumper: "#1f1f1f", lamp: "#151515", plate: "#ececec", tyre: "#080808", cab: "#262626" },
 };
 
 export function Truck({ glow, length = 6, tape = 0.09, night, mono }: { glow: () => number; length?: number; tape?: number; night?: boolean; mono?: boolean }) {
