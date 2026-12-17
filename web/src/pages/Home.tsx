@@ -4,7 +4,7 @@ import { lazy, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Lazy3D } from "../components/Lazy3D";
 import { Truck2D } from "../components/Truck2D";
-import { Card, GlowButton, HEX, Page, Reveal, rise, stagger, toast, type Tone } from "../components/ui";
+import { Card, GlowButton, HEX, Page, rise, stagger, toast, type Tone } from "../components/ui";
 import { t, useLang } from "../i18n";
 import { prepareDemo, type DemoKind } from "../lib/flow";
 import { hasWebGL } from "../lib/webgl";
@@ -38,7 +38,6 @@ export default function Home() {
       <motion.p variants={rise} className="mt-3 text-lg text-fg-2">{t("home.sub")}</motion.p>
       <GlowButton variants={rise} className="mt-5 w-full" onClick={() => nav("/scan")}><ScanLine />{t("home.start")}</GlowButton>
 
-      <Reveal>
       <motion.h2 variants={rise} className="mt-10 text-xl font-medium">{t("home.demo")}</motion.h2>
       <motion.p variants={rise} className="mb-4 text-fg-2">{t("home.demoHint")}</motion.p>
       <motion.div variants={stagger} className="grid grid-cols-3 gap-3">
@@ -54,7 +53,6 @@ export default function Home() {
           </Card>
         ))}
       </motion.div>
-      </Reveal>
     </Page>
   );
 }

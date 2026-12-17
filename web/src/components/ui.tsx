@@ -78,15 +78,6 @@ export function Chip({ active, tone = "blue", className = "", children, ...rest 
 export const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
 export const rise = { hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: EASE } } } as const;
 
-/** Section that slides in when scrolled into view. */
-export function Reveal({ className = "", children, ...rest }: HTMLMotionProps<"section">) {
-  return (
-    <motion.section className={className} variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }} {...rest}>
-      {children}
-    </motion.section>
-  );
-}
-
 export function VerdictTag({ verdict }: { verdict: Verdict }) {
   const c = HEX[TONE[verdict]];
   return (

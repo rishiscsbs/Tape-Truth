@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { Sheet } from "../components/motion";
 import { PendingScans } from "../components/PendingScans";
 import { PullToRefresh } from "../components/PullToRefresh";
-import { Card, Chip, errorText, GlowButton, LoadError, Page, rise, Skeleton, Skeletons, stagger, toast, TONE, VerdictTag, type Tone } from "../components/ui";
+import { Card, Chip, EASE, errorText, GlowButton, LoadError, Page, rise, Skeleton, Skeletons, stagger, toast, TONE, VerdictTag, type Tone } from "../components/ui";
 import { formatDate, t, useLang } from "../i18n";
 import { api, downloadPdf, useLoad, type ApiError, type RecordSummary } from "../lib/api";
 import { useQueue } from "../lib/queue";
@@ -14,9 +14,9 @@ const RecordsMap = lazy(() => import("../components/RecordsMap"));
 const FILTERS = ["PASS", "MARGINAL", "FAIL"] as const;
 const ACTIONS_W = 192;
 
-type RowProps = { r: RecordSummary; picking: boolean; picked: boolean; onPick: () => void; onCompare: () => void };
+type RowProps = { i: number; r: RecordSummary; picking: boolean; picked: boolean; onPick: () => void; onCompare: () => void };
 
-const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ r, picking, picked, onPick, onCompare }, ref) {
+const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ i, r, picking, picked, onPick, onCompare }, ref) {
   const nav = useNavigate();
   const slide = useAnimationControls();
   const [open, setOpen] = useState(false);
@@ -44,7 +44,9 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ r, picking, picke
   const pdf = () => downloadPdf(r.id, r.plate).catch((e) => toast(errorText(e as ApiError), "red"));
   const act = "flex flex-1 flex-col items-center justify-center gap-1 text-xs font-medium";
   return (
-    <motion.li ref={ref} layout variants={rise} exit={{ opacity: 0, scale: 0.9 }} className="relative overflow-hidden rounded-xl" data-noswipe>
+    <motion.li
+      ref={ref} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+      transition={{ duration: 0.3, ease: EASE, delay: Math.min(i, 5) * 0.05 }} className="relative overflow-hidden rounded-xl" data-noswipe>
       <div className="absolute inset-y-px right-px flex overflow-hidden rounded-r-xl" style={{ width: ACTIONS_W }} {...{ inert: open ? undefined : "" }}>
         <button className={`${act} bg-night-700`} onClick={() => nav(`/night/${r.id}`)}><Moon />{t("night.title")}</button>
         <button className={`${act} bg-night-600`} onClick={() => (settle(false), onCompare())}><GitCompareArrows />{t("rec.compare")}</button>
@@ -140,11 +142,11 @@ export default function Records() {
           ) : (
             <>
               <p className="mb-3 text-fg-3">{picks ? t("rec.pick") : t("rec.swipe")}</p>
-              <motion.ul className="space-y-2" variants={stagger} initial="hidden" animate="show">
+              <ul className="space-y-2">
                 <AnimatePresence mode="popLayout">
-                  {shown.map((r) => <Row key={r.id} r={r} picking={!!picks} picked={!!picks?.includes(r.id)} onPick={() => pick(r.id)} onCompare={() => setPicks([r.id])} />)}
+                  {shown.map((r, i) => <Row key={r.id} i={i} r={r} picking={!!picks} picked={!!picks?.includes(r.id)} onPick={() => pick(r.id)} onCompare={() => setPicks([r.id])} />)}
                 </AnimatePresence>
-              </motion.ul>
+              </ul>
               {!shown.length && <p className="py-8 text-center text-lg text-fg-3">{t("rec.noMatch")}</p>}
             </>
           )}

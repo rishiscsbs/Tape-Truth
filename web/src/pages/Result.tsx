@@ -74,7 +74,7 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
         </motion.div>
       )}
 
-      <motion.section variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}>
+      <motion.section variants={rise}>
         <h2 className="mb-3 text-xl font-medium">{t("res.why")}</h2>
         <ul className="flex flex-wrap gap-2">
           {r.reasons.map((x) => {
@@ -96,15 +96,15 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
         )}
       </motion.section>
 
-      <motion.section variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}>
+      <motion.section variants={rise}>
         <h2 className="text-xl font-medium">{t("res.map")}</h2>
         <p className="mb-3 text-fg-3">{t("res.mapHint")}</p>
         <HeatmapCompare record={rec} />
       </motion.section>
 
-      <motion.div variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}><FlipBadge record={rec} /></motion.div>
+      <motion.div variants={rise}><FlipBadge record={rec} /></motion.div>
 
-      <motion.div variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }} className="grid grid-cols-2 gap-3">
+      <motion.div variants={rise} className="grid grid-cols-2 gap-3">
         {fresh && <GlowButton className="col-span-2" onClick={() => (toast(t("res.saved")), nav("/records"))}><Save />{t("res.save")}</GlowButton>}
         {r.visibility_m !== null && <GlowButton ghost={fresh} className="col-span-2" onClick={() => nav(`/night/${rec.id}`)}><Moon />{t("res.night")}</GlowButton>}
         <GlowButton ghost onClick={pdf} disabled={saving}>{saving ? <LoaderCircle className="animate-spin" /> : <FileDown />}{t("res.pdf")}</GlowButton>
