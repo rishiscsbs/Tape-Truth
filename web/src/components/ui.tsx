@@ -100,7 +100,7 @@ export function Chip({ active, tone = "blue", className = "", children, ...rest 
       whileTap={{ scale: 0.93 }}
       transition={PRESS}
       aria-pressed={active}
-      className={`${className} min-h-11 shrink-0 rounded-full border px-4 font-medium transition-colors ${active ? "text-fg" : "border-[var(--line)] text-fg-2"}`}
+      className={`${className} min-h-12 shrink-0 rounded-[10px] border px-4 font-medium transition-colors ${active ? "text-fg" : "border-[var(--line)] text-fg-2"}`}
       style={active ? { borderColor: HEX[tone] + "99", background: HEX[tone] + "1f" } : undefined}
       {...rest}
     >
@@ -124,13 +124,13 @@ export function Reveal({ className = "", children, ...rest }: HTMLMotionProps<"s
 export function VerdictTag({ verdict }: { verdict: Verdict }) {
   const c = HEX[TONE[verdict]];
   return (
-    <span className="rounded-lg px-2 py-1 text-sm font-medium" style={{ color: c, background: c + "1f" }}>
+    <span className="rounded-md px-2 py-1 text-sm font-medium" style={{ color: c, background: c + "1f" }}>
       {t(`v.${verdict}`)}
     </span>
   );
 }
 
-export const Skeleton = ({ className = "h-20" }: { className?: string }) => <div className={`shimmer rounded-2xl ${className}`} />;
+export const Skeleton = ({ className = "h-20" }: { className?: string }) => <div className={`shimmer rounded-xl ${className}`} />;
 
 export function Skeletons({ n = 4 }: { n?: number }) {
   return (
@@ -179,7 +179,7 @@ export function Toasts() {
             initial={{ opacity: 0, y: -30, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className="flex items-center gap-3 rounded-2xl border border-[var(--line-strong)] bg-night-700 px-5 py-3 font-medium"
+            className="flex items-center gap-3 rounded-xl border border-[var(--line-strong)] bg-night-700 px-5 py-3 font-medium"
           >
             <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: HEX[m.tone] }} />
             {m.text}

@@ -38,12 +38,12 @@
   }
   /* Card: one raised surface and a hairline. Depth comes from surface steps, not shadows. */
   .glass {
-    @apply relative rounded-3xl bg-night-800;
+    @apply relative rounded-2xl bg-night-800;
     border: 1px solid var(--line);
   }
   .btn,
   .btn-ghost {
-    @apply relative inline-flex min-h-14 select-none items-center justify-center gap-2 rounded-2xl px-6 text-lg font-medium disabled:opacity-40;
+    @apply relative inline-flex min-h-14 select-none items-center justify-center gap-2 rounded-[10px] px-6 text-lg font-medium disabled:opacity-40;
   }
   .btn {
     color: #0b0d14;
@@ -58,14 +58,14 @@
     @apply bg-night-600;
   }
   .icon-btn {
-    @apply grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-night-700 text-fg-2;
+    @apply grid h-12 w-12 shrink-0 place-items-center rounded-[10px] bg-night-700 text-fg-2;
     border: 1px solid var(--line);
   }
   .icon-btn:hover {
     @apply bg-night-600 text-fg;
   }
   .field {
-    @apply min-h-14 w-full rounded-2xl bg-night-700 px-4 text-lg text-fg placeholder:text-fg-3;
+    @apply min-h-14 w-full rounded-[10px] bg-night-700 px-4 text-lg text-fg placeholder:text-fg-3;
     border: 1px solid var(--line-strong);
   }
   .field:focus {
@@ -77,7 +77,7 @@
     @apply mb-2 block font-medium text-fg-2;
   }
   .row {
-    @apply rounded-2xl bg-night-800;
+    @apply rounded-xl bg-night-800;
     border: 1px solid var(--line);
   }
   .shimmer {

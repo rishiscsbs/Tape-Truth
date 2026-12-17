@@ -44,8 +44,8 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ r, picking, picke
   const pdf = () => downloadPdf(r.id, r.plate).catch((e) => toast(errorText(e as ApiError), "red"));
   const act = "flex flex-1 flex-col items-center justify-center gap-1 text-xs font-medium";
   return (
-    <motion.li ref={ref} layout variants={rise} exit={{ opacity: 0, scale: 0.9 }} className="relative overflow-hidden rounded-2xl" data-noswipe>
-      <div className="absolute inset-y-px right-px flex rounded-r-2xl" style={{ width: ACTIONS_W }} {...{ inert: open ? undefined : "" }}>
+    <motion.li ref={ref} layout variants={rise} exit={{ opacity: 0, scale: 0.9 }} className="relative overflow-hidden rounded-xl" data-noswipe>
+      <div className="absolute inset-y-px right-px flex overflow-hidden rounded-r-xl" style={{ width: ACTIONS_W }} {...{ inert: open ? undefined : "" }}>
         <button className={`${act} bg-night-700`} onClick={() => nav(`/night/${r.id}`)}><Moon />{t("night.title")}</button>
         <button className={`${act} bg-night-600`} onClick={() => (settle(false), onCompare())}><GitCompareArrows />{t("rec.compare")}</button>
         <button className={`${act} bg-night-700`} onClick={pdf}><FileDown />PDF</button>

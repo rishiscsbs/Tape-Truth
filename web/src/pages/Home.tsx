@@ -30,7 +30,7 @@ export default function Home() {
   };
   return (
     <Page>
-      <div className="relative -mx-4 h-[34dvh] min-h-64 overflow-hidden [mask-image:linear-gradient(transparent,#000_18%,#000_85%,transparent)] sm:mx-0 sm:rounded-3xl">
+      <div className="relative -mx-4 h-[34dvh] min-h-64 overflow-hidden [mask-image:linear-gradient(transparent,#000_18%,#000_85%,transparent)] sm:mx-0 sm:rounded-2xl">
         <Lazy3D fallback={<Truck2D className="mx-auto h-full py-4" />}><HeroScene still={still} /></Lazy3D>
         {hasWebGL() && <p className="pointer-events-none absolute inset-x-0 bottom-6 text-center text-sm text-fg-2">{t("home.drag")}</p>}
       </div>

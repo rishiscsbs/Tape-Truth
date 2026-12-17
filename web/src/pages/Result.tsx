@@ -69,14 +69,14 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
           </div>
         )}
         {rec.confidence && (
-          <p className="mx-auto mt-6 w-fit rounded-full border px-4 py-2 font-medium" style={{ color: HEX[CONF_TONE[rec.confidence]], borderColor: HEX[CONF_TONE[rec.confidence]] + "88" }}>
+          <p className="mx-auto mt-6 flex w-fit items-center gap-2 text-fg-2"><span aria-hidden className="h-2 w-2 rounded-full" style={{ background: HEX[CONF_TONE[rec.confidence]] }} />
             {t("res.confidence")}: {t(`conf.${rec.confidence}`)}
           </p>
         )}
       </motion.section>
 
       {r.counterfeit && (
-        <motion.div role="alert" variants={rise} className="flex gap-4 rounded-3xl border border-neon/50 bg-neon/10 p-5">
+        <motion.div role="alert" variants={rise} className="flex gap-4 rounded-2xl border border-neon/50 bg-neon/10 p-5">
           <motion.span animate={still ? undefined : { scale: [1, 1.2, 1] }} transition={{ duration: 1.1, repeat: Infinity }} className="text-neon"><TriangleAlert /></motion.span>
           <div><h2 className="text-xl font-medium">{t("res.fakeT")}</h2><p className="mt-1 text-fg">{t("res.fakeD")}</p></div>
         </motion.div>
@@ -89,7 +89,7 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
             const good = GOOD_REASONS.has(x.code);
             const k = HEX[good ? "green" : rec.verdict === "MARGINAL" ? "amber" : "red"];
             return (
-              <motion.li key={x.code} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.6 + i * 0.12, type: "spring" }} className="flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 font-medium" style={{ borderColor: k + "88", background: k + "1f" }}>
+              <motion.li key={x.code} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.6 + i * 0.12, type: "spring" }} className="flex min-h-11 items-center gap-2 rounded-lg border px-3 py-2" style={{ borderColor: k + "55", background: k + "14" }}>
                 {good ? <CircleCheck className="text-fg-2" /> : <CircleAlert className="text-fg-2" />}{reasonText(x)}
               </motion.li>
             );
@@ -132,7 +132,7 @@ export default function Result() {
   if (error) return <Page back title={t("rec.title")}><LoadError error={error} retry={reload} /></Page>;
   if (!data) return <Page><Skeletons /></Page>;
   return (
-    <Page back title={data.plate} action={isDemo(data.plate) && <Card className="!rounded-full px-3 py-1 font-medium">{t("common.demo")}</Card>}>
+    <Page back title={data.plate} action={isDemo(data.plate) && <span className="rounded-md bg-night-700 px-2 py-1 text-sm text-fg-2">{t("common.demo")}</span>}>
       <View rec={data} fresh={fresh} />
     </Page>
   );

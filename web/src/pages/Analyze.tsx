@@ -80,7 +80,7 @@ export default function Analyze() {
   if (error) return <Page back title={t("an.title")}><LoadError error={error} retry={() => setAttempt((n) => n + 1)} /></Page>;
   return (
     <Page title={t("an.title")}>
-      <div className="relative h-[38dvh] overflow-hidden rounded-3xl border border-[var(--line)] bg-black">
+      <div className="relative h-[38dvh] overflow-hidden rounded-2xl border border-[var(--line)] bg-black">
         {photo && <img src={photo} alt="" className="h-full w-full scale-150 object-contain" />}
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(#ffffff0d_1px,transparent_1px),linear-gradient(90deg,#ffffff0d_1px,transparent_1px)] bg-[size:28px_28px]" />
         {!still && (

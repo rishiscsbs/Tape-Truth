@@ -11,7 +11,7 @@ export function FlipBadge({ record }: { record: RecordDetail }) {
   const [back, setBack] = useState(false);
   const c = HEX[TONE[record.verdict]];
   const ok = record.integrity.valid;
-  const face = "absolute inset-0 flex flex-col items-center justify-center rounded-3xl border-2 p-4 text-center [backface-visibility:hidden]";
+  const face = "absolute inset-0 flex flex-col items-center justify-center rounded-2xl border-2 p-4 text-center [backface-visibility:hidden]";
   const style = { borderColor: c + "66", background: "#11141c" };
   return (
     <button onClick={() => setBack(!back)} aria-label={t("res.flip")} className="block h-80 w-full [perspective:1100px]">

@@ -39,8 +39,8 @@ export default function Compare() {
                   {vals.map((v, i) => (
                     <div key={i} className="mb-2 flex items-center gap-3">
                       <span className="w-4 font-medium text-fg-3">{i === 0 ? "A" : "B"}</span>
-                      <div className="h-6 flex-1 overflow-hidden rounded-lg bg-night-600">
-                        <motion.div className="h-full rounded-lg" style={{ background: HEX[TONE[data[i].verdict]] }} initial={{ width: 0 }} animate={{ width: `${((v ?? 0) / max) * 100}%` }} transition={{ duration: 0.9, delay: 0.15 + m * 0.12, ease: "easeOut" }} />
+                      <div className="h-6 flex-1 overflow-hidden rounded-md bg-night-700">
+                        <motion.div className="h-full rounded-md" style={{ background: HEX[TONE[data[i].verdict]] }} initial={{ width: 0 }} animate={{ width: `${((v ?? 0) / max) * 100}%` }} transition={{ duration: 0.9, delay: 0.15 + m * 0.12, ease: "easeOut" }} />
                       </div>
                       <span className="w-20 text-right text-lg font-medium tabular-nums">{v === null ? "–" : fmt(v)}</span>
                     </div>
