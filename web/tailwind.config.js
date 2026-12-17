@@ -4,15 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        night: { 950: "#0b0418", 900: "#140a2a", 800: "#1d1038" },
-        neon: "#ff3b6b",
-        amber: "#ffb020",
-        go: "#22e58b",
-        violet: { DEFAULT: "#7c3aed" },
-        hot: "#ec4899",
-        blaze: "#f97316",
-        aqua: "#06b6d4",
-        lime: { DEFAULT: "#84cc16" },
+        // Ink ramp: a highway at night. Surfaces stay neutral; colour lives in verdicts and the night scenes.
+        night: { 950: "#07080d", 900: "#0b0d14", 800: "#11141c", 700: "#1a1e28", 600: "#232836" },
+        fg: { DEFAULT: "#eef0f5", 2: "#a3a9b8", 3: "#7a8296" },
+        accent: "#6ea8ff",
+        // Verdict colours, toned to sit inside the ramp
+        neon: "#e5484d",
+        amber: "#e0a13a",
+        go: "#4cc38a",
       },
       // Overpass descends from US highway sign lettering; Tamil / Hindi fall back to system fonts.
       fontFamily: { sans: ['"Overpass Variable"', "system-ui", "sans-serif"] },

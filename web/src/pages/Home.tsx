@@ -32,15 +32,15 @@ export default function Home() {
     <Page>
       <div className="relative -mx-4 h-[34dvh] min-h-64 overflow-hidden [mask-image:linear-gradient(transparent,#000_18%,#000_85%,transparent)] sm:mx-0 sm:rounded-3xl">
         <Lazy3D fallback={<Truck2D className="mx-auto h-full py-4" />}><HeroScene still={still} /></Lazy3D>
-        {hasWebGL() && <p className="pointer-events-none absolute inset-x-0 bottom-6 text-center text-sm text-slate-300">{t("home.drag")}</p>}
+        {hasWebGL() && <p className="pointer-events-none absolute inset-x-0 bottom-6 text-center text-sm text-fg-2">{t("home.drag")}</p>}
       </div>
-      <motion.h1 variants={rise} className="mt-2 grad-text text-4xl font-black leading-tight tracking-tight">{t("home.title")}</motion.h1>
-      <motion.p variants={rise} className="mt-3 text-lg text-slate-200">{t("home.sub")}</motion.p>
+      <motion.h1 variants={rise} className="mt-2 text-4xl font-black leading-tight tracking-tight">{t("home.title")}</motion.h1>
+      <motion.p variants={rise} className="mt-3 text-lg text-fg-2">{t("home.sub")}</motion.p>
       <GlowButton variants={rise} className="mt-5 w-full" onClick={() => nav("/scan")}><ScanLine />{t("home.start")}</GlowButton>
 
       <Reveal>
       <motion.h2 variants={rise} className="mt-10 text-xl font-bold">{t("home.demo")}</motion.h2>
-      <motion.p variants={rise} className="mb-4 text-slate-300">{t("home.demoHint")}</motion.p>
+      <motion.p variants={rise} className="mb-4 text-fg-2">{t("home.demoHint")}</motion.p>
       <motion.div variants={stagger} className="grid grid-cols-3 gap-3">
         {DEMOS.map(([kind, tone, glow]) => (
           <Card key={kind} tilt variants={rise} className="overflow-hidden">

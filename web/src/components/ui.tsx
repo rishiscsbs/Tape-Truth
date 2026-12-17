@@ -1,4 +1,4 @@
-/** Shared building blocks: glass cards, glowing buttons, toasts, loaders. */
+/** Shared building blocks: cards, buttons, toasts, loaders. */
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, type HTMLMotionProps } from "framer-motion";
 import { ArrowLeft, RotateCw } from "lucide-react";
 import { useEffect, useState, type PointerEvent, type ReactNode } from "react";
@@ -6,16 +6,10 @@ import { useNavigate } from "react-router-dom";
 import { t } from "../i18n";
 import type { ApiError, Verdict } from "../lib/api";
 
+/** Verdict colours carry meaning; `brand` is the headlight-white primary action, `blue` the accent. */
+export const HEX: Record<Tone, string> = { red: "#e5484d", amber: "#e0a13a", green: "#4cc38a", blue: "#6ea8ff", brand: "#eef0f5" };
+export const FILL = HEX;
 export type Tone = "red" | "amber" | "green" | "blue" | "brand";
-export const HEX: Record<Tone, string> = { red: "#ff3b6b", amber: "#ffb020", green: "#22e58b", blue: "#22d3ee", brand: "#ec4899" };
-/** Glossy fills: verdict colours keep their meaning, brand gets the violet→pink→orange sweep. */
-export const FILL: Record<Tone, string> = {
-  red: "linear-gradient(135deg,#ff5c8a,#ff3b6b 50%,#e11d48)",
-  amber: "linear-gradient(135deg,#ffd166,#ffb020 50%,#f97316)",
-  green: "linear-gradient(135deg,#6ef7b5,#22e58b 50%,#10b981)",
-  blue: "linear-gradient(135deg,#67e8f9,#06b6d4 50%,#7c3aed)",
-  brand: "var(--brand)",
-};
 export const TONE: Record<Verdict, Tone> = { PASS: "green", MARGINAL: "amber", FAIL: "red", RETAKE: "amber" };
 
 /** Page wrapper: entry transition, title and optional back button. */
@@ -30,7 +24,7 @@ export function Page({ title, back, action, children }: { title?: string; back?:
               <ArrowLeft />
             </button>
           )}
-          <h1 className="grad-text flex-1 text-3xl font-black tracking-tight">{title}</h1>
+          <h1 className="flex-1 text-3xl font-black tracking-tight">{title}</h1>
           {action}
         </motion.div>
       )}
@@ -53,7 +47,7 @@ export function Card({ glow, tilt, className = "", children, ...rest }: { glow?:
   return (
     <motion.div
       className={`glass ${className}`}
-      style={{ rotateX: rx, rotateY: ry, transformPerspective: 800, ...(glow && { "--glow": HEX[glow] + "55" }) } as never}
+      style={{ rotateX: rx, rotateY: ry, transformPerspective: 800, ...(glow && { borderColor: HEX[glow] + "55" }) } as never}
       onPointerMove={move}
       onPointerLeave={() => (rx.set(0), ry.set(0))}
       {...rest}
@@ -106,8 +100,8 @@ export function Chip({ active, tone = "blue", className = "", children, ...rest 
       whileTap={{ scale: 0.93 }}
       transition={PRESS}
       aria-pressed={active}
-      className={`${className} min-h-11 shrink-0 rounded-full border px-4 font-semibold transition-colors ${active ? "text-white" : "border-white/15 text-slate-300"}`}
-      style={active ? { borderColor: HEX[tone], background: HEX[tone] + "33", boxShadow: `0 0 16px ${HEX[tone]}55` } : undefined}
+      className={`${className} min-h-11 shrink-0 rounded-full border px-4 font-semibold transition-colors ${active ? "text-fg" : "border-[var(--line)] text-fg-2"}`}
+      style={active ? { borderColor: HEX[tone] + "99", background: HEX[tone] + "1f" } : undefined}
       {...rest}
     >
       {children}
@@ -130,7 +124,7 @@ export function Reveal({ className = "", children, ...rest }: HTMLMotionProps<"s
 export function VerdictTag({ verdict }: { verdict: Verdict }) {
   const c = HEX[TONE[verdict]];
   return (
-    <span className="rounded-lg px-2 py-1 text-sm font-extrabold" style={{ color: c, background: c + "22", boxShadow: `inset 0 0 0 1px ${c}66` }}>
+    <span className="rounded-lg px-2 py-1 text-sm font-extrabold" style={{ color: c, background: c + "1f" }}>
       {t(`v.${verdict}`)}
     </span>
   );
@@ -185,9 +179,9 @@ export function Toasts() {
             initial={{ opacity: 0, y: -30, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className="rounded-2xl border bg-night-800/90 px-5 py-3 font-semibold backdrop-blur-lg"
-            style={{ borderColor: HEX[m.tone], boxShadow: `0 10px 30px #000a, 0 0 24px ${HEX[m.tone]}55` }}
+            className="flex items-center gap-3 rounded-2xl border border-[var(--line-strong)] bg-night-700 px-5 py-3 font-semibold"
           >
+            <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: HEX[m.tone] }} />
             {m.text}
           </motion.div>
         ))}

@@ -35,14 +35,14 @@ export function HeatmapCompare({ record }: { record: RecordDetail }) {
     zoom = { transform: `scale(${k})`, transformOrigin: `${pos((x0 + x1) / 2, size[0])}% ${pos((y0 + y1) / 2, size[1])}%` };
   }
   return (
-    <div data-noswipe className="relative overflow-hidden rounded-2xl border border-white/15 bg-black focus-within:outline focus-within:outline-[3px] focus-within:outline-[#22d3ee]">
+    <div data-noswipe className="relative overflow-hidden rounded-2xl border border-[var(--line)] bg-black focus-within:outline focus-within:outline-[3px] focus-within:outline-[#6ea8ff]">
       <img src={photo} alt={t("res.photo")} className="block w-full" style={zoom} />
       <motion.div className="absolute inset-0" style={{ clipPath: clip }}>
         <img src={heat} alt={t("res.map")} className="block w-full" style={zoom} onLoad={(e) => setSize([e.currentTarget.naturalWidth, e.currentTarget.naturalHeight])} />
       </motion.div>
       <span className="absolute left-2 top-2 rounded-lg bg-black/70 px-2 py-1 text-sm font-bold">{t("res.map")}</span>
       <span className="absolute right-2 top-2 rounded-lg bg-black/70 px-2 py-1 text-sm font-bold">{t("res.photo")}</span>
-      <motion.div aria-hidden className="pointer-events-none absolute inset-y-0 w-1 -translate-x-1/2 bg-white shadow-[0_0_18px_#fff]" style={{ left }}>
+      <motion.div aria-hidden className="pointer-events-none absolute inset-y-0 w-1 -translate-x-1/2 bg-white" style={{ left }}>
         <span className="absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-night-950"><MoveHorizontal size={22} /></span>
       </motion.div>
       <input

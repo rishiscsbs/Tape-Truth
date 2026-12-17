@@ -30,7 +30,7 @@ function Status({ name, visible, distance }: { name: string; visible: number; di
   return (
     <div className="flex-1 rounded-2xl border p-3 text-center" style={{ borderColor: c + "88", background: c + "18" }}>
       <p className="flex items-center justify-center gap-2 font-bold"><Icon size={20} color={c} />{name}</p>
-      <p className="mt-1 text-sm leading-snug text-slate-200">{t(seen ? "night.seen" : "night.unseen")}</p>
+      <p className="mt-1 text-sm leading-snug text-fg">{t(seen ? "night.seen" : "night.unseen")}</p>
     </div>
   );
 }
@@ -50,9 +50,9 @@ function View({ result, visible }: { result: Analysis; visible: number }) {
         {compare && <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-around text-sm font-bold"><span className="rounded-lg bg-black/60 px-2 py-1">{t("night.good")}</span><span className="rounded-lg bg-black/60 px-2 py-1">{t("night.this")}</span></div>}
       </div>
       <Card className="mt-4 p-5">
-        <div className="flex items-baseline justify-between"><label htmlFor="dist" className="font-semibold text-slate-300">{t("night.distance")}</label><output htmlFor="dist" className="text-4xl font-extrabold tabular-nums">{distance} m</output></div>
+        <div className="flex items-baseline justify-between"><label htmlFor="dist" className="font-semibold text-fg-2">{t("night.distance")}</label><output htmlFor="dist" className="text-4xl font-extrabold tabular-nums">{distance} m</output></div>
         <div className="relative mt-3">
-          <input id="dist" type="range" min={0} max={MAX_M} value={distance} onChange={(e) => setDistance(+e.target.value)} className="range h-11 w-full" style={{ background: `linear-gradient(90deg, #22e58b66 ${mark}%, #ff3b3b66 ${mark}%) center / 100% 10px no-repeat` }} />
+          <input id="dist" type="range" min={0} max={MAX_M} value={distance} onChange={(e) => setDistance(+e.target.value)} className="range h-11 w-full" style={{ background: `linear-gradient(90deg, #4cc38a66 ${mark}%, #e5484d66 ${mark}%) center / 100% 10px no-repeat` }} />
           <p className="mt-1 text-center font-bold text-neon">{t("night.beyond", { m: visible })} ({t("common.indicative")})</p>
         </div>
       </Card>
@@ -61,7 +61,7 @@ function View({ result, visible }: { result: Analysis; visible: number }) {
         <Status name={t("night.this")} visible={visible} distance={distance} />
       </div>
       <div className="mt-4 text-center"><Chip active={compare} onClick={() => setCompare(!compare)}>{t("night.compare")}</Chip></div>
-      <p className="mt-4 text-center text-slate-400">{t("night.note")}</p>
+      <p className="mt-4 text-center text-fg-3">{t("night.note")}</p>
     </>
   );
 }

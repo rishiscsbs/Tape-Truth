@@ -42,29 +42,29 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
   return (
     <motion.div className="space-y-8" variants={stagger} initial="hidden" animate="show">
       <motion.section
-        className="glass px-5 pb-6 pt-8 text-center" variants={rise} style={{ "--glow": c + "44" } as never}
-        animate={still ? undefined : { boxShadow: [`0 14px 34px #0008, 0 0 20px ${c}33`, `0 14px 34px #0008, 0 0 ${fail ? 90 : 64}px ${c}${fail ? "aa" : "77"}`, `0 14px 34px #0008, 0 0 20px ${c}33`], opacity: 1, y: 0, x: fail ? [0, -14, 12, -10, 8, -5, 3, 0] : 0 }}
-        transition={{ boxShadow: { duration: fail ? 1.2 : 2.6, repeat: Infinity }, x: { delay: 0.55, duration: 0.6 }, default: { duration: 0.3 } }}
+        className="glass px-5 pb-6 pt-8 text-center" variants={rise} style={{ borderColor: c + "55" }}
+        animate={still ? undefined : { opacity: 1, y: 0, x: fail ? [0, -14, 12, -10, 8, -5, 3, 0] : 0 }}
+        transition={{ x: { delay: 0.55, duration: 0.6 }, default: { duration: 0.3 } }}
       >
         <motion.p
           className="mx-auto w-fit rounded-2xl border-[5px] px-6 pb-1 pt-2 text-5xl font-black uppercase tracking-wider"
-          style={{ color: c, borderColor: c, textShadow: `0 0 26px ${c}99` }}
+          style={{ color: c, borderColor: c }}
           initial={still ? false : { scale: 3.2, opacity: 0, rotate: -22 }} animate={{ scale: 1, opacity: 1, rotate: -5 }}
           transition={{ type: "spring", stiffness: 380, damping: 17, delay: 0.15 }}
         >
           {t(`v.${rec.verdict}`)}
         </motion.p>
         {r.ri_tape === null || r.visibility_m === null ? (
-          <p className="mt-7 text-xl text-slate-300">{t("res.noTape")}</p>
+          <p className="mt-7 text-xl text-fg-2">{t("res.noTape")}</p>
         ) : (
-          <div className="mt-7 grid grid-cols-2 divide-x divide-white/15">
+          <div className="mt-7 grid grid-cols-2 divide-x divide-[var(--line)]">
             <div className="px-2">
               <ProgressRing value={r.ri_tape} color={c}><p className="text-4xl font-black"><CountUp to={r.ri_tape * 100} />%</p></ProgressRing>
-              <p className="mt-2 leading-snug text-slate-300">{t("res.ri")}</p>
+              <p className="mt-2 leading-snug text-fg-2">{t("res.ri")}</p>
             </div>
             <div className="flex flex-col justify-center px-2">
-              <p className="grad-text whitespace-nowrap text-5xl font-black"><CountUp to={r.visibility_m} format={(v) => t("res.metres", { m: Math.round(v) })} /></p>
-              <p className="mt-1 leading-snug text-slate-300">{t("res.visible")} ({t("common.indicative")})</p>
+              <p className="whitespace-nowrap text-5xl font-black"><CountUp to={r.visibility_m} format={(v) => t("res.metres", { m: Math.round(v) })} /></p>
+              <p className="mt-1 leading-snug text-fg-2">{t("res.visible")} ({t("common.indicative")})</p>
             </div>
           </div>
         )}
@@ -76,9 +76,9 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
       </motion.section>
 
       {r.counterfeit && (
-        <motion.div role="alert" variants={rise} className="flex gap-4 rounded-3xl border-2 border-neon bg-neon/15 p-5 shadow-[0_0_34px_#ff3b3b55]">
+        <motion.div role="alert" variants={rise} className="flex gap-4 rounded-3xl border border-neon/50 bg-neon/10 p-5">
           <motion.span animate={still ? undefined : { scale: [1, 1.2, 1] }} transition={{ duration: 1.1, repeat: Infinity }}><TriangleAlert size={38} color={HEX.red} /></motion.span>
-          <div><h2 className="text-xl font-extrabold">{t("res.fakeT")}</h2><p className="mt-1 text-slate-200">{t("res.fakeD")}</p></div>
+          <div><h2 className="text-xl font-extrabold">{t("res.fakeT")}</h2><p className="mt-1 text-fg">{t("res.fakeD")}</p></div>
         </motion.div>
       )}
 
@@ -98,7 +98,7 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
         {r.coverage && r.ri_p10 !== null && (
           <dl className="mt-4 grid grid-cols-3 gap-3 text-center">
             {([["res.worst", `${Math.round(r.ri_p10 * 100)}%`], ["res.length", `${r.coverage.length_m.toFixed(2)} m`], ["res.gaps", r.coverage.gaps.length]] as const).map(([k, v]) => (
-              <div key={k} className="glass flex flex-col-reverse justify-end p-3"><dt className="text-sm leading-tight text-slate-300">{t(k)}</dt><dd className="text-2xl font-extrabold">{v}</dd></div>
+              <div key={k} className="glass flex flex-col-reverse justify-end p-3"><dt className="text-sm leading-tight text-fg-2">{t(k)}</dt><dd className="text-2xl font-extrabold">{v}</dd></div>
             ))}
           </dl>
         )}
@@ -106,7 +106,7 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
 
       <motion.section variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}>
         <h2 className="text-xl font-bold">{t("res.map")}</h2>
-        <p className="mb-3 text-slate-400">{t("res.mapHint")}</p>
+        <p className="mb-3 text-fg-3">{t("res.mapHint")}</p>
         <HeatmapCompare record={rec} />
       </motion.section>
 
@@ -119,7 +119,7 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
         <GlowButton ghost onClick={() => nav("/scan")}><ScanLine />{t("res.again")}</GlowButton>
         <a href={verifyLink(rec.id)} target="_blank" rel="noreferrer" className="btn-ghost col-span-2"><ExternalLink />{t("res.verifyOpen")}</a>
       </motion.div>
-      <p className="text-center text-slate-400">{t("res.note")}</p>
+      <p className="text-center text-fg-3">{t("res.note")}</p>
     </motion.div>
   );
 }

@@ -4,7 +4,6 @@ import { useDrag } from "@use-gesture/react";
 import { Component, Suspense, useRef, type ReactNode } from "react";
 import { Link, NavLink, useLocation, useNavigate, useOutlet } from "react-router-dom";
 import { LANGS, setLang, t, useLang, type Key, type Lang } from "../i18n";
-import { Aurora } from "./Aurora";
 import { Cursor, TapBurst } from "./FX";
 import { SmoothScroll } from "./SmoothScroll";
 import { SyncBadge } from "./SyncBadge";
@@ -35,7 +34,7 @@ export function LangSwitch() {
       aria-label={t("set.lang")}
       value={lang}
       onChange={(e) => setLang(e.target.value as Lang)}
-      className="min-h-11 rounded-xl border border-white/15 bg-night-900 px-3 font-semibold"
+      className="min-h-11 rounded-xl border border-[var(--line)] bg-night-700 px-3 font-semibold"
     >
       {LANGS.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
     </select>
@@ -81,11 +80,10 @@ export default function Layout() {
   );
   return (
     <>
-      <Aurora />
       <SmoothScroll />
       <header className="mx-auto flex h-16 max-w-xl items-center justify-between gap-3 px-4">
         <Link to="/" className="flex min-h-12 items-center gap-3 text-xl font-extrabold tracking-tight">
-          <span aria-hidden className="h-4 w-10 rounded-sm shadow-[0_0_14px_#ff3b3b99]" style={{ background: "repeating-linear-gradient(90deg,#ff3b3b 0 10px,#fff 10px 20px)" }} />
+          <span aria-hidden className="h-4 w-10 rounded-sm" style={{ background: "repeating-linear-gradient(90deg,#e5484d 0 10px,#fff 10px 20px)" }} />
           {t("app.title")}
         </Link>
         <div className="flex items-center gap-2"><SyncBadge /><LangSwitch /></div>
@@ -103,17 +101,17 @@ export default function Layout() {
       </AnimatePresence>
       </div>
       <nav className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <div className="mx-auto flex max-w-xl rounded-3xl border border-white/10 bg-night-900/70 p-1 shadow-[0_-6px_40px_#0008,0_0_30px_#7c3aed33] backdrop-blur-xl">
+        <div className="mx-auto flex max-w-xl rounded-3xl border border-[var(--line)] bg-night-800/95 p-1 backdrop-blur">
           {NAV.map(([to, key, Icon]) => (
             <NavLink key={to} to={to} className="relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-2xl text-sm font-semibold">
               {({ isActive }) => (
                 <>
-                  {isActive && <motion.span layoutId="nav" className="absolute inset-0 rounded-2xl bg-gradient-to-br from-violet/70 via-hot/60 to-blaze/60 shadow-[0_0_26px_#ec489977,inset_0_1px_0_#ffffff55]" transition={{ type: "spring", stiffness: 420, damping: 30 }} />}
+                  {isActive && <motion.span layoutId="nav" className="absolute inset-0 rounded-2xl bg-night-600 shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]" transition={{ type: "spring", stiffness: 420, damping: 30 }} />}
                   <motion.span
                     animate={isActive ? { scale: [1, 1.4, 0.9, 1.15], y: [0, -6, 1, -1], rotate: [0, -10, 6, 0] } : { scale: 1, y: 0, rotate: 0 }}
                     transition={{ duration: 0.55, ease: "easeOut" }} className="relative"
                   ><Icon size={24} /></motion.span>
-                  <span className={`relative ${isActive ? "text-white" : "text-slate-400"}`}>{t(key)}</span>
+                  <span className={`relative ${isActive ? "text-fg" : "text-fg-3"}`}>{t(key)}</span>
                 </>
               )}
             </NavLink>

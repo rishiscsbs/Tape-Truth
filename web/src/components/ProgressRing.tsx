@@ -17,8 +17,7 @@ export function ProgressRing({ value, color, size = 132, children }: { value: nu
         </defs>
         <circle cx="50" cy="50" r="44" fill="none" stroke="#ffffff1a" strokeWidth="8" />
         <motion.circle
-          cx="50" cy="50" r="44" fill="none" stroke={`url(#${CSS.escape(id)})`} strokeWidth="8" strokeLinecap="round"
-          style={{ filter: `drop-shadow(0 0 6px ${color})` }}
+          cx="50" cy="50" r="44" fill="none" stroke={color} strokeWidth="8" strokeLinecap="round"
           initial={{ pathLength: still ? v : 0 }} animate={{ pathLength: v }} transition={{ duration: 1.4, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
         />
       </svg>

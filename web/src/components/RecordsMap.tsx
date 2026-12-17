@@ -23,5 +23,5 @@ export default function RecordsMap({ records }: { records: RecordSummary[] }) {
     map.fitBounds(L.latLngBounds(points), { padding: [40, 40], maxZoom: 14 });
     return () => void map.remove();
   }, [records, nav]);
-  return <div ref={el} className="dark-map relative z-0 h-[60dvh] overflow-hidden rounded-3xl border border-white/15" />;
+  return <div ref={el} className="dark-map relative z-0 h-[60dvh] overflow-hidden rounded-3xl border border-[var(--line)]" />;
 }

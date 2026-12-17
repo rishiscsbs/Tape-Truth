@@ -26,7 +26,7 @@ export function PendingScans() {
             <motion.li key={q.id} layout exit={{ opacity: 0, x: 80 }} className="flex items-center gap-3 rounded-2xl bg-night-900 p-3">
               <div className="min-w-0 flex-1">
                 <p className="font-extrabold tracking-wide">{q.plate}</p>
-                <p className="text-sm text-slate-400">{formatDate(q.captured_at)}</p>
+                <p className="text-sm text-fg-3">{formatDate(q.captured_at)}</p>
                 <p className={`text-sm font-semibold ${q.status === "waiting" ? "text-amber" : "text-neon"}`}>
                   {t(q.status === "waiting" ? "q.waiting" : q.status === "retake" ? "q.retake" : "q.failed")}{q.reasons[0] && `: ${reasonText(q.reasons[0])}`}
                 </p>

@@ -61,14 +61,14 @@ export default function SettingsPage() {
               <input id="token" name="token" type="password" autoComplete="off" defaultValue={s.token} className="field min-w-0" aria-describedby="token-hint" />
               <GlowButton ghost type="submit">{t("set.save")}</GlowButton>
             </div>
-            <p id="token-hint" className="mt-2 text-slate-400">{t("set.tokenHint")}</p>
+            <p id="token-hint" className="mt-2 text-fg-3">{t("set.tokenHint")}</p>
           </form>
         </Card>
 
         <Card className="p-5">
           <button role="switch" aria-checked={s.gps} onClick={toggleGps} className="flex min-h-12 w-full items-center justify-between gap-4 text-left text-lg font-semibold">
             {t("set.gps")}
-            <span className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${s.gps ? "bg-go" : "bg-white/15"}`}>
+            <span className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${s.gps ? "bg-accent" : "bg-night-600"}`}>
               <span className={`absolute left-1 top-1 h-6 w-6 rounded-full bg-white transition-transform ${s.gps ? "translate-x-6" : ""}`} />
             </span>
           </button>

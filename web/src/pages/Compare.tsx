@@ -22,10 +22,10 @@ export default function Compare() {
           <div className="grid grid-cols-2 gap-3">
             {data.map((r, i) => (
               <Card key={i} tilt glow={TONE[r.verdict]} className="p-4 text-center">
-                <p className="text-sm font-bold text-slate-400">{i === 0 ? "A" : "B"}</p>
+                <p className="text-sm font-bold text-fg-3">{i === 0 ? "A" : "B"}</p>
                 <p className="mb-2 break-all text-lg font-extrabold">{r.plate}</p>
                 <VerdictTag verdict={r.verdict} />
-                <p className="mt-2 text-sm text-slate-400">{formatDate(r.captured_at)}</p>
+                <p className="mt-2 text-sm text-fg-3">{formatDate(r.captured_at)}</p>
               </Card>
             ))}
           </div>
@@ -38,8 +38,8 @@ export default function Compare() {
                   <h2 className="mb-2 font-bold">{t(key)}</h2>
                   {vals.map((v, i) => (
                     <div key={i} className="mb-2 flex items-center gap-3">
-                      <span className="w-4 font-bold text-slate-400">{i === 0 ? "A" : "B"}</span>
-                      <div className="h-6 flex-1 overflow-hidden rounded-lg bg-white/10">
+                      <span className="w-4 font-bold text-fg-3">{i === 0 ? "A" : "B"}</span>
+                      <div className="h-6 flex-1 overflow-hidden rounded-lg bg-night-600">
                         <motion.div className="h-full rounded-lg" style={{ background: HEX[TONE[data[i].verdict]] }} initial={{ width: 0 }} animate={{ width: `${((v ?? 0) / max) * 100}%` }} transition={{ duration: 0.9, delay: 0.15 + m * 0.12, ease: "easeOut" }} />
                       </div>
                       <span className="w-20 text-right text-lg font-extrabold tabular-nums">{v === null ? "–" : fmt(v)}</span>
