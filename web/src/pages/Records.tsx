@@ -139,7 +139,7 @@ export default function Records() {
             located.length ? <Suspense fallback={<Skeleton className="h-[60dvh]" />}><RecordsMap records={located} /></Suspense> : <Card className="p-6 text-center text-lg">{t("rec.noGps")}</Card>
           ) : (
             <>
-              <p className="mb-3 text-fg-3">{picks ? t("rec.pick") : `${t("rec.swipe")} · ${t("rec.hold")}`}</p>
+              <p className="mb-3 text-fg-3">{picks ? t("rec.pick") : t("rec.swipe")}</p>
               <motion.ul className="space-y-2" variants={stagger} initial="hidden" animate="show">
                 <AnimatePresence mode="popLayout">
                   {shown.map((r) => <Row key={r.id} r={r} picking={!!picks} picked={!!picks?.includes(r.id)} onPick={() => pick(r.id)} onCompare={() => setPicks([r.id])} />)}

@@ -1,12 +1,12 @@
 {
   "app.title": "Tape-Truth",
-  "nav.scan": "Scan", "nav.records": "Records", "nav.fleet": "Fleet", "nav.settings": "Settings",
+  "nav.home": "Home", "nav.scan": "Scan", "nav.records": "Records", "nav.fleet": "Fleet", "nav.settings": "Settings",
   "common.retry": "Try again", "common.back": "Back", "common.next": "Next", "common.loading": "Loading…", "common.cancel": "Cancel",
   "common.indicative": "indicative", "common.demo": "Demo", "common.delete": "Delete",
   "err.network": "Server unreachable", "err.auth": "Inspector token is wrong or missing. Check Settings.", "err.generic": "Something went wrong", "err.page": "This screen failed to load",
 
-  "home.title": "Will this truck be seen tonight?", "home.sub": "Two phone photos measure how well its reflective tape really works.",
-  "home.start": "Start scan", "home.drag": "Drag to look around", "home.demo": "Try a sample", "home.demoHint": "Computer-generated photos, real analysis.",
+  "home.title": "Will this truck be seen tonight?", "home.sub": "Two phone photos measure how well its reflective tape really works",
+  "home.start": "Start scan", "home.drag": "Drag to look around", "home.demo": "Try a sample", "home.demoHint": "Computer-generated photos, real analysis",
   "demo.good": "Good tape", "demo.faded": "Faded tape", "demo.fake": "Fake tape",
 
   "scan.title": "New scan", "scan.help": "How it works", "scan.plate": "Number plate", "scan.plateBad": "Enter a valid plate, e.g. TN 01 AB 1234",
@@ -27,7 +27,7 @@
   "res.fakeT": "Possible counterfeit tape", "res.fakeD": "It looks like tape but does not send light back like real reflective tape.",
   "res.why": "Why", "res.map": "Reflectivity map", "res.mapHint": "Drag to compare the photo with the map. Bright means reflective.", "res.photo": "Flash photo", "res.slider": "Compare photo and map",
   "res.flip": "Tap to flip", "res.qr": "Scan to verify", "res.verifyOpen": "Open verify page", "res.save": "Save", "res.saved": "Record saved", "res.pdf": "PDF report", "res.night": "See it at night", "res.again": "Scan again",
-  "res.retakeT": "Please take the photos again", "res.sigOk": "Signature valid", "res.sigBad": "Tampered", "res.note": "Screening result, not an AIS 090 certificate.", "res.noTape": "No measurement",
+  "res.retakeT": "Please take the photos again", "res.sigOk": "Signature valid", "res.sigBad": "Tampered", "res.note": "Screening result, not an AIS 090 certificate", "res.noTape": "No measurement",
 
   "r.size_mismatch": "The two photos have different sizes", "r.card_not_found": "Reference card not found. Keep the whole card in view.", "r.card_not_found_ambient": "Card not found in the flash-off photo",
   "r.misaligned": "The photos do not line up. Hold steady.", "r.too_close": "Too close. Move back.", "r.too_far": "Too far. Move closer.", "r.tilted": "Phone is tilted. Hold it straight.", "r.blurred": "Photo is blurred. Hold steady.",
@@ -35,15 +35,15 @@
   "r.ri_ok": "Reflectivity is good", "r.ri_marginal": "Reflectivity is getting low", "r.ri_below_fail": "Reflectivity is too low", "r.no_tape": "No reflective tape found", "r.possible_counterfeit": "Likely not real reflective tape", "r.coverage_gap": "Gaps in the tape",
 
   "night.title": "Night view", "night.distance": "Distance", "night.good": "Good tape", "night.this": "This truck", "night.compare": "Compare with good tape", "night.beyond": "Invisible beyond {m} m",
-  "night.seen": "Driver can see the tape", "night.unseen": "Driver cannot see the tape", "night.note": "Indicative simulation, low-beam headlamps.", "night.none": "This record has no visibility estimate",
+  "night.seen": "Driver can see the tape", "night.unseen": "Driver cannot see the tape", "night.note": "Indicative simulation, low-beam headlamps", "night.none": "This record has no visibility estimate",
 
-  "rec.title": "Records", "rec.search": "Search plate", "rec.all": "All", "rec.empty": "No records yet", "rec.emptyHint": "Finished scans appear here.", "rec.noMatch": "No records match", "rec.list": "List", "rec.map": "Map", "rec.noGps": "No records with a location. Turn on location in Settings.",
-  "rec.compare": "Compare", "rec.pick": "Choose two records", "rec.swipe": "Swipe a record left for actions", "rec.go": "Compare these two", "rec.open": "Open", "rec.hold": "Long-press for quick actions, pull down to refresh",
+  "rec.title": "Records", "rec.search": "Search plate", "rec.all": "All", "rec.empty": "No records yet", "rec.emptyHint": "Finished scans appear here", "rec.noMatch": "No records match", "rec.list": "List", "rec.map": "Map", "rec.noGps": "No records with a location. Turn on location in Settings.",
+  "rec.compare": "Compare", "rec.pick": "Choose two records", "rec.swipe": "Swipe left or hold a record for actions", "rec.go": "Compare these two", "rec.open": "Open",
   "cmp.title": "Compare", "cmp.ri": "Reflectivity", "cmp.worst": "Weakest part", "cmp.vis": "Visible from (indicative)", "cmp.len": "Reflective length",
 
-  "fleet.title": "Fleet", "fleet.pick": "Choose a vehicle", "fleet.chart": "Reflectivity over time", "fleet.scans": "{n} scans", "fleet.empty": "Scan a vehicle to start its history", "fleet.one": "Scan this vehicle again later to see a trend.", "fleet.pass": "Pass level", "fleet.fail": "Fail level",
+  "fleet.title": "Fleet", "fleet.pick": "Choose a vehicle", "fleet.chart": "Reflectivity over time", "fleet.scans": "{n} scans", "fleet.empty": "Scan a vehicle to start its history", "fleet.one": "Scan this vehicle again later to see a trend", "fleet.pass": "Pass level", "fleet.fail": "Fail level",
 
-  "set.title": "Settings", "set.lang": "Language", "set.server": "Server", "set.ok": "Connected (v{v})", "set.down": "Not reachable", "set.token": "Inspector token", "set.tokenHint": "Leave empty to use the built-in token.", "set.save": "Save", "set.saved": "Settings saved",
+  "set.title": "Settings", "set.lang": "Language", "set.server": "Server", "set.ok": "Connected (v{v})", "set.down": "Not reachable", "set.token": "Inspector token", "set.tokenHint": "Leave empty to use the built-in token", "set.save": "Save", "set.saved": "Settings saved",
   "set.gps": "Attach location to scans", "set.gpsDenied": "Location permission was denied", "set.device": "Phone profile", "set.deviceDefault": "Default (2 m)", "set.addDevice": "Add phone", "set.model": "Phone model", "set.gap": "Gap between flash and lens (mm)", "set.added": "Phone profile added",
 
   "q.pending": "{n} waiting to sync", "q.queued": "Saved offline. It will sync when the server is reachable.", "q.sync": "Sync now", "q.synced": "{plate} synced: {verdict}", "q.retake": "Needs new photos", "q.failed": "Rejected by the server", "q.waiting": "Waiting to sync", "q.still": "Still offline", "q.full": "Could not save offline"
