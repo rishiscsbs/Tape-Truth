@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Truck } from "lucide-react";
 import { lazy, Suspense, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { Expandable } from "../components/motion";
 import { Card, GlowButton, LoadError, Page, rise, Skeleton, Skeletons, stagger, VerdictTag } from "../components/ui";
 import { formatDate, t, useLang } from "../i18n";
 import { api, useLoad, type RecordSummary } from "../lib/api";
@@ -14,13 +15,14 @@ function History({ records }: { records: RecordSummary[] }) {
   const ids = records.slice(0, MAX_POINTS).map((r) => r.id).reverse(); // oldest first
   const { data, error, reload } = useLoad(() => Promise.all(ids.map(api.record)), [ids.join()]);
   if (error) return <LoadError error={error} retry={reload} />;
-  return (
-    <Card className="p-4 pt-5">
-      <h2 className="mb-2 px-1 text-xl font-bold">{records[0].plate}: {t("fleet.chart")}</h2>
+  const body = (
+    <>
+      <h2 className="mb-2 px-1 pr-14 text-xl font-bold">{records[0].plate}: {t("fleet.chart")}</h2>
       {data ? <Suspense fallback={<Skeleton className="h-72" />}><RiChart key={ids.join()} records={data} /></Suspense> : <Skeleton className="h-72" />}
       {records.length === 1 && <p className="mt-3 px-1 text-slate-300">{t("fleet.one")}</p>}
-    </Card>
+    </>
   );
+  return <Expandable className="p-4 pt-5">{body}</Expandable>;
 }
 
 export default function Fleet() {
@@ -47,7 +49,7 @@ export default function Fleet() {
             {groups.map((g) => {
               const on = g === current;
               return (
-                <motion.li key={g[0].plate} variants={rise} className={`flex items-center rounded-2xl border bg-night-800 ${on ? "border-[#22d3ee] shadow-[0_0_20px_#22d3ee44]" : "border-white/10"}`}>
+                <motion.li key={g[0].plate} variants={rise} className={`flex items-center row ${on ? "border-[#22d3ee] shadow-[0_0_20px_#22d3ee44]" : "border-white/10"}`}>
                   <button aria-pressed={on} onClick={() => (setPlate(g[0].plate), scrollTo({ top: 0, behavior: "smooth" }))} className="min-h-20 flex-1 p-4 text-left">
                     <span className="block text-xl font-extrabold tracking-wide">{g[0].plate}</span>
                     <span className="text-slate-400">{t("fleet.scans", { n: g.length })} · {formatDate(g[0].captured_at)}</span>

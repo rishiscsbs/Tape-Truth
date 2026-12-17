@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { t, type Key } from "../i18n";
 import { getSettings, saveSettings } from "../lib/settings";
+import { Sheet } from "./motion";
 import { GlowButton } from "./ui";
 
 const loop = { duration: 2.4, repeat: Infinity, ease: "easeInOut" } as const;
@@ -37,17 +38,12 @@ export function Onboarding({ onClose }: { onClose: () => void }) {
     saveSettings({ onboarded: true });
     onClose();
   };
-  useEffect(() => {
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && close();
-    addEventListener("keydown", esc);
-    return () => removeEventListener("keydown", esc);
-  });
   return (
-    <motion.div role="dialog" aria-modal="true" aria-label={t("scan.help")} className="fixed inset-0 z-50 grid place-items-center bg-night-950/90 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      <div className="glass w-full max-w-md bg-night-900 p-6 text-center">
+    <Sheet label={t("scan.help")} onClose={close}>
+      <div className="text-center">
         <AnimatePresence mode="wait">
           <motion.div key={i} initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -50 }} transition={{ duration: 0.2 }}>
-            <svg viewBox="0 0 300 185" className="w-full rounded-2xl bg-[#1b2744]" aria-hidden>{ART[i]}</svg>
+            <svg viewBox="0 0 300 185" className="w-full rounded-2xl bg-gradient-to-br from-[#2a1458] to-[#13234a]" aria-hidden>{ART[i]}</svg>
             <h2 className="mt-5 text-2xl font-extrabold">{i + 1}. {t(`on.${i + 1}t` as Key, { d: getSettings().targetM })}</h2>
             <p className="mt-2 min-h-20 text-lg text-slate-300">{t(`on.${i + 1}d` as Key)}</p>
           </motion.div>
@@ -57,6 +53,6 @@ export function Onboarding({ onClose }: { onClose: () => void }) {
         </div>
         <GlowButton autoFocus className="w-full" onClick={() => (i < 2 ? setI(i + 1) : close())}>{t(i < 2 ? "common.next" : "on.start")}</GlowButton>
       </div>
-    </motion.div>
+    </Sheet>
   );
 }

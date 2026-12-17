@@ -30,7 +30,7 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ r, picking, picke
   const pdf = () => downloadPdf(r.id, r.plate).catch((e) => toast(errorText(e as ApiError), "red"));
   const act = "flex flex-1 flex-col items-center justify-center gap-1 text-xs font-bold";
   return (
-    <motion.li ref={ref} layout variants={rise} exit={{ opacity: 0, scale: 0.9 }} className="relative overflow-hidden rounded-2xl">
+    <motion.li ref={ref} layout variants={rise} exit={{ opacity: 0, scale: 0.9 }} className="relative overflow-hidden rounded-2xl" data-noswipe>
       <div className="absolute inset-y-px right-px flex rounded-r-2xl" style={{ width: ACTIONS_W }} {...{ inert: open ? undefined : "" }}>
         <button className={`${act} bg-[#1d3a73]`} onClick={() => nav(`/night/${r.id}`)}><Moon size={22} />{t("night.title")}</button>
         <button className={`${act} bg-[#5c4310]`} onClick={() => (settle(false), onCompare())}><GitCompareArrows size={22} />{t("rec.compare")}</button>
@@ -41,7 +41,7 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ r, picking, picke
         onDragStart={() => setDragged(true)} onDragEnd={end} animate={slide} transition={{ type: "spring", stiffness: 420, damping: 36 }}
         aria-pressed={picking ? picked : undefined}
         onClick={() => dragged || (picking ? onPick() : open ? settle(false) : nav(`/result/${r.id}`))}
-        className={`relative flex min-h-20 w-full items-center gap-3 rounded-2xl border bg-night-800 p-4 text-left ${picked ? "border-[#22d3ee]" : "border-white/10"}`}
+        className={`relative flex min-h-20 w-full items-center gap-3 row p-4 text-left ${picked ? "border-[#22d3ee]" : "border-white/10"}`}
         style={{ touchAction: "pan-y" }}
       >
         {picking && <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 ${picked ? "border-[#22d3ee] bg-[#22d3ee] text-night-950" : "border-white/40"}`}>{picked && <Check size={18} />}</span>}
@@ -113,7 +113,7 @@ export default function Records() {
       )}
       <AnimatePresence>
         {picks?.length === 2 && (
-          <motion.div initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }} className="sticky bottom-28 z-30 mt-4">
+          <motion.div initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }} className="fixed inset-x-4 bottom-28 z-30 mx-auto max-w-[34rem]">
             <GlowButton tone="blue" className="w-full" onClick={() => nav(`/compare/${picks[0]}/${picks[1]}`)}><GitCompareArrows />{t("rec.go")}</GlowButton>
           </motion.div>
         )}

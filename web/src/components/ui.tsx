@@ -22,14 +22,9 @@ export const TONE: Record<Verdict, Tone> = { PASS: "green", MARGINAL: "amber", F
 export function Page({ title, back, action, children }: { title?: string; back?: boolean; action?: ReactNode; children: ReactNode }) {
   const nav = useNavigate();
   return (
-    <motion.main
-      className="mx-auto w-full max-w-xl px-4 pb-32 pt-4"
-      initial={{ opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.22 }}
-    >
+    <motion.main className="mx-auto w-full max-w-xl px-4 pb-32 pt-4" variants={stagger} initial="hidden" animate="show">
       {title && (
-        <div className="mb-5 flex min-h-12 items-center gap-3">
+        <motion.div variants={rise} className="mb-5 flex min-h-12 items-center gap-3">
           {back && (
             <button className="icon-btn" aria-label={t("common.back")} onClick={() => (history.state?.idx > 0 ? nav(-1) : nav("/"))}>
               <ArrowLeft />
@@ -37,7 +32,7 @@ export function Page({ title, back, action, children }: { title?: string; back?:
           )}
           <h1 className="grad-text flex-1 text-3xl font-black tracking-tight">{title}</h1>
           {action}
-        </div>
+        </motion.div>
       )}
       {children}
     </motion.main>
@@ -95,8 +90,8 @@ export function Chip({ active, tone = "blue", className = "", children, ...rest 
   );
 }
 
-export const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
-export const rise = { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } };
+export const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.06, delayChildren: 0.04 } } };
+export const rise = { hidden: { opacity: 0, y: 24, scale: 0.97 }, show: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 340, damping: 26 } } } as const;
 
 export function VerdictTag({ verdict }: { verdict: Verdict }) {
   const c = HEX[TONE[verdict]];
