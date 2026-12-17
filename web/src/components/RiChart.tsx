@@ -35,7 +35,7 @@ export default function RiChart({ records }: { records: RecordDetail[] }) {
             cursor={{ stroke: "#ffffff55" }}
             content={({ active, payload }) => {
               const d = active ? (payload?.[0]?.payload as Point | undefined) : undefined;
-              return d ? <div className="rounded-xl border border-[var(--line-strong)] bg-night-800 px-3 py-2 font-semibold"><p className="text-fg-2">{day(d.time)}</p><p>{d.ri}% · {t(`v.${d.verdict}`)}</p></div> : null;
+              return d ? <div className="rounded-xl border border-[var(--line-strong)] bg-night-800 px-3 py-2 font-medium"><p className="text-fg-2">{day(d.time)}</p><p>{d.ri}% · {t(`v.${d.verdict}`)}</p></div> : null;
             }}
           />
           {limit && <ReferenceLine y={limit.pass} stroke={HEX.green} strokeDasharray="5 5" label={{ value: t("fleet.pass"), fill: HEX.green, position: "insideBottomRight", fontSize: 13 }} />}

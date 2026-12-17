@@ -29,7 +29,7 @@ function Status({ name, visible, distance }: { name: string; visible: number; di
   const Icon = seen ? Eye : EyeOff;
   return (
     <div className="flex-1 rounded-2xl border p-3 text-center" style={{ borderColor: c + "88", background: c + "18" }}>
-      <p className="flex items-center justify-center gap-2 font-bold"><Icon className="text-fg-2" />{name}</p>
+      <p className="flex items-center justify-center gap-2 font-medium"><Icon className="text-fg-2" />{name}</p>
       <p className="mt-1 text-sm leading-snug text-fg">{t(seen ? "night.seen" : "night.unseen")}</p>
     </div>
   );
@@ -47,13 +47,13 @@ function View({ result, visible }: { result: Analysis; visible: number }) {
     <>
       <div className="relative -mx-4 h-[40dvh] min-h-64 overflow-hidden bg-[#04060c] sm:mx-0 sm:rounded-3xl">
         <Lazy3D fallback={<Flat {...props} />}><NightScene {...props} still={still} /></Lazy3D>
-        {compare && <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-around text-sm font-bold"><span className="rounded-lg bg-black/60 px-2 py-1">{t("night.good")}</span><span className="rounded-lg bg-black/60 px-2 py-1">{t("night.this")}</span></div>}
+        {compare && <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-around text-sm font-medium"><span className="rounded-lg bg-black/60 px-2 py-1">{t("night.good")}</span><span className="rounded-lg bg-black/60 px-2 py-1">{t("night.this")}</span></div>}
       </div>
       <Card className="mt-4 p-5">
-        <div className="flex items-baseline justify-between"><label htmlFor="dist" className="font-semibold text-fg-2">{t("night.distance")}</label><output htmlFor="dist" className="text-4xl font-extrabold tabular-nums">{distance} m</output></div>
+        <div className="flex items-baseline justify-between"><label htmlFor="dist" className="font-medium text-fg-2">{t("night.distance")}</label><output htmlFor="dist" className="text-4xl font-medium tabular-nums">{distance} m</output></div>
         <div className="relative mt-3">
           <input id="dist" type="range" min={0} max={MAX_M} value={distance} onChange={(e) => setDistance(+e.target.value)} className="range h-11 w-full" style={{ background: `linear-gradient(90deg, #4cc38a66 ${mark}%, #e5484d66 ${mark}%) center / 100% 10px no-repeat` }} />
-          <p className="mt-1 text-center font-bold text-neon">{t("night.beyond", { m: visible })} ({t("common.indicative")})</p>
+          <p className="mt-1 text-center font-medium text-neon">{t("night.beyond", { m: visible })} ({t("common.indicative")})</p>
         </div>
       </Card>
       <div className="mt-4 flex gap-3" aria-live="polite">

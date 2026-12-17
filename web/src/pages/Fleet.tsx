@@ -17,7 +17,7 @@ function History({ records }: { records: RecordSummary[] }) {
   if (error) return <LoadError error={error} retry={reload} />;
   const body = (
     <>
-      <h2 className="mb-2 px-1 pr-14 text-xl font-bold">{records[0].plate}: {t("fleet.chart")}</h2>
+      <h2 className="mb-2 px-1 pr-14 text-xl font-medium">{records[0].plate}: {t("fleet.chart")}</h2>
       {data ? <Suspense fallback={<Skeleton className="h-72" />}><RiChart key={ids.join()} records={data} /></Suspense> : <Skeleton className="h-72" />}
       {records.length === 1 && <p className="mt-3 px-1 text-fg-2">{t("fleet.one")}</p>}
     </>
@@ -40,18 +40,18 @@ export default function Fleet() {
   return (
     <Page title={t("fleet.title")}>
       {error ? <LoadError error={error} retry={reload} /> : !data ? <Skeletons /> : !current ? (
-        <Card className="p-6 text-center"><Truck className="icon-lg mx-auto text-fg-3" /><p className="my-4 text-xl font-bold">{t("fleet.empty")}</p><GlowButton onClick={() => nav("/scan")}>{t("home.start")}</GlowButton></Card>
+        <Card className="p-6 text-center"><Truck className="icon-lg mx-auto text-fg-3" /><p className="my-4 text-xl font-medium">{t("fleet.empty")}</p><GlowButton onClick={() => nav("/scan")}>{t("home.start")}</GlowButton></Card>
       ) : (
         <>
           <History key={current[0].plate} records={current} />
-          <h2 className="mb-3 mt-8 text-xl font-bold">{t("fleet.pick")}</h2>
+          <h2 className="mb-3 mt-8 text-xl font-medium">{t("fleet.pick")}</h2>
           <motion.ul className="space-y-2" variants={stagger} initial="hidden" animate="show">
             {groups.map((g) => {
               const on = g === current;
               return (
                 <motion.li key={g[0].plate} variants={rise} className={`flex items-center row ${on ? "border-accent/60" : "border-[var(--line)]"}`}>
                   <button aria-pressed={on} onClick={() => (setPlate(g[0].plate), scrollTo({ top: 0, behavior: "smooth" }))} className="min-h-20 flex-1 p-4 text-left">
-                    <span className="block text-xl font-extrabold tracking-wide">{g[0].plate}</span>
+                    <span className="block text-xl font-medium tracking-wide">{g[0].plate}</span>
                     <span className="text-fg-3">{t("fleet.scans", { n: g.length })} · {formatDate(g[0].captured_at)}</span>
                   </button>
                   <Link to={`/result/${g[0].id}`} className="grid min-h-12 place-items-center px-4"><VerdictTag verdict={g[0].verdict} /></Link>

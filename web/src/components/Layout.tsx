@@ -34,7 +34,7 @@ export function LangSwitch() {
       aria-label={t("set.lang")}
       value={lang}
       onChange={(e) => setLang(e.target.value as Lang)}
-      className="min-h-11 rounded-xl border border-[var(--line)] bg-night-700 px-3 font-semibold"
+      className="min-h-11 rounded-xl border border-[var(--line)] bg-night-700 px-3 font-medium"
     >
       {LANGS.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
     </select>
@@ -82,7 +82,7 @@ export default function Layout() {
     <>
       <SmoothScroll />
       <header className="mx-auto flex h-16 max-w-xl items-center justify-between gap-3 px-4">
-        <Link to="/" className="flex min-h-12 items-center gap-3 text-xl font-extrabold tracking-tight">
+        <Link to="/" className="flex min-h-12 items-center gap-3 text-xl font-medium">
           <span aria-hidden className="h-4 w-10 rounded-sm" style={{ background: "repeating-linear-gradient(90deg,#e5484d 0 10px,#fff 10px 20px)" }} />
           {t("app.title")}
         </Link>
@@ -103,7 +103,7 @@ export default function Layout() {
       <nav className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto flex max-w-xl rounded-3xl border border-[var(--line)] bg-night-800/95 p-1 backdrop-blur">
           {NAV.map(([to, key, Icon]) => (
-            <NavLink key={to} to={to} className="relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-2xl text-sm font-semibold">
+            <NavLink key={to} to={to} className="relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-2xl text-sm font-medium">
               {({ isActive }) => (
                 <>
                   {isActive && <motion.span layoutId="nav" className="absolute inset-0 rounded-2xl bg-night-600 shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]" transition={{ type: "spring", stiffness: 420, damping: 30 }} />}

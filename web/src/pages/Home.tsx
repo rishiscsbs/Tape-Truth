@@ -34,17 +34,17 @@ export default function Home() {
         <Lazy3D fallback={<Truck2D className="mx-auto h-full py-4" />}><HeroScene still={still} /></Lazy3D>
         {hasWebGL() && <p className="pointer-events-none absolute inset-x-0 bottom-6 text-center text-sm text-fg-2">{t("home.drag")}</p>}
       </div>
-      <motion.h1 variants={rise} className="mt-2 text-4xl font-black leading-tight tracking-tight">{t("home.title")}</motion.h1>
+      <motion.h1 variants={rise} className="mt-2 text-4xl font-medium leading-tight">{t("home.title")}</motion.h1>
       <motion.p variants={rise} className="mt-3 text-lg text-fg-2">{t("home.sub")}</motion.p>
       <GlowButton variants={rise} className="mt-5 w-full" onClick={() => nav("/scan")}><ScanLine />{t("home.start")}</GlowButton>
 
       <Reveal>
-      <motion.h2 variants={rise} className="mt-10 text-xl font-bold">{t("home.demo")}</motion.h2>
+      <motion.h2 variants={rise} className="mt-10 text-xl font-medium">{t("home.demo")}</motion.h2>
       <motion.p variants={rise} className="mb-4 text-fg-2">{t("home.demoHint")}</motion.p>
       <motion.div variants={stagger} className="grid grid-cols-3 gap-3">
         {DEMOS.map(([kind, tone, glow]) => (
           <Card key={kind} tilt variants={rise} className="overflow-hidden">
-            <button disabled={!!busy} onClick={() => demo(kind)} className="flex w-full flex-col items-center px-2 pb-4 pt-3 font-bold disabled:opacity-60">
+            <button disabled={!!busy} onClick={() => demo(kind)} className="flex w-full flex-col items-center px-2 pb-4 pt-3 font-medium disabled:opacity-60">
               <span className="relative h-20">
                 <Truck2D glow={glow} className="h-full" />
                 {busy === kind && <LoaderCircle className="absolute inset-0 m-auto animate-spin" />}

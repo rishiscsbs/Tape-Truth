@@ -18,15 +18,15 @@ export function FlipBadge({ record }: { record: RecordDetail }) {
       <motion.div className="relative h-full w-full [transform-style:preserve-3d]" animate={{ rotateY: back ? 180 : 0 }} transition={{ type: "spring", stiffness: 110, damping: 15 }}>
         <div className={face} style={style} aria-hidden={back}>
           {ok ? <ShieldCheck className="icon-lg" /> : <ShieldAlert className="icon-lg" />}
-          <p className="mt-3 text-3xl font-extrabold tracking-widest">{record.plate}</p>
-          <p className="mt-1 text-2xl font-extrabold" style={{ color: c }}>{t(`v.${record.verdict}`)}</p>
+          <p className="mt-3 text-3xl font-medium tracking-wide">{record.plate}</p>
+          <p className="mt-1 text-2xl font-medium" style={{ color: c }}>{t(`v.${record.verdict}`)}</p>
           <p className="mt-2 text-fg-2">{formatDate(record.captured_at)}</p>
-          <p className="mt-1 font-bold" style={{ color: ok ? HEX.green : HEX.red }}>{t(ok ? "res.sigOk" : "res.sigBad")}</p>
+          <p className="mt-1 font-medium" style={{ color: ok ? HEX.green : HEX.red }}>{t(ok ? "res.sigOk" : "res.sigBad")}</p>
           <p className="mt-3 flex items-center gap-2 text-sm text-fg-2"><RotateCw />{t("res.flip")}</p>
         </div>
         <div className={face} style={{ ...style, transform: "rotateY(180deg)" }} aria-hidden={!back}>
           <div className="rounded-2xl bg-white p-3"><QRCodeSVG value={verifyLink(record.id)} size={190} title={t("res.qr")} /></div>
-          <p className="mt-4 text-lg font-bold">{t("res.qr")}</p>
+          <p className="mt-4 text-lg font-medium">{t("res.qr")}</p>
         </div>
       </motion.div>
     </button>

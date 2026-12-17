@@ -46,7 +46,7 @@ export default function SettingsPage() {
 
         <Card className="p-5" glow={health.data ? "green" : health.error ? "red" : undefined}>
           <p className="label">{t("set.server")}</p>
-          <p className="text-lg font-bold">{health.data ? t("set.ok", { v: health.data.version }) : health.error ? t("set.down") : t("common.loading")}</p>
+          <p className="text-lg font-medium">{health.data ? t("set.ok", { v: health.data.version }) : health.error ? t("set.down") : t("common.loading")}</p>
           <form
             className="mt-4"
             onSubmit={(e) => {
@@ -66,7 +66,7 @@ export default function SettingsPage() {
         </Card>
 
         <Card className="p-5">
-          <button role="switch" aria-checked={s.gps} onClick={toggleGps} className="flex min-h-12 w-full items-center justify-between gap-4 text-left text-lg font-semibold">
+          <button role="switch" aria-checked={s.gps} onClick={toggleGps} className="flex min-h-12 w-full items-center justify-between gap-4 text-left text-lg font-medium">
             {t("set.gps")}
             <span className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${s.gps ? "bg-accent" : "bg-night-600"}`}>
               <span className={`absolute left-1 top-1 h-6 w-6 rounded-full bg-white transition-transform ${s.gps ? "translate-x-6" : ""}`} />

@@ -47,7 +47,7 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
         transition={{ x: { delay: 0.55, duration: 0.6 }, default: { duration: 0.3 } }}
       >
         <motion.p
-          className="mx-auto w-fit rounded-2xl border-[5px] px-6 pb-1 pt-2 text-5xl font-black uppercase tracking-wider"
+          className="mx-auto w-fit rounded-2xl border-4 px-6 pb-1 pt-2 text-4xl font-semibold"
           style={{ color: c, borderColor: c }}
           initial={still ? false : { scale: 3.2, opacity: 0, rotate: -22 }} animate={{ scale: 1, opacity: 1, rotate: -5 }}
           transition={{ type: "spring", stiffness: 380, damping: 17, delay: 0.15 }}
@@ -59,17 +59,17 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
         ) : (
           <div className="mt-7 grid grid-cols-2 divide-x divide-[var(--line)]">
             <div className="px-2">
-              <ProgressRing value={r.ri_tape} color={c}><p className="text-4xl font-black"><CountUp to={r.ri_tape * 100} />%</p></ProgressRing>
+              <ProgressRing value={r.ri_tape} color={c}><p className="text-4xl font-medium"><CountUp to={r.ri_tape * 100} />%</p></ProgressRing>
               <p className="mt-2 leading-snug text-fg-2">{t("res.ri")}</p>
             </div>
             <div className="flex flex-col justify-center px-2">
-              <p className="whitespace-nowrap text-5xl font-black"><CountUp to={r.visibility_m} format={(v) => t("res.metres", { m: Math.round(v) })} /></p>
+              <p className="whitespace-nowrap text-4xl font-medium"><CountUp to={r.visibility_m} format={(v) => t("res.metres", { m: Math.round(v) })} /></p>
               <p className="mt-1 leading-snug text-fg-2">{t("res.visible")} ({t("common.indicative")})</p>
             </div>
           </div>
         )}
         {rec.confidence && (
-          <p className="mx-auto mt-6 w-fit rounded-full border px-4 py-2 font-bold" style={{ color: HEX[CONF_TONE[rec.confidence]], borderColor: HEX[CONF_TONE[rec.confidence]] + "88" }}>
+          <p className="mx-auto mt-6 w-fit rounded-full border px-4 py-2 font-medium" style={{ color: HEX[CONF_TONE[rec.confidence]], borderColor: HEX[CONF_TONE[rec.confidence]] + "88" }}>
             {t("res.confidence")}: {t(`conf.${rec.confidence}`)}
           </p>
         )}
@@ -78,18 +78,18 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
       {r.counterfeit && (
         <motion.div role="alert" variants={rise} className="flex gap-4 rounded-3xl border border-neon/50 bg-neon/10 p-5">
           <motion.span animate={still ? undefined : { scale: [1, 1.2, 1] }} transition={{ duration: 1.1, repeat: Infinity }} className="text-neon"><TriangleAlert /></motion.span>
-          <div><h2 className="text-xl font-extrabold">{t("res.fakeT")}</h2><p className="mt-1 text-fg">{t("res.fakeD")}</p></div>
+          <div><h2 className="text-xl font-medium">{t("res.fakeT")}</h2><p className="mt-1 text-fg">{t("res.fakeD")}</p></div>
         </motion.div>
       )}
 
       <motion.section variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}>
-        <h2 className="mb-3 text-xl font-bold">{t("res.why")}</h2>
+        <h2 className="mb-3 text-xl font-medium">{t("res.why")}</h2>
         <ul className="flex flex-wrap gap-2">
           {r.reasons.map((x, i) => {
             const good = GOOD_REASONS.has(x.code);
             const k = HEX[good ? "green" : rec.verdict === "MARGINAL" ? "amber" : "red"];
             return (
-              <motion.li key={x.code} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.6 + i * 0.12, type: "spring" }} className="flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 font-semibold" style={{ borderColor: k + "88", background: k + "1f" }}>
+              <motion.li key={x.code} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.6 + i * 0.12, type: "spring" }} className="flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 font-medium" style={{ borderColor: k + "88", background: k + "1f" }}>
                 {good ? <CircleCheck className="text-fg-2" /> : <CircleAlert className="text-fg-2" />}{reasonText(x)}
               </motion.li>
             );
@@ -98,14 +98,14 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
         {r.coverage && r.ri_p10 !== null && (
           <dl className="mt-4 grid grid-cols-3 gap-3 text-center">
             {([["res.worst", `${Math.round(r.ri_p10 * 100)}%`], ["res.length", `${r.coverage.length_m.toFixed(2)} m`], ["res.gaps", r.coverage.gaps.length]] as const).map(([k, v]) => (
-              <div key={k} className="glass flex flex-col-reverse justify-end p-3"><dt className="text-sm leading-tight text-fg-2">{t(k)}</dt><dd className="text-2xl font-extrabold">{v}</dd></div>
+              <div key={k} className="glass flex flex-col-reverse justify-end p-3"><dt className="text-sm leading-tight text-fg-2">{t(k)}</dt><dd className="text-2xl font-medium">{v}</dd></div>
             ))}
           </dl>
         )}
       </motion.section>
 
       <motion.section variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}>
-        <h2 className="text-xl font-bold">{t("res.map")}</h2>
+        <h2 className="text-xl font-medium">{t("res.map")}</h2>
         <p className="mb-3 text-fg-3">{t("res.mapHint")}</p>
         <HeatmapCompare record={rec} />
       </motion.section>
@@ -132,7 +132,7 @@ export default function Result() {
   if (error) return <Page back title={t("rec.title")}><LoadError error={error} retry={reload} /></Page>;
   if (!data) return <Page><Skeletons /></Page>;
   return (
-    <Page back title={data.plate} action={isDemo(data.plate) && <Card className="!rounded-full px-3 py-1 font-bold">{t("common.demo")}</Card>}>
+    <Page back title={data.plate} action={isDemo(data.plate) && <Card className="!rounded-full px-3 py-1 font-medium">{t("common.demo")}</Card>}>
       <View rec={data} fresh={fresh} />
     </Page>
   );

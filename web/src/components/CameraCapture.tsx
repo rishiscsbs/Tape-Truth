@@ -93,7 +93,7 @@ export default function CameraCapture({ disabled, onPair, onUpload }: { disabled
       <div className="relative overflow-hidden rounded-3xl border border-[var(--line)] bg-black">
         <video ref={video} playsInline muted className="h-[44dvh] w-full object-contain" />
         <div aria-hidden className="pointer-events-none absolute inset-[12%] rounded-2xl border-2 border-dashed border-white/50" />
-        <p className="absolute inset-x-3 top-3 rounded-xl bg-black/70 px-3 py-2 text-center font-semibold">
+        <p className="absolute inset-x-3 top-3 rounded-xl bg-black/70 px-3 py-2 text-center font-medium">
           {state === "starting" ? t("scan.starting") : state === "busy" ? t("scan.hold") : t("scan.aim", { d: getSettings().targetM })}
         </p>
         <AnimatePresence>

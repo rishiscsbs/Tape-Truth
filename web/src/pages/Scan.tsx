@@ -38,7 +38,7 @@ function PhotoInput({ on, photo, onPhoto }: { on: boolean; photo: Blob | null; o
     <label className="glass relative flex aspect-[3/4] cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden p-3 text-center focus-within:outline focus-within:outline-[3px] focus-within:outline-accent">
       {photo && url && <motion.img initial={{ opacity: 0, scale: 1.1 }} animate={{ opacity: 1, scale: 1 }} src={url} alt="" className="absolute inset-0 h-full w-full object-cover" />}
       {!photo && <><ImagePlus className="icon-lg text-fg-3" /><span className="text-fg-2">{t("scan.pick")}</span></>}
-      <span className={`absolute inset-x-2 bottom-2 flex items-center justify-center gap-2 rounded-xl px-2 py-3 font-bold ${on ? "bg-amber text-night-950" : "bg-night-700"}`}>
+      <span className={`absolute inset-x-2 bottom-2 flex items-center justify-center gap-2 rounded-xl px-2 py-3 font-medium ${on ? "bg-amber text-night-950" : "bg-night-700"}`}>
         <Icon />{t(on ? "scan.photoF" : "scan.photoA")}
       </span>
       <input type="file" accept="image/*" className="sr-only" onChange={pick} aria-label={t(on ? "scan.photoF" : "scan.photoA")} />
@@ -74,7 +74,7 @@ export default function Scan() {
           <label className="label" htmlFor="plate">{t("scan.plate")}</label>
           <input
             id="plate" value={plate} maxLength={14} autoCapitalize="characters" autoComplete="off" spellCheck={false} placeholder="TN 01 AB 1234"
-            className="field border-2 text-center text-2xl font-extrabold tracking-widest" style={{ borderColor: valid ? "#4cc38a" : touched ? "#e5484d" : undefined }}
+            className="field border-2 text-center text-2xl font-medium tracking-wide" style={{ borderColor: valid ? "#4cc38a" : touched ? "#e5484d" : undefined }}
             onChange={(e) => setPlate(e.target.value.toUpperCase())} onBlur={() => setTouched(plate !== "")}
             aria-invalid={touched && !valid} aria-describedby="plate-hint"
           />
@@ -88,7 +88,7 @@ export default function Scan() {
 
       <div className="mb-4 grid grid-cols-2 gap-1 rounded-2xl border border-[var(--line)] bg-night-950 p-1">
         {(["camera", "upload"] as const).map((m) => (
-          <button key={m} aria-pressed={mode === m} onClick={() => setMode(m)} className="relative flex min-h-12 items-center justify-center gap-2 font-bold">
+          <button key={m} aria-pressed={mode === m} onClick={() => setMode(m)} className="relative flex min-h-12 items-center justify-center gap-2 font-medium">
             {mode === m && <motion.span layoutId="mode" className="absolute inset-0 rounded-xl bg-night-600" />}
             <span className="relative flex items-center gap-2">{m === "camera" ? <Camera /> : <ImagePlus />}{t(`scan.${m}`)}</span>
           </button>

@@ -24,7 +24,7 @@ export function Page({ title, back, action, children }: { title?: string; back?:
               <ArrowLeft />
             </button>
           )}
-          <h1 className="flex-1 text-3xl font-black tracking-tight">{title}</h1>
+          <h1 className="flex-1 text-3xl font-medium">{title}</h1>
           {action}
         </motion.div>
       )}
@@ -100,7 +100,7 @@ export function Chip({ active, tone = "blue", className = "", children, ...rest 
       whileTap={{ scale: 0.93 }}
       transition={PRESS}
       aria-pressed={active}
-      className={`${className} min-h-11 shrink-0 rounded-full border px-4 font-semibold transition-colors ${active ? "text-fg" : "border-[var(--line)] text-fg-2"}`}
+      className={`${className} min-h-11 shrink-0 rounded-full border px-4 font-medium transition-colors ${active ? "text-fg" : "border-[var(--line)] text-fg-2"}`}
       style={active ? { borderColor: HEX[tone] + "99", background: HEX[tone] + "1f" } : undefined}
       {...rest}
     >
@@ -124,7 +124,7 @@ export function Reveal({ className = "", children, ...rest }: HTMLMotionProps<"s
 export function VerdictTag({ verdict }: { verdict: Verdict }) {
   const c = HEX[TONE[verdict]];
   return (
-    <span className="rounded-lg px-2 py-1 text-sm font-extrabold" style={{ color: c, background: c + "1f" }}>
+    <span className="rounded-lg px-2 py-1 text-sm font-medium" style={{ color: c, background: c + "1f" }}>
       {t(`v.${verdict}`)}
     </span>
   );
@@ -179,7 +179,7 @@ export function Toasts() {
             initial={{ opacity: 0, y: -30, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className="flex items-center gap-3 rounded-2xl border border-[var(--line-strong)] bg-night-700 px-5 py-3 font-semibold"
+            className="flex items-center gap-3 rounded-2xl border border-[var(--line-strong)] bg-night-700 px-5 py-3 font-medium"
           >
             <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: HEX[m.tone] }} />
             {m.text}

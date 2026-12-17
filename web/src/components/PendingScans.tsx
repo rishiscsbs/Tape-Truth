@@ -19,15 +19,15 @@ export function PendingScans() {
   };
   return (
     <section className="mb-5 rounded-3xl border border-amber/50 bg-amber/10 p-4">
-      <h2 className="mb-3 text-lg font-bold text-amber">{t("q.pending", { n: queue.length })}</h2>
+      <h2 className="mb-3 text-lg font-medium text-amber">{t("q.pending", { n: queue.length })}</h2>
       <ul className="space-y-2">
         <AnimatePresence initial={false}>
           {queue.map((q) => (
             <motion.li key={q.id} layout exit={{ opacity: 0, x: 80 }} className="flex items-center gap-3 rounded-2xl bg-night-900 p-3">
               <div className="min-w-0 flex-1">
-                <p className="font-extrabold tracking-wide">{q.plate}</p>
+                <p className="font-medium tracking-wide">{q.plate}</p>
                 <p className="text-sm text-fg-3">{formatDate(q.captured_at)}</p>
-                <p className={`text-sm font-semibold ${q.status === "waiting" ? "text-amber" : "text-neon"}`}>
+                <p className={`text-sm font-medium ${q.status === "waiting" ? "text-amber" : "text-neon"}`}>
                   {t(q.status === "waiting" ? "q.waiting" : q.status === "retake" ? "q.retake" : "q.failed")}{q.reasons[0] && `: ${reasonText(q.reasons[0])}`}
                 </p>
               </div>

@@ -42,7 +42,7 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ r, picking, picke
   };
   const stopPress = () => clearTimeout(press.current);
   const pdf = () => downloadPdf(r.id, r.plate).catch((e) => toast(errorText(e as ApiError), "red"));
-  const act = "flex flex-1 flex-col items-center justify-center gap-1 text-xs font-bold";
+  const act = "flex flex-1 flex-col items-center justify-center gap-1 text-xs font-medium";
   return (
     <motion.li ref={ref} layout variants={rise} exit={{ opacity: 0, scale: 0.9 }} className="relative overflow-hidden rounded-2xl" data-noswipe>
       <div className="absolute inset-y-px right-px flex rounded-r-2xl" style={{ width: ACTIONS_W }} {...{ inert: open ? undefined : "" }}>
@@ -62,7 +62,7 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ r, picking, picke
       >
         {picking && <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 ${picked ? "border-[#6ea8ff] bg-[#6ea8ff] text-night-950" : "border-white/40"}`}>{picked && <Check size={18} />}</span>}
         <span className="min-w-0 flex-1">
-          <span className="block text-xl font-extrabold tracking-wide">{r.plate}</span>
+          <span className="block text-xl font-medium tracking-wide">{r.plate}</span>
           <span className="block text-fg-3">{formatDate(r.captured_at)} · {t(`zone.${r.zone}`)}</span>
         </span>
         <VerdictTag verdict={r.verdict} />
@@ -71,7 +71,7 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ r, picking, picke
         {menu && (
           <Sheet label={r.plate} onClose={() => setMenu(false)}>
             <div className="mb-4 flex items-center justify-between gap-3">
-              <h2 className="text-2xl font-black tracking-wide">{r.plate}</h2>
+              <h2 className="text-2xl font-medium tracking-wide">{r.plate}</h2>
               <VerdictTag verdict={r.verdict} />
             </div>
             <motion.div className="grid grid-cols-2 gap-3" variants={stagger} initial="hidden" animate="show">
@@ -81,7 +81,7 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ r, picking, picke
                 [GitCompareArrows, t("rec.compare"), () => (setMenu(false), onCompare())],
                 [FileDown, "PDF", () => (setMenu(false), pdf())],
               ] as const).map(([Icon, label, go]) => (
-                <motion.button key={label} variants={rise} whileTap={{ scale: 0.95 }} onClick={go} className="row flex min-h-24 flex-col items-center justify-center gap-2 font-bold">
+                <motion.button key={label} variants={rise} whileTap={{ scale: 0.95 }} onClick={go} className="row flex min-h-24 flex-col items-center justify-center gap-2 font-medium">
                   <Icon  className="text-fg-2" />{label}
                 </motion.button>
               ))}
@@ -125,7 +125,7 @@ export default function Records() {
       {error ? <LoadError error={error} retry={reload} /> : !data ? <Skeletons n={5} /> : !data.length ? (
         <Card className="p-6 text-center">
           <ClipboardList className="icon-lg mx-auto text-fg-3" />
-          <p className="mt-4 text-xl font-bold">{t("rec.empty")}</p><p className="mt-1 text-fg-3">{t("rec.emptyHint")}</p>
+          <p className="mt-4 text-xl font-medium">{t("rec.empty")}</p><p className="mt-1 text-fg-3">{t("rec.emptyHint")}</p>
           <GlowButton className="mt-5" onClick={() => nav("/scan")}>{t("home.start")}</GlowButton>
         </Card>
       ) : (
