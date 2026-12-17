@@ -206,3 +206,18 @@
     background: radial-gradient(ellipse 120% 95% at 50% 45%, transparent 55%, rgb(40 48 56 / 0.22) 100%);
   }
 }
+
+@layer components {
+  /* animate: slow, ambient, and off for reduced motion */
+  .cloud-drift { animation: cloud-drift 90s ease-in-out infinite alternate; will-change: transform; }
+  @keyframes cloud-drift { from { transform: translate3d(-2.5vw, 0, 0); } to { transform: translate3d(2.5vw, -0.6vh, 0); } }
+  .badge-spin { animation: badge-spin 40s linear infinite; transform-origin: center; }
+  @keyframes badge-spin { to { transform: rotate(360deg); } }
+  .lift { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  @media (hover: hover) { .lift:hover { transform: translateY(-4px); box-shadow: 0 28px 60px -24px rgb(28 28 28 / 0.35); } }
+  .lift:active { transform: translateY(-1px) scale(0.985); }
+  @media (prefers-reduced-motion: reduce) {
+    .cloud-drift, .badge-spin { animation: none; }
+    .lift, .lift:hover, .lift:active { transform: none; }
+  }
+}

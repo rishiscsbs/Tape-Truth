@@ -15,7 +15,7 @@ const HeroScene = lazy(() => import("../../three/HeroScene"));
 /** Cream card on the side of the hero (desktop), tied to the truck by a hairline curve. */
 function SideCard({ title, desc, className }: { title: string; desc: string; className: string }) {
   return (
-    <div className={`card-float absolute hidden w-60 p-5 lg:block ${className}`}>
+    <div className={`card-float absolute hidden w-60 p-5 transition-transform duration-500 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:block ${className}`}>
       <p className="text-lg leading-snug">{title}</p>
       <p className="mt-2 text-sm leading-snug text-ink-3">{desc}</p>
     </div>
