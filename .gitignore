@@ -31,3 +31,6 @@ Thumbs.db
 api/tests/fixtures/synthetic/
 
 *.tsbuildinfo
+
+# Impeccable: per-machine settings
+.impeccable/config.local.json
