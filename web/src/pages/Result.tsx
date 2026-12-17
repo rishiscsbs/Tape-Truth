@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { CountUp } from "../components/CountUp";
 import { FlipBadge } from "../components/FlipBadge";
+import { ProgressRing } from "../components/ProgressRing";
+import { confettiBurst } from "../lib/celebrate";
 import { HeatmapCompare } from "../components/HeatmapCompare";
 import { Card, errorText, GlowButton, HEX, LoadError, Page, rise, Skeletons, stagger, toast, TONE } from "../components/ui";
 import { reasonText, t, useLang } from "../i18n";
@@ -24,7 +26,12 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
 
   useEffect(() => {
     if (fresh) vibrateFor(rec.verdict);
+    if (rec.verdict === "PASS") {
+      const id = setTimeout(() => void confettiBurst(), 450);
+      return () => clearTimeout(id);
+    }
   }, [fresh, rec.verdict]);
+  const fail = rec.verdict === "FAIL";
 
   const pdf = async () => {
     setSaving(true);
@@ -36,8 +43,8 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
     <motion.div className="space-y-5" variants={stagger} initial="hidden" animate="show">
       <motion.section
         className="glass px-5 pb-6 pt-8 text-center" variants={rise} style={{ "--glow": c + "44" } as never}
-        animate={still ? undefined : { boxShadow: [`0 14px 34px #0008, 0 0 20px ${c}33`, `0 14px 34px #0008, 0 0 64px ${c}77`, `0 14px 34px #0008, 0 0 20px ${c}33`], opacity: 1, y: 0 }}
-        transition={{ boxShadow: { duration: 2.6, repeat: Infinity }, default: { duration: 0.3 } }}
+        animate={still ? undefined : { boxShadow: [`0 14px 34px #0008, 0 0 20px ${c}33`, `0 14px 34px #0008, 0 0 ${fail ? 90 : 64}px ${c}${fail ? "aa" : "77"}`, `0 14px 34px #0008, 0 0 20px ${c}33`], opacity: 1, y: 0, x: fail ? [0, -14, 12, -10, 8, -5, 3, 0] : 0 }}
+        transition={{ boxShadow: { duration: fail ? 1.2 : 2.6, repeat: Infinity }, x: { delay: 0.55, duration: 0.6 }, default: { duration: 0.3 } }}
       >
         <motion.p
           className="mx-auto w-fit rounded-2xl border-[5px] px-6 pb-1 pt-2 text-5xl font-black uppercase tracking-wider"
@@ -52,11 +59,11 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
         ) : (
           <div className="mt-7 grid grid-cols-2 divide-x divide-white/15">
             <div className="px-2">
-              <p className="text-5xl font-extrabold"><CountUp to={r.ri_tape * 100} />%</p>
-              <p className="mt-1 leading-snug text-slate-300">{t("res.ri")}</p>
+              <ProgressRing value={r.ri_tape} color={c}><p className="text-4xl font-black"><CountUp to={r.ri_tape * 100} />%</p></ProgressRing>
+              <p className="mt-2 leading-snug text-slate-300">{t("res.ri")}</p>
             </div>
-            <div className="px-2">
-              <p className="whitespace-nowrap text-5xl font-extrabold"><CountUp to={r.visibility_m} format={(v) => t("res.metres", { m: Math.round(v) })} /></p>
+            <div className="flex flex-col justify-center px-2">
+              <p className="grad-text whitespace-nowrap text-5xl font-black"><CountUp to={r.visibility_m} format={(v) => t("res.metres", { m: Math.round(v) })} /></p>
               <p className="mt-1 leading-snug text-slate-300">{t("res.visible")} ({t("common.indicative")})</p>
             </div>
           </div>
@@ -75,7 +82,7 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
         </motion.div>
       )}
 
-      <motion.section variants={rise}>
+      <motion.section variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}>
         <h2 className="mb-3 text-xl font-bold">{t("res.why")}</h2>
         <ul className="flex flex-wrap gap-2">
           {r.reasons.map((x, i) => {
@@ -97,15 +104,15 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
         )}
       </motion.section>
 
-      <motion.section variants={rise}>
+      <motion.section variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}>
         <h2 className="text-xl font-bold">{t("res.map")}</h2>
         <p className="mb-3 text-slate-400">{t("res.mapHint")}</p>
         <HeatmapCompare record={rec} />
       </motion.section>
 
-      <motion.div variants={rise}><FlipBadge record={rec} /></motion.div>
+      <motion.div variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}><FlipBadge record={rec} /></motion.div>
 
-      <motion.div variants={rise} className="grid grid-cols-2 gap-3">
+      <motion.div variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }} className="grid grid-cols-2 gap-3">
         {fresh && <GlowButton tone="green" className="col-span-2" onClick={() => (toast(t("res.saved")), nav("/records"))}><Save />{t("res.save")}</GlowButton>}
         {r.visibility_m !== null && <GlowButton tone="blue" className="col-span-2" onClick={() => nav(`/night/${rec.id}`)}><Moon />{t("res.night")}</GlowButton>}
         <GlowButton ghost className="!px-3" onClick={pdf} disabled={saving}>{saving ? <LoaderCircle className="animate-spin" /> : <FileDown />}{t("res.pdf")}</GlowButton>

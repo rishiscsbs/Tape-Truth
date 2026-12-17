@@ -6,6 +6,7 @@ import { Link, NavLink, useLocation, useNavigate, useOutlet } from "react-router
 import { LANGS, setLang, t, useLang, type Key, type Lang } from "../i18n";
 import { Aurora } from "./Aurora";
 import { Cursor, TapBurst } from "./FX";
+import { SmoothScroll } from "./SmoothScroll";
 import { SyncBadge } from "./SyncBadge";
 import { GlowButton, Page, Skeletons, Toasts } from "./ui";
 
@@ -81,6 +82,7 @@ export default function Layout() {
   return (
     <>
       <Aurora />
+      <SmoothScroll />
       <header className="mx-auto flex max-w-xl items-center justify-between gap-3 px-4 pt-4">
         <Link to="/" className="flex min-h-11 items-center gap-2.5 text-xl font-extrabold tracking-tight">
           <span aria-hidden className="h-4 w-10 rounded-sm shadow-[0_0_14px_#ff3b3b99]" style={{ background: "repeating-linear-gradient(90deg,#ff3b3b 0 10px,#fff 10px 20px)" }} />
@@ -101,13 +103,16 @@ export default function Layout() {
       </AnimatePresence>
       </div>
       <nav className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <div className="mx-auto flex max-w-xl rounded-3xl border border-white/10 bg-night-900/90 p-1.5 shadow-[0_-6px_40px_#000a] backdrop-blur-lg">
+        <div className="mx-auto flex max-w-xl rounded-3xl border border-white/10 bg-night-900/70 p-1.5 shadow-[0_-6px_40px_#0008,0_0_30px_#7c3aed33] backdrop-blur-xl">
           {NAV.map(([to, key, Icon]) => (
             <NavLink key={to} to={to} className="relative flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl text-sm font-semibold">
               {({ isActive }) => (
                 <>
-                  {isActive && <motion.span layoutId="nav" className="absolute inset-0 rounded-2xl bg-neon/20 shadow-[0_0_24px_#ff3b3b55,inset_0_0_0_1px_#ff3b3b88]" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
-                  <motion.span animate={{ scale: isActive ? 1.12 : 1, y: isActive ? -1 : 0 }} className="relative"><Icon size={24} /></motion.span>
+                  {isActive && <motion.span layoutId="nav" className="absolute inset-0 rounded-2xl bg-gradient-to-br from-violet/70 via-hot/60 to-blaze/60 shadow-[0_0_26px_#ec489977,inset_0_1px_0_#ffffff55]" transition={{ type: "spring", stiffness: 420, damping: 30 }} />}
+                  <motion.span
+                    animate={isActive ? { scale: [1, 1.4, 0.9, 1.15], y: [0, -6, 1, -1], rotate: [0, -10, 6, 0] } : { scale: 1, y: 0, rotate: 0 }}
+                    transition={{ duration: 0.55, ease: "easeOut" }} className="relative"
+                  ><Icon size={24} /></motion.span>
                   <span className={`relative ${isActive ? "text-white" : "text-slate-400"}`}>{t(key)}</span>
                 </>
               )}
