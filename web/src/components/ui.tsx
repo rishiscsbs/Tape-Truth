@@ -68,11 +68,11 @@ export function Chip({ active, tone = "blue", className = "", children, ...rest 
       whileTap={{ scale: 0.97 }}
       transition={PRESS}
       aria-pressed={active}
-      className={`${className} min-h-12 shrink-0 rounded-[10px] border px-4 font-medium transition-colors ${active ? "text-fg" : "border-[var(--line)] text-fg-2"}`}
-      style={active ? { borderColor: HEX[tone] + "99", background: HEX[tone] + "1f" } : undefined}
+      className={`${className} min-h-12 shrink-0 rounded-[10px] border px-4 font-medium transition-colors ${active ? "border-ink bg-ink text-cream" : "border-[var(--line-strong)] bg-cream/50 text-fg-2 hover:bg-cream/80"}`}
       {...rest}
     >
-      {children}
+      {tone !== "blue" && <span aria-hidden className="mr-2 inline-block h-2 w-2 rounded-full align-middle" style={{ background: HEX[tone] }} />}
+      {children as ReactNode}
     </motion.button>
   );
 }

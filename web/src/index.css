@@ -12,7 +12,7 @@
 @layer base {
   html {
     color-scheme: light;
-    background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom)) fixed;
+    background: var(--sky-bottom) linear-gradient(180deg, var(--sky-top), var(--sky-bottom)) fixed;
   }
   body {
     @apply min-h-dvh font-sans text-ink antialiased;

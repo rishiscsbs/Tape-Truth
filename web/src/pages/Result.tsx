@@ -51,7 +51,7 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
         ) : (
           <div className="mt-7 grid grid-cols-2 divide-x divide-[var(--line)]">
             <div className="px-2">
-              <ProgressRing value={r.ri_tape} color={c}><p className="font-display text-6xl leading-none tabular-nums"><CountUp to={r.ri_tape * 100} />%</p></ProgressRing>
+              <ProgressRing value={r.ri_tape} color={c}><p className="font-display text-5xl leading-none tabular-nums lg:text-6xl"><CountUp to={r.ri_tape * 100} />%</p></ProgressRing>
               <p className="mt-2 leading-snug text-fg-2">{t("res.ri")}</p>
             </div>
             <div className="flex flex-col justify-center px-2">

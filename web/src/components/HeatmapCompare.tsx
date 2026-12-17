@@ -40,8 +40,8 @@ export function HeatmapCompare({ record }: { record: RecordDetail }) {
       <motion.div className="absolute inset-0" style={{ clipPath: clip }}>
         <img src={heat} alt={t("res.map")} className="block w-full" style={zoom} onLoad={(e) => setSize([e.currentTarget.naturalWidth, e.currentTarget.naturalHeight])} />
       </motion.div>
-      <span className="absolute left-2 top-2 rounded-lg bg-black/70 px-2 py-1 text-sm font-medium">{t("res.map")}</span>
-      <span className="absolute right-2 top-2 rounded-lg bg-black/70 px-2 py-1 text-sm font-medium">{t("res.photo")}</span>
+      <span className="absolute left-2 top-2 rounded-lg bg-cream/90 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-ink">{t("res.map")}</span>
+      <span className="absolute right-2 top-2 rounded-lg bg-cream/90 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-ink">{t("res.photo")}</span>
       <motion.div aria-hidden className="pointer-events-none absolute inset-y-0 w-1 -translate-x-1/2 bg-white" style={{ left }}>
         <span className="absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-night-950"><MoveHorizontal /></span>
       </motion.div>

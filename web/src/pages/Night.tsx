@@ -47,7 +47,7 @@ function View({ result, visible }: { result: Analysis; visible: number }) {
     <>
       <div className="relative -mx-4 h-[40dvh] min-h-64 overflow-hidden bg-[#04060c] sm:mx-0 sm:rounded-2xl">
         <Lazy3D fallback={<Flat {...props} />}><NightScene {...props} still={still} /></Lazy3D>
-        {compare && <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-around text-sm font-medium"><span className="rounded-lg bg-black/60 px-2 py-1">{t("night.good")}</span><span className="rounded-lg bg-black/60 px-2 py-1">{t("night.this")}</span></div>}
+        {compare && <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-around text-sm font-medium text-cream"><span className="rounded-lg bg-black/60 px-2 py-1">{t("night.good")}</span><span className="rounded-lg bg-black/60 px-2 py-1">{t("night.this")}</span></div>}
       </div>
       <Card className="mt-4 p-5">
         <div className="flex items-baseline justify-between"><label htmlFor="dist" className="font-medium text-fg-2">{t("night.distance")}</label><output htmlFor="dist" className="font-display text-5xl leading-none tabular-nums">{distance} m</output></div>

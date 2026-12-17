@@ -24,7 +24,7 @@ export function Sheet({ onClose, label, children }: { onClose: () => void; label
   const end = (_: unknown, i: PanInfo) => (i.offset.y > 120 || i.velocity.y > 600) && onClose();
   return createPortal(
     <div className="fixed inset-0 z-[60] flex items-end justify-center" data-noswipe>
-      <motion.div className="absolute inset-0 bg-black/60" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+      <motion.div className="absolute inset-0 bg-ink/40" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
       <motion.div
         role="dialog" aria-modal="true" aria-label={label}
         className="glass relative max-h-[92dvh] w-full max-w-xl overflow-y-auto !rounded-b-none bg-night-800 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4"
@@ -60,7 +60,7 @@ export function Expandable({ className = "", children, full }: { className?: str
         <AnimatePresence>
           {open && (
             <div className="fixed inset-0 z-[60] grid place-items-center p-3" data-noswipe>
-              <motion.div className="absolute inset-0 bg-black/70" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
+              <motion.div className="absolute inset-0 bg-ink/40" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
               <motion.div layoutId={id} transition={SPRING} className={`glass relative max-h-[94dvh] w-full max-w-3xl overflow-y-auto bg-night-800 ${className}`}>
                 <button className="icon-btn absolute right-3 top-3 z-10" aria-label={t("common.back")} onClick={() => setOpen(false)}><X /></button>
                 {full ?? children}
