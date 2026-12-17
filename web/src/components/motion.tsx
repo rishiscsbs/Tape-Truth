@@ -27,11 +27,11 @@ export function Sheet({ onClose, label, children }: { onClose: () => void; label
       <motion.div className="absolute inset-0 bg-[#0b0418]/70 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
       <motion.div
         role="dialog" aria-modal="true" aria-label={label}
-        className="glass relative max-h-[92dvh] w-full max-w-xl overflow-y-auto !rounded-b-none bg-night-900/95 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3"
+        className="glass relative max-h-[92dvh] w-full max-w-xl overflow-y-auto !rounded-b-none bg-night-900/95 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4"
         initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={SPRING}
         drag="y" dragListener={false} dragControls={drag} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0.05, bottom: 0.9 }} onDragEnd={end}
       >
-        <div className="-mx-5 -mt-3 flex cursor-grab touch-none justify-center pb-3 pt-3 active:cursor-grabbing" onPointerDown={(e) => drag.start(e)}>
+        <div className="-mx-5 -mt-4 flex cursor-grab touch-none justify-center pb-4 pt-4 active:cursor-grabbing" onPointerDown={(e) => drag.start(e)}>
           <span className="h-1.5 w-12 rounded-full bg-gradient-to-r from-violet via-hot to-blaze" />
         </div>
         {children}

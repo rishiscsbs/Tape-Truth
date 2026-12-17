@@ -82,7 +82,7 @@ export default function CameraCapture({ disabled, onPair, onUpload }: { disabled
 
   if (state === "noCam" || state === "noTorch" || state === "insecure")
     return (
-      <Card glow="amber" className="p-6 text-center">
+      <Card glow="amber" className="p-5 text-center">
         <p className="mb-5 text-lg">{t(state === "noCam" ? "scan.noCam" : state === "noTorch" ? "scan.noTorch" : "scan.needHttps")}</p>
         <GlowButton tone="amber" onClick={onUpload}>{t("scan.useUpload")}</GlowButton>
       </Card>

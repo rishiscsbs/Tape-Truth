@@ -40,7 +40,7 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
   };
 
   return (
-    <motion.div className="space-y-5" variants={stagger} initial="hidden" animate="show">
+    <motion.div className="space-y-8" variants={stagger} initial="hidden" animate="show">
       <motion.section
         className="glass px-5 pb-6 pt-8 text-center" variants={rise} style={{ "--glow": c + "44" } as never}
         animate={still ? undefined : { boxShadow: [`0 14px 34px #0008, 0 0 20px ${c}33`, `0 14px 34px #0008, 0 0 ${fail ? 90 : 64}px ${c}${fail ? "aa" : "77"}`, `0 14px 34px #0008, 0 0 20px ${c}33`], opacity: 1, y: 0, x: fail ? [0, -14, 12, -10, 8, -5, 3, 0] : 0 }}
@@ -69,7 +69,7 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
           </div>
         )}
         {rec.confidence && (
-          <p className="mx-auto mt-6 w-fit rounded-full border px-4 py-1.5 font-bold" style={{ color: HEX[CONF_TONE[rec.confidence]], borderColor: HEX[CONF_TONE[rec.confidence]] + "88" }}>
+          <p className="mx-auto mt-6 w-fit rounded-full border px-4 py-2 font-bold" style={{ color: HEX[CONF_TONE[rec.confidence]], borderColor: HEX[CONF_TONE[rec.confidence]] + "88" }}>
             {t("res.confidence")}: {t(`conf.${rec.confidence}`)}
           </p>
         )}
@@ -115,8 +115,8 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
       <motion.div variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }} className="grid grid-cols-2 gap-3">
         {fresh && <GlowButton tone="green" className="col-span-2" onClick={() => (toast(t("res.saved")), nav("/records"))}><Save />{t("res.save")}</GlowButton>}
         {r.visibility_m !== null && <GlowButton tone="blue" className="col-span-2" onClick={() => nav(`/night/${rec.id}`)}><Moon />{t("res.night")}</GlowButton>}
-        <GlowButton ghost className="!px-3" onClick={pdf} disabled={saving}>{saving ? <LoaderCircle className="animate-spin" /> : <FileDown />}{t("res.pdf")}</GlowButton>
-        <GlowButton ghost className="!px-3" onClick={() => nav("/scan")}><ScanLine />{t("res.again")}</GlowButton>
+        <GlowButton ghost onClick={pdf} disabled={saving}>{saving ? <LoaderCircle className="animate-spin" /> : <FileDown />}{t("res.pdf")}</GlowButton>
+        <GlowButton ghost onClick={() => nav("/scan")}><ScanLine />{t("res.again")}</GlowButton>
         <a href={verifyLink(rec.id)} target="_blank" rel="noreferrer" className="btn-ghost col-span-2"><ExternalLink />{t("res.verifyOpen")}</a>
       </motion.div>
       <p className="text-center text-slate-400">{t("res.note")}</p>

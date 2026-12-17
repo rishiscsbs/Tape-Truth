@@ -40,12 +40,12 @@ export default function Fleet() {
   return (
     <Page title={t("fleet.title")}>
       {error ? <LoadError error={error} retry={reload} /> : !data ? <Skeletons /> : !current ? (
-        <Card className="p-8 text-center"><Truck size={52} className="mx-auto text-slate-400" /><p className="my-4 text-xl font-bold">{t("fleet.empty")}</p><GlowButton onClick={() => nav("/scan")}>{t("home.start")}</GlowButton></Card>
+        <Card className="p-6 text-center"><Truck size={52} className="mx-auto text-slate-400" /><p className="my-4 text-xl font-bold">{t("fleet.empty")}</p><GlowButton onClick={() => nav("/scan")}>{t("home.start")}</GlowButton></Card>
       ) : (
         <>
           <History key={current[0].plate} records={current} />
-          <h2 className="mb-3 mt-6 text-xl font-bold">{t("fleet.pick")}</h2>
-          <motion.ul className="space-y-3" variants={stagger} initial="hidden" animate="show">
+          <h2 className="mb-3 mt-8 text-xl font-bold">{t("fleet.pick")}</h2>
+          <motion.ul className="space-y-2" variants={stagger} initial="hidden" animate="show">
             {groups.map((g) => {
               const on = g === current;
               return (

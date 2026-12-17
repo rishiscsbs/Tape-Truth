@@ -123,7 +123,7 @@ export default function Records() {
       <PullToRefresh onRefresh={() => (reload(), new Promise((r) => setTimeout(r, 700)))}>
       <PendingScans />
       {error ? <LoadError error={error} retry={reload} /> : !data ? <Skeletons n={5} /> : !data.length ? (
-        <Card className="p-8 text-center">
+        <Card className="p-6 text-center">
           <ClipboardList size={52} className="mx-auto text-slate-400" />
           <p className="mt-4 text-xl font-bold">{t("rec.empty")}</p><p className="mt-1 text-slate-400">{t("rec.emptyHint")}</p>
           <GlowButton className="mt-5" onClick={() => nav("/scan")}>{t("home.start")}</GlowButton>
@@ -140,7 +140,7 @@ export default function Records() {
           ) : (
             <>
               <p className="mb-3 text-slate-400">{picks ? t("rec.pick") : `${t("rec.swipe")} · ${t("rec.hold")}`}</p>
-              <motion.ul className="space-y-3" variants={stagger} initial="hidden" animate="show">
+              <motion.ul className="space-y-2" variants={stagger} initial="hidden" animate="show">
                 <AnimatePresence mode="popLayout">
                   {shown.map((r) => <Row key={r.id} r={r} picking={!!picks} picked={!!picks?.includes(r.id)} onPick={() => pick(r.id)} onCompare={() => setPicks([r.id])} />)}
                 </AnimatePresence>

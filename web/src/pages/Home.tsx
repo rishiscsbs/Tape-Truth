@@ -39,8 +39,8 @@ export default function Home() {
       <GlowButton variants={rise} className="mt-5 w-full" onClick={() => nav("/scan")}><ScanLine />{t("home.start")}</GlowButton>
 
       <Reveal>
-      <motion.h2 variants={rise} className="mt-9 text-xl font-bold">{t("home.demo")}</motion.h2>
-      <motion.p variants={rise} className="mb-3 text-slate-300">{t("home.demoHint")}</motion.p>
+      <motion.h2 variants={rise} className="mt-10 text-xl font-bold">{t("home.demo")}</motion.h2>
+      <motion.p variants={rise} className="mb-4 text-slate-300">{t("home.demoHint")}</motion.p>
       <motion.div variants={stagger} className="grid grid-cols-3 gap-3">
         {DEMOS.map(([kind, tone, glow]) => (
           <Card key={kind} tilt variants={rise} className="overflow-hidden">

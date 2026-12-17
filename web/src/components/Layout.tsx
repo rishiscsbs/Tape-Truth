@@ -83,8 +83,8 @@ export default function Layout() {
     <>
       <Aurora />
       <SmoothScroll />
-      <header className="mx-auto flex max-w-xl items-center justify-between gap-3 px-4 pt-4">
-        <Link to="/" className="flex min-h-11 items-center gap-2.5 text-xl font-extrabold tracking-tight">
+      <header className="mx-auto flex h-16 max-w-xl items-center justify-between gap-3 px-4">
+        <Link to="/" className="flex min-h-12 items-center gap-3 text-xl font-extrabold tracking-tight">
           <span aria-hidden className="h-4 w-10 rounded-sm shadow-[0_0_14px_#ff3b3b99]" style={{ background: "repeating-linear-gradient(90deg,#ff3b3b 0 10px,#fff 10px 20px)" }} />
           {t("app.title")}
         </Link>
@@ -103,9 +103,9 @@ export default function Layout() {
       </AnimatePresence>
       </div>
       <nav className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <div className="mx-auto flex max-w-xl rounded-3xl border border-white/10 bg-night-900/70 p-1.5 shadow-[0_-6px_40px_#0008,0_0_30px_#7c3aed33] backdrop-blur-xl">
+        <div className="mx-auto flex max-w-xl rounded-3xl border border-white/10 bg-night-900/70 p-1 shadow-[0_-6px_40px_#0008,0_0_30px_#7c3aed33] backdrop-blur-xl">
           {NAV.map(([to, key, Icon]) => (
-            <NavLink key={to} to={to} className="relative flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl text-sm font-semibold">
+            <NavLink key={to} to={to} className="relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-2xl text-sm font-semibold">
               {({ isActive }) => (
                 <>
                   {isActive && <motion.span layoutId="nav" className="absolute inset-0 rounded-2xl bg-gradient-to-br from-violet/70 via-hot/60 to-blaze/60 shadow-[0_0_26px_#ec489977,inset_0_1px_0_#ffffff55]" transition={{ type: "spring", stiffness: 420, damping: 30 }} />}

@@ -11,7 +11,7 @@ export default function Retake() {
   if (!res) return <Navigate to="/scan" replace />;
   return (
     <Page title={t("v.RETAKE")}>
-      <Card glow="amber" className="p-6">
+      <Card glow="amber" className="p-5">
         <h2 className="text-2xl font-bold text-amber">{t("res.retakeT")}</h2>
         <ul className="mt-4 space-y-3 text-lg">
           {res.reasons.map((r) => <li key={r.code} className="rounded-2xl bg-amber/10 p-4">{reasonText(r)}</li>)}

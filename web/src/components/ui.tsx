@@ -24,7 +24,7 @@ export function Page({ title, back, action, children }: { title?: string; back?:
   return (
     <motion.main className="mx-auto w-full max-w-xl px-4 pb-32 pt-4" variants={stagger} initial="hidden" animate="show">
       {title && (
-        <motion.div variants={rise} className="mb-5 flex min-h-12 items-center gap-3">
+        <motion.div variants={rise} className="mb-6 flex min-h-12 items-center gap-3">
           {back && (
             <button className="icon-btn" aria-label={t("common.back")} onClick={() => (history.state?.idx > 0 ? nav(-1) : nav("/"))}>
               <ArrowLeft />
@@ -130,7 +130,7 @@ export function Reveal({ className = "", children, ...rest }: HTMLMotionProps<"s
 export function VerdictTag({ verdict }: { verdict: Verdict }) {
   const c = HEX[TONE[verdict]];
   return (
-    <span className="rounded-lg px-2.5 py-1 text-sm font-extrabold" style={{ color: c, background: c + "22", boxShadow: `inset 0 0 0 1px ${c}66` }}>
+    <span className="rounded-lg px-2 py-1 text-sm font-extrabold" style={{ color: c, background: c + "22", boxShadow: `inset 0 0 0 1px ${c}66` }}>
       {t(`v.${verdict}`)}
     </span>
   );
@@ -154,7 +154,7 @@ export function errorText(e: ApiError): string {
 
 export function LoadError({ error, retry }: { error: ApiError; retry: () => void }) {
   return (
-    <Card glow="red" className="p-6 text-center" role="alert">
+    <Card glow="red" className="p-5 text-center" role="alert">
       <p className="mb-4 text-lg">{errorText(error)}</p>
       <GlowButton ghost onClick={retry}><RotateCw size={20} />{t("common.retry")}</GlowButton>
     </Card>

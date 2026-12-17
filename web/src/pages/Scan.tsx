@@ -38,7 +38,7 @@ function PhotoInput({ on, photo, onPhoto }: { on: boolean; photo: Blob | null; o
     <label className="glass relative flex aspect-[3/4] cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden p-3 text-center focus-within:outline focus-within:outline-[3px] focus-within:outline-[#22d3ee]">
       {photo && url && <motion.img initial={{ opacity: 0, scale: 1.1 }} animate={{ opacity: 1, scale: 1 }} src={url} alt="" className="absolute inset-0 h-full w-full object-cover" />}
       {!photo && <><ImagePlus size={40} className="text-slate-400" /><span className="text-slate-300">{t("scan.pick")}</span></>}
-      <span className={`absolute inset-x-2 bottom-2 flex items-center justify-center gap-2 rounded-xl px-2 py-2.5 font-bold ${on ? "bg-amber text-night-950" : "bg-night-800"}`}>
+      <span className={`absolute inset-x-2 bottom-2 flex items-center justify-center gap-2 rounded-xl px-2 py-3 font-bold ${on ? "bg-amber text-night-950" : "bg-night-800"}`}>
         <Icon size={20} />{t(on ? "scan.photoF" : "scan.photoA")}
       </span>
       <input type="file" accept="image/*" className="sr-only" onChange={pick} aria-label={t(on ? "scan.photoF" : "scan.photoA")} />
@@ -69,7 +69,7 @@ export default function Scan() {
   return (
     <Page title={t("scan.title")} action={<button className="icon-btn" aria-label={t("scan.help")} onClick={() => setHelp(true)}><CircleHelp /></button>}>
       <AnimatePresence>{help && <Onboarding onClose={() => setHelp(false)} />}</AnimatePresence>
-      <Card className="mb-5 space-y-5 p-5">
+      <Card className="mb-6 space-y-6 p-5">
         <div>
           <label className="label" htmlFor="plate">{t("scan.plate")}</label>
           <input
