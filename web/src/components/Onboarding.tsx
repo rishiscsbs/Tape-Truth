@@ -14,7 +14,7 @@ const card = (
     <rect x="72" y="77" width="11" height="11" fill="#ffb020" />
   </g>
 );
-const phone = <rect x="-13" y="-24" width="26" height="48" rx="5" fill="#0a0f1e" stroke="#6ea8ff" strokeWidth="3" />;
+const phone = <rect x="-13" y="-24" width="26" height="48" rx="5" fill="#0a0f1e" stroke="#22d3ee" strokeWidth="3" />;
 
 const ART: ReactNode[] = [
   <>{tape}{tapeWhite}<motion.g animate={{ x: [-50, 0, 0], opacity: [0, 1, 1], rotate: [-12, 0, 0] }} transition={loop}>{card}</motion.g></>,
@@ -53,7 +53,7 @@ export function Onboarding({ onClose }: { onClose: () => void }) {
           </motion.div>
         </AnimatePresence>
         <div className="mb-5 flex justify-center gap-2" aria-hidden>
-          {ART.map((_, k) => <motion.span key={k} className="h-2 rounded-full" animate={{ width: k === i ? 28 : 8, backgroundColor: k === i ? "#ff3b3b" : "#ffffff44" }} />)}
+          {ART.map((_, k) => <motion.span key={k} className="h-2 rounded-full" animate={{ width: k === i ? 28 : 8, backgroundColor: k === i ? "#ec4899" : "#ffffff44" }} />)}
         </div>
         <GlowButton autoFocus className="w-full" onClick={() => (i < 2 ? setI(i + 1) : close())}>{t(i < 2 ? "common.next" : "on.start")}</GlowButton>
       </div>

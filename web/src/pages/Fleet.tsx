@@ -47,7 +47,7 @@ export default function Fleet() {
             {groups.map((g) => {
               const on = g === current;
               return (
-                <motion.li key={g[0].plate} variants={rise} className={`flex items-center rounded-2xl border bg-night-800 ${on ? "border-[#6ea8ff] shadow-[0_0_20px_#6ea8ff44]" : "border-white/10"}`}>
+                <motion.li key={g[0].plate} variants={rise} className={`flex items-center rounded-2xl border bg-night-800 ${on ? "border-[#22d3ee] shadow-[0_0_20px_#22d3ee44]" : "border-white/10"}`}>
                   <button aria-pressed={on} onClick={() => (setPlate(g[0].plate), scrollTo({ top: 0, behavior: "smooth" }))} className="min-h-20 flex-1 p-4 text-left">
                     <span className="block text-xl font-extrabold tracking-wide">{g[0].plate}</span>
                     <span className="text-slate-400">{t("fleet.scans", { n: g.length })} · {formatDate(g[0].captured_at)}</span>

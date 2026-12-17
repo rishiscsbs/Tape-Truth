@@ -34,7 +34,7 @@ export default function Home() {
         <Lazy3D fallback={<Truck2D className="mx-auto h-full py-4" />}><HeroScene still={still} /></Lazy3D>
         {hasWebGL() && <p className="pointer-events-none absolute inset-x-0 bottom-6 text-center text-sm text-slate-300">{t("home.drag")}</p>}
       </div>
-      <h1 className="mt-2 text-4xl font-extrabold leading-tight tracking-tight">{t("home.title")}</h1>
+      <h1 className="mt-2 grad-text text-4xl font-black leading-tight tracking-tight">{t("home.title")}</h1>
       <p className="mt-3 text-lg text-slate-300">{t("home.sub")}</p>
       <GlowButton className="mt-5 w-full" onClick={() => nav("/scan")}><ScanLine />{t("home.start")}</GlowButton>
 

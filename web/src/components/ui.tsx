@@ -6,8 +6,16 @@ import { useNavigate } from "react-router-dom";
 import { t } from "../i18n";
 import type { ApiError, Verdict } from "../lib/api";
 
-export type Tone = "red" | "amber" | "green" | "blue";
-export const HEX: Record<Tone, string> = { red: "#ff3b3b", amber: "#ffb020", green: "#22e58b", blue: "#6ea8ff" };
+export type Tone = "red" | "amber" | "green" | "blue" | "brand";
+export const HEX: Record<Tone, string> = { red: "#ff3b6b", amber: "#ffb020", green: "#22e58b", blue: "#22d3ee", brand: "#ec4899" };
+/** Glossy fills: verdict colours keep their meaning, brand gets the violet→pink→orange sweep. */
+export const FILL: Record<Tone, string> = {
+  red: "linear-gradient(135deg,#ff5c8a,#ff3b6b 50%,#e11d48)",
+  amber: "linear-gradient(135deg,#ffd166,#ffb020 50%,#f97316)",
+  green: "linear-gradient(135deg,#6ef7b5,#22e58b 50%,#10b981)",
+  blue: "linear-gradient(135deg,#67e8f9,#06b6d4 50%,#7c3aed)",
+  brand: "var(--brand)",
+};
 export const TONE: Record<Verdict, Tone> = { PASS: "green", MARGINAL: "amber", FAIL: "red", RETAKE: "amber" };
 
 /** Page wrapper: entry transition, title and optional back button. */
@@ -27,7 +35,7 @@ export function Page({ title, back, action, children }: { title?: string; back?:
               <ArrowLeft />
             </button>
           )}
-          <h1 className="flex-1 text-3xl font-extrabold tracking-tight">{title}</h1>
+          <h1 className="grad-text flex-1 text-3xl font-black tracking-tight">{title}</h1>
           {action}
         </div>
       )}
@@ -60,13 +68,13 @@ export function Card({ glow, tilt, className = "", children, ...rest }: { glow?:
   );
 }
 
-export function GlowButton({ tone = "red", ghost, className = "", ...rest }: { tone?: Tone; ghost?: boolean } & HTMLMotionProps<"button">) {
+export function GlowButton({ tone = "brand", ghost, className = "", ...rest }: { tone?: Tone; ghost?: boolean } & HTMLMotionProps<"button">) {
   return (
     <motion.button
       type="button"
       whileTap={{ scale: 0.95 }}
       className={`${ghost ? "btn-ghost" : "btn"} ${className}`}
-      style={{ "--tone": HEX[tone] } as never}
+      style={{ "--tone": HEX[tone], "--fill": FILL[tone] } as never}
       {...rest}
     />
   );
@@ -148,7 +156,7 @@ export function Toasts() {
             initial={{ opacity: 0, y: -30, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className="rounded-2xl border bg-night-800 px-5 py-3 font-semibold"
+            className="rounded-2xl border bg-night-800/90 px-5 py-3 font-semibold backdrop-blur-lg"
             style={{ borderColor: HEX[m.tone], boxShadow: `0 10px 30px #000a, 0 0 24px ${HEX[m.tone]}55` }}
           >
             {m.text}

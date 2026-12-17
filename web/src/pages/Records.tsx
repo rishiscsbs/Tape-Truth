@@ -41,10 +41,10 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ r, picking, picke
         onDragStart={() => setDragged(true)} onDragEnd={end} animate={slide} transition={{ type: "spring", stiffness: 420, damping: 36 }}
         aria-pressed={picking ? picked : undefined}
         onClick={() => dragged || (picking ? onPick() : open ? settle(false) : nav(`/result/${r.id}`))}
-        className={`relative flex min-h-20 w-full items-center gap-3 rounded-2xl border bg-night-800 p-4 text-left ${picked ? "border-[#6ea8ff]" : "border-white/10"}`}
+        className={`relative flex min-h-20 w-full items-center gap-3 rounded-2xl border bg-night-800 p-4 text-left ${picked ? "border-[#22d3ee]" : "border-white/10"}`}
         style={{ touchAction: "pan-y" }}
       >
-        {picking && <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 ${picked ? "border-[#6ea8ff] bg-[#6ea8ff] text-night-950" : "border-white/40"}`}>{picked && <Check size={18} />}</span>}
+        {picking && <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 ${picked ? "border-[#22d3ee] bg-[#22d3ee] text-night-950" : "border-white/40"}`}>{picked && <Check size={18} />}</span>}
         <span className="min-w-0 flex-1">
           <span className="block text-xl font-extrabold tracking-wide">{r.plate}</span>
           <span className="block text-slate-400">{formatDate(r.captured_at)} · {t(`zone.${r.zone}`)}</span>
