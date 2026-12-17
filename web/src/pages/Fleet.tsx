@@ -40,7 +40,7 @@ export default function Fleet() {
   return (
     <Page title={t("fleet.title")}>
       {error ? <LoadError error={error} retry={reload} /> : !data ? <Skeletons /> : !current ? (
-        <Card className="p-6 text-center"><Truck size={52} className="mx-auto text-fg-3" /><p className="my-4 text-xl font-bold">{t("fleet.empty")}</p><GlowButton onClick={() => nav("/scan")}>{t("home.start")}</GlowButton></Card>
+        <Card className="p-6 text-center"><Truck className="icon-lg mx-auto text-fg-3" /><p className="my-4 text-xl font-bold">{t("fleet.empty")}</p><GlowButton onClick={() => nav("/scan")}>{t("home.start")}</GlowButton></Card>
       ) : (
         <>
           <History key={current[0].plate} records={current} />

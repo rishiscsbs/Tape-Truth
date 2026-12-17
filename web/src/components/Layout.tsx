@@ -110,7 +110,7 @@ export default function Layout() {
                   <motion.span
                     animate={isActive ? { scale: [1, 1.4, 0.9, 1.15], y: [0, -6, 1, -1], rotate: [0, -10, 6, 0] } : { scale: 1, y: 0, rotate: 0 }}
                     transition={{ duration: 0.55, ease: "easeOut" }} className="relative"
-                  ><Icon size={24} /></motion.span>
+                  ><Icon /></motion.span>
                   <span className={`relative ${isActive ? "text-fg" : "text-fg-3"}`}>{t(key)}</span>
                 </>
               )}

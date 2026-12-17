@@ -43,7 +43,7 @@ export function HeatmapCompare({ record }: { record: RecordDetail }) {
       <span className="absolute left-2 top-2 rounded-lg bg-black/70 px-2 py-1 text-sm font-bold">{t("res.map")}</span>
       <span className="absolute right-2 top-2 rounded-lg bg-black/70 px-2 py-1 text-sm font-bold">{t("res.photo")}</span>
       <motion.div aria-hidden className="pointer-events-none absolute inset-y-0 w-1 -translate-x-1/2 bg-white" style={{ left }}>
-        <span className="absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-night-950"><MoveHorizontal size={22} /></span>
+        <span className="absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-night-950"><MoveHorizontal /></span>
       </motion.div>
       <input
         type="range" min={0} max={100} value={value} aria-label={t("res.slider")}

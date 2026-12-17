@@ -35,7 +35,7 @@ export function PullToRefresh({ onRefresh, children }: { onRefresh: () => Promis
     <div {...bind()} style={{ touchAction: "pan-y" }} className="relative">
       <motion.div aria-hidden className="pointer-events-none absolute inset-x-0 -top-2 flex justify-center" style={{ opacity, y: useTransform(y, (v) => v * 0.5 - 30) }}>
         <motion.span className="grid h-11 w-11 place-items-center rounded-full border border-[var(--line)] bg-night-700 text-fg-2" style={{ scale }}>
-          <motion.span style={{ rotate }} animate={busy ? { rotate: 360 } : undefined} transition={busy ? { repeat: Infinity, duration: 0.8, ease: "linear" } : undefined}><RefreshCw size={22} /></motion.span>
+          <motion.span style={{ rotate }} animate={busy ? { rotate: 360 } : undefined} transition={busy ? { repeat: Infinity, duration: 0.8, ease: "linear" } : undefined}><RefreshCw /></motion.span>
         </motion.span>
       </motion.div>
       <motion.div style={{ y }}>{children}</motion.div>

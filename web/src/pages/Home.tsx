@@ -47,7 +47,7 @@ export default function Home() {
             <button disabled={!!busy} onClick={() => demo(kind)} className="flex w-full flex-col items-center px-2 pb-4 pt-3 font-bold disabled:opacity-60">
               <span className="relative h-20">
                 <Truck2D glow={glow} className="h-full" />
-                {busy === kind && <LoaderCircle className="absolute inset-0 m-auto animate-spin" size={36} />}
+                {busy === kind && <LoaderCircle className="absolute inset-0 m-auto animate-spin" />}
               </span>
               <span className="mt-2 text-center leading-tight" style={{ color: HEX[tone] }}>{t(`demo.${kind}`)}</span>
             </button>

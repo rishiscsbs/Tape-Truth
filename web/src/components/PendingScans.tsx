@@ -31,7 +31,7 @@ export function PendingScans() {
                   {t(q.status === "waiting" ? "q.waiting" : q.status === "retake" ? "q.retake" : "q.failed")}{q.reasons[0] && `: ${reasonText(q.reasons[0])}`}
                 </p>
               </div>
-              {q.status !== "waiting" && <button className="icon-btn" aria-label={`${t("common.delete")} ${q.plate}`} onClick={() => void discard(q.id)}><Trash2 size={20} /></button>}
+              {q.status !== "waiting" && <button className="icon-btn" aria-label={`${t("common.delete")} ${q.plate}`} onClick={() => void discard(q.id)}><Trash2  /></button>}
             </motion.li>
           ))}
         </AnimatePresence>

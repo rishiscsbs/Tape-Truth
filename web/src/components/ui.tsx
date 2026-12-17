@@ -150,7 +150,7 @@ export function LoadError({ error, retry }: { error: ApiError; retry: () => void
   return (
     <Card glow="red" className="p-5 text-center" role="alert">
       <p className="mb-4 text-lg">{errorText(error)}</p>
-      <GlowButton ghost onClick={retry}><RotateCw size={20} />{t("common.retry")}</GlowButton>
+      <GlowButton ghost onClick={retry}><RotateCw />{t("common.retry")}</GlowButton>
     </Card>
   );
 }

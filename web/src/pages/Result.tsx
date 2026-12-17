@@ -77,7 +77,7 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
 
       {r.counterfeit && (
         <motion.div role="alert" variants={rise} className="flex gap-4 rounded-3xl border border-neon/50 bg-neon/10 p-5">
-          <motion.span animate={still ? undefined : { scale: [1, 1.2, 1] }} transition={{ duration: 1.1, repeat: Infinity }}><TriangleAlert size={38} color={HEX.red} /></motion.span>
+          <motion.span animate={still ? undefined : { scale: [1, 1.2, 1] }} transition={{ duration: 1.1, repeat: Infinity }} className="text-neon"><TriangleAlert /></motion.span>
           <div><h2 className="text-xl font-extrabold">{t("res.fakeT")}</h2><p className="mt-1 text-fg">{t("res.fakeD")}</p></div>
         </motion.div>
       )}
@@ -90,7 +90,7 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
             const k = HEX[good ? "green" : rec.verdict === "MARGINAL" ? "amber" : "red"];
             return (
               <motion.li key={x.code} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.6 + i * 0.12, type: "spring" }} className="flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 font-semibold" style={{ borderColor: k + "88", background: k + "1f" }}>
-                {good ? <CircleCheck size={20} color={k} /> : <CircleAlert size={20} color={k} />}{reasonText(x)}
+                {good ? <CircleCheck className="text-fg-2" /> : <CircleAlert className="text-fg-2" />}{reasonText(x)}
               </motion.li>
             );
           })}

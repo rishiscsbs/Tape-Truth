@@ -24,6 +24,18 @@
 }
 
 @layer components {
+  /* One icon size and stroke everywhere; icons take their text colour. */
+  svg.lucide {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    stroke-width: 1.75;
+  }
+  svg.lucide.icon-lg {
+    width: 32px;
+    height: 32px;
+    stroke-width: 1.5;
+  }
   /* Card: one raised surface and a hairline. Depth comes from surface steps, not shadows. */
   .glass {
     @apply relative rounded-3xl bg-night-800;

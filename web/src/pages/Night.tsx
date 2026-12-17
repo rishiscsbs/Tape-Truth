@@ -29,7 +29,7 @@ function Status({ name, visible, distance }: { name: string; visible: number; di
   const Icon = seen ? Eye : EyeOff;
   return (
     <div className="flex-1 rounded-2xl border p-3 text-center" style={{ borderColor: c + "88", background: c + "18" }}>
-      <p className="flex items-center justify-center gap-2 font-bold"><Icon size={20} color={c} />{name}</p>
+      <p className="flex items-center justify-center gap-2 font-bold"><Icon className="text-fg-2" />{name}</p>
       <p className="mt-1 text-sm leading-snug text-fg">{t(seen ? "night.seen" : "night.unseen")}</p>
     </div>
   );

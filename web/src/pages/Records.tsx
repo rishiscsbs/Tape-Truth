@@ -46,9 +46,9 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ r, picking, picke
   return (
     <motion.li ref={ref} layout variants={rise} exit={{ opacity: 0, scale: 0.9 }} className="relative overflow-hidden rounded-2xl" data-noswipe>
       <div className="absolute inset-y-px right-px flex rounded-r-2xl" style={{ width: ACTIONS_W }} {...{ inert: open ? undefined : "" }}>
-        <button className={`${act} bg-night-700`} onClick={() => nav(`/night/${r.id}`)}><Moon size={22} />{t("night.title")}</button>
-        <button className={`${act} bg-night-600`} onClick={() => (settle(false), onCompare())}><GitCompareArrows size={22} />{t("rec.compare")}</button>
-        <button className={`${act} bg-night-700`} onClick={pdf}><FileDown size={22} />PDF</button>
+        <button className={`${act} bg-night-700`} onClick={() => nav(`/night/${r.id}`)}><Moon />{t("night.title")}</button>
+        <button className={`${act} bg-night-600`} onClick={() => (settle(false), onCompare())}><GitCompareArrows />{t("rec.compare")}</button>
+        <button className={`${act} bg-night-700`} onClick={pdf}><FileDown />PDF</button>
       </div>
       <motion.button
         drag={picking ? false : "x"} dragDirectionLock dragConstraints={{ left: -ACTIONS_W, right: 0 }} dragElastic={0.08}
@@ -82,7 +82,7 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ r, picking, picke
                 [FileDown, "PDF", () => (setMenu(false), pdf())],
               ] as const).map(([Icon, label, go]) => (
                 <motion.button key={label} variants={rise} whileTap={{ scale: 0.95 }} onClick={go} className="row flex min-h-24 flex-col items-center justify-center gap-2 font-bold">
-                  <Icon size={28} className="text-fg-2" />{label}
+                  <Icon  className="text-fg-2" />{label}
                 </motion.button>
               ))}
             </motion.div>
@@ -124,7 +124,7 @@ export default function Records() {
       <PendingScans />
       {error ? <LoadError error={error} retry={reload} /> : !data ? <Skeletons n={5} /> : !data.length ? (
         <Card className="p-6 text-center">
-          <ClipboardList size={52} className="mx-auto text-fg-3" />
+          <ClipboardList className="icon-lg mx-auto text-fg-3" />
           <p className="mt-4 text-xl font-bold">{t("rec.empty")}</p><p className="mt-1 text-fg-3">{t("rec.emptyHint")}</p>
           <GlowButton className="mt-5" onClick={() => nav("/scan")}>{t("home.start")}</GlowButton>
         </Card>
