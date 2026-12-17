@@ -44,7 +44,7 @@ export function Onboarding({ onClose }: { onClose: () => void }) {
         <AnimatePresence mode="wait">
           <motion.div key={i} initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -50 }} transition={{ duration: 0.2 }}>
             <svg viewBox="0 0 300 185" className="w-full rounded-2xl bg-night-700" aria-hidden>{ART[i]}</svg>
-            <h2 className="mt-5 text-2xl font-medium">{i + 1}. {t(`on.${i + 1}t` as Key, { d: getSettings().targetM })}</h2>
+            <h2 className="mt-5 font-display text-3xl leading-tight">{i + 1}. {t(`on.${i + 1}t` as Key, { d: getSettings().targetM })}</h2>
             <p className="mt-2 min-h-20 text-lg text-fg-2">{t(`on.${i + 1}d` as Key)}</p>
           </motion.div>
         </AnimatePresence>

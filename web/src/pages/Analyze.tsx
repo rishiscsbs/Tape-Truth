@@ -27,7 +27,7 @@ function Ring({ done }: { done: boolean }) {
         <circle cx="60" cy="60" r={R} fill="none" stroke="#ffffff1a" strokeWidth="9" />
         <motion.circle cx="60" cy="60" r={R} fill="none" stroke="#6ea8ff" strokeWidth="9" strokeLinecap="round" strokeDasharray={2 * Math.PI * R} style={{ strokeDashoffset: offset }} />
       </svg>
-      <motion.span className="absolute inset-0 grid place-items-center text-3xl font-medium tabular-nums">{label}</motion.span>
+      <motion.span className="absolute inset-0 grid place-items-center font-mono text-2xl tabular-nums">{label}</motion.span>
     </div>
   );
 }
@@ -89,7 +89,7 @@ export default function Analyze() {
         )}
       </div>
       <div className="mt-7"><Ring done={done} /></div>
-      <div className="mt-5 h-16 text-center text-xl font-medium" role="status">
+      <div className="mt-5 h-16 text-center font-display text-3xl" role="status">
         <AnimatePresence mode="wait">
           <motion.p key={step} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.24 }}>
             {t(`an.${step}` as Key)}…

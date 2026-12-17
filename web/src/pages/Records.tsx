@@ -64,7 +64,7 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ i, r, picking, pi
       >
         {picking && <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 ${picked ? "border-[#6ea8ff] bg-[#6ea8ff] text-night-950" : "border-white/40"}`}>{picked && <Check size={18} />}</span>}
         <span className="min-w-0 flex-1">
-          <span className="block text-xl font-medium tracking-wide">{r.plate}</span>
+          <span className="block font-mono text-lg font-medium tracking-wider">{r.plate}</span>
           <span className="block text-fg-3">{formatDate(r.captured_at)}<span aria-hidden className="mx-2">·</span>{t(`zone.${r.zone}`)}</span>
         </span>
         <VerdictTag verdict={r.verdict} />
@@ -73,7 +73,7 @@ const Row = forwardRef<HTMLLIElement, RowProps>(function Row({ i, r, picking, pi
         {menu && (
           <Sheet label={r.plate} onClose={() => setMenu(false)}>
             <div className="mb-4 flex items-center justify-between gap-3">
-              <h2 className="text-2xl font-medium tracking-wide">{r.plate}</h2>
+              <h2 className="font-mono text-xl font-medium tracking-wider">{r.plate}</h2>
               <VerdictTag verdict={r.verdict} />
             </div>
             <motion.div className="grid grid-cols-2 gap-3" variants={stagger} initial="hidden" animate="show">
@@ -127,7 +127,7 @@ export default function Records() {
       {error ? <LoadError error={error} retry={reload} /> : !data ? <Skeletons n={5} /> : !data.length ? (
         <Card className="p-6 text-center">
           <ClipboardList className="icon-lg mx-auto text-fg-3" />
-          <p className="mt-4 text-xl font-medium">{t("rec.empty")}</p><p className="mt-1 text-fg-3">{t("rec.emptyHint")}</p>
+          <p className="mt-4 font-display text-3xl">{t("rec.empty")}</p><p className="mt-1 text-fg-3">{t("rec.emptyHint")}</p>
           <GlowButton className="mt-5" onClick={() => nav("/scan")}>{t("home.start")}</GlowButton>
         </Card>
       ) : (

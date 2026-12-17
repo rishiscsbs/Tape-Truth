@@ -39,7 +39,7 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
         className="glass px-5 pb-6 pt-8 text-center" variants={rise} style={{ borderColor: c + "55" }}
       >
         <motion.p
-          className="mx-auto w-fit rounded-2xl border-4 px-6 pb-1 pt-2 text-4xl font-semibold"
+          className="mx-auto w-fit rounded-2xl border-4 px-6 pb-1 pt-2 font-display text-5xl uppercase leading-none"
           style={{ color: c, borderColor: c }}
           initial={still ? false : { scale: 1.15, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.36, ease: EASE, delay: 0.15 }}
@@ -51,11 +51,11 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
         ) : (
           <div className="mt-7 grid grid-cols-2 divide-x divide-[var(--line)]">
             <div className="px-2">
-              <ProgressRing value={r.ri_tape} color={c}><p className="text-4xl font-medium"><CountUp to={r.ri_tape * 100} />%</p></ProgressRing>
+              <ProgressRing value={r.ri_tape} color={c}><p className="font-display text-6xl leading-none tabular-nums"><CountUp to={r.ri_tape * 100} />%</p></ProgressRing>
               <p className="mt-2 leading-snug text-fg-2">{t("res.ri")}</p>
             </div>
             <div className="flex flex-col justify-center px-2">
-              <p className="whitespace-nowrap text-4xl font-medium"><CountUp to={r.visibility_m} format={(v) => t("res.metres", { m: Math.round(v) })} /></p>
+              <p className="whitespace-nowrap font-display text-6xl leading-none tabular-nums"><CountUp to={r.visibility_m} format={(v) => t("res.metres", { m: Math.round(v) })} /></p>
               <p className="mt-1 leading-snug text-fg-2">{t("res.visible")} ({t("common.indicative")})</p>
             </div>
           </div>
@@ -70,12 +70,12 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
       {r.counterfeit && (
         <motion.div role="alert" variants={rise} className="flex gap-4 rounded-2xl border border-neon/50 bg-neon/10 p-5">
           <span className="text-neon"><TriangleAlert /></span>
-          <div><h2 className="text-xl font-medium">{t("res.fakeT")}</h2><p className="mt-1 text-fg">{t("res.fakeD")}</p></div>
+          <div><h2 className="font-display text-3xl leading-none">{t("res.fakeT")}</h2><p className="mt-1 text-fg">{t("res.fakeD")}</p></div>
         </motion.div>
       )}
 
       <motion.section variants={rise}>
-        <h2 className="mb-3 text-xl font-medium">{t("res.why")}</h2>
+        <h2 className="mb-3 font-display text-3xl leading-none">{t("res.why")}</h2>
         <ul className="flex flex-wrap gap-2">
           {r.reasons.map((x) => {
             const good = GOOD_REASONS.has(x.code);
@@ -90,14 +90,14 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
         {r.coverage && r.ri_p10 !== null && (
           <dl className="mt-4 grid grid-cols-3 gap-3 text-center">
             {([["res.worst", `${Math.round(r.ri_p10 * 100)}%`], ["res.length", `${r.coverage.length_m.toFixed(2)} m`], ["res.gaps", r.coverage.gaps.length]] as const).map(([k, v]) => (
-              <div key={k} className="glass flex flex-col-reverse justify-end p-3"><dt className="text-sm leading-tight text-fg-2">{t(k)}</dt><dd className="text-2xl font-medium">{v}</dd></div>
+              <div key={k} className="glass flex flex-col-reverse justify-end p-3"><dt className="mt-1 font-mono text-[11px] uppercase leading-tight tracking-[0.12em] text-fg-2">{t(k)}</dt><dd className="font-mono text-xl tabular-nums">{v}</dd></div>
             ))}
           </dl>
         )}
       </motion.section>
 
       <motion.section variants={rise}>
-        <h2 className="text-xl font-medium">{t("res.map")}</h2>
+        <h2 className="font-display text-3xl leading-none">{t("res.map")}</h2>
         <p className="mb-3 text-fg-3">{t("res.mapHint")}</p>
         <HeatmapCompare record={rec} />
       </motion.section>
