@@ -17,7 +17,7 @@ export default function Retake() {
           {res.reasons.map((r) => <li key={r.code} className="rounded-2xl bg-amber/10 p-4">{reasonText(r)}</li>)}
         </ul>
       </Card>
-      <GlowButton tone="amber" className="mt-5 w-full" onClick={() => nav("/scan", { replace: true })}><Camera />{t("res.again")}</GlowButton>
+      <GlowButton className="mt-6 w-full" onClick={() => nav("/scan", { replace: true })}><Camera />{t("res.again")}</GlowButton>
     </Page>
   );
 }

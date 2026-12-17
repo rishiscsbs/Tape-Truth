@@ -36,7 +36,7 @@ export function PendingScans() {
           ))}
         </AnimatePresence>
       </ul>
-      {queue.some((q) => q.status === "waiting") && <GlowButton tone="amber" className="mt-3 w-full" disabled={busy} onClick={sync}>{busy ? <LoaderCircle className="animate-spin" /> : <CloudUpload />}{t("q.sync")}</GlowButton>}
+      {queue.some((q) => q.status === "waiting") && <GlowButton ghost className="mt-3 w-full" disabled={busy} onClick={sync}>{busy ? <LoaderCircle className="animate-spin" /> : <CloudUpload />}{t("q.sync")}</GlowButton>}
     </section>
   );
 }

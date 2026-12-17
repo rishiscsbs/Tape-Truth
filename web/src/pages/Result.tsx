@@ -113,11 +113,11 @@ function View({ rec, fresh }: { rec: RecordDetail; fresh: boolean }) {
       <motion.div variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}><FlipBadge record={rec} /></motion.div>
 
       <motion.div variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }} className="grid grid-cols-2 gap-3">
-        {fresh && <GlowButton tone="green" className="col-span-2" onClick={() => (toast(t("res.saved")), nav("/records"))}><Save />{t("res.save")}</GlowButton>}
-        {r.visibility_m !== null && <GlowButton tone="blue" className="col-span-2" onClick={() => nav(`/night/${rec.id}`)}><Moon />{t("res.night")}</GlowButton>}
+        {fresh && <GlowButton className="col-span-2" onClick={() => (toast(t("res.saved")), nav("/records"))}><Save />{t("res.save")}</GlowButton>}
+        {r.visibility_m !== null && <GlowButton ghost={fresh} className="col-span-2" onClick={() => nav(`/night/${rec.id}`)}><Moon />{t("res.night")}</GlowButton>}
         <GlowButton ghost onClick={pdf} disabled={saving}>{saving ? <LoaderCircle className="animate-spin" /> : <FileDown />}{t("res.pdf")}</GlowButton>
         <GlowButton ghost onClick={() => nav("/scan")}><ScanLine />{t("res.again")}</GlowButton>
-        <a href={verifyLink(rec.id)} target="_blank" rel="noreferrer" className="btn-ghost col-span-2"><ExternalLink />{t("res.verifyOpen")}</a>
+        <a href={verifyLink(rec.id)} target="_blank" rel="noreferrer" className="col-span-2 flex min-h-12 items-center justify-center gap-2 text-fg-2 underline-offset-4 hover:text-fg hover:underline"><ExternalLink />{t("res.verifyOpen")}</a>
       </motion.div>
       <p className="text-center text-fg-3">{t("res.note")}</p>
     </motion.div>

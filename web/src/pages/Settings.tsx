@@ -93,7 +93,7 @@ export default function SettingsPage() {
             <form onSubmit={addDevice} className="mt-4 space-y-3">
               <label className="block"><span className="label">{t("set.model")}</span><input name="model" required maxLength={80} className="field" /></label>
               <label className="block"><span className="label">{t("set.gap")}</span><input name="gap" type="number" inputMode="decimal" step="0.1" min="0.1" max="100" required className="field" /></label>
-              <GlowButton tone="green" type="submit" className="w-full">{t("set.save")}</GlowButton>
+              <GlowButton type="submit" className="w-full">{t("set.save")}</GlowButton>
             </form>
           ) : (
             <GlowButton ghost className="mt-3 w-full" onClick={() => setAdding(true)}><Plus />{t("set.addDevice")}</GlowButton>

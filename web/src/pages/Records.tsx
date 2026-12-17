@@ -154,7 +154,7 @@ export default function Records() {
       <AnimatePresence>
         {picks?.length === 2 && (
           <motion.div initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }} className="fixed inset-x-4 bottom-28 z-30 mx-auto max-w-[34rem]">
-            <GlowButton tone="blue" className="w-full" onClick={() => nav(`/compare/${picks[0]}/${picks[1]}`)}><GitCompareArrows />{t("rec.go")}</GlowButton>
+            <GlowButton className="w-full" onClick={() => nav(`/compare/${picks[0]}/${picks[1]}`)}><GitCompareArrows />{t("rec.go")}</GlowButton>
           </motion.div>
         )}
       </AnimatePresence>

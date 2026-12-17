@@ -1,45 +1,44 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ClipboardList, ScanLine, Settings, Truck, type LucideIcon } from "lucide-react";
+import { ClipboardList, House, ScanLine, Settings, Truck, type LucideIcon } from "lucide-react";
 import { useDrag } from "@use-gesture/react";
 import { Component, Suspense, useRef, type ReactNode } from "react";
-import { Link, NavLink, useLocation, useNavigate, useOutlet } from "react-router-dom";
-import { LANGS, setLang, t, useLang, type Key, type Lang } from "../i18n";
+import { Link, useLocation, useNavigate, useOutlet } from "react-router-dom";
+import { t, useLang, type Key } from "../i18n";
 import { Cursor, TapBurst } from "./FX";
 import { SmoothScroll } from "./SmoothScroll";
 import { SyncBadge } from "./SyncBadge";
 import { GlowButton, Page, Skeletons, Toasts } from "./ui";
 
+/** Red-and-white conspicuity tape: the logo mark and the active-tab marker, nowhere else. */
+const TAPE = "repeating-linear-gradient(90deg,#e5484d 0 8px,#eef0f5 8px 16px)";
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+// Bottom navigation. Scan sits in the middle as the one primary action.
 const NAV: [string, Key, LucideIcon][] = [
-  ["/scan", "nav.scan", ScanLine],
+  ["/", "nav.home", House],
   ["/records", "nav.records", ClipboardList],
+  ["/scan", "nav.scan", ScanLine],
   ["/fleet", "nav.fleet", Truck],
   ["/settings", "nav.settings", Settings],
 ];
 
-// Position of each screen in the nav order: drives slide direction.
-const RANK: Record<string, number> = { "": 0, scan: 1, analyze: 1.2, retake: 1.3, result: 1.4, night: 1.5, records: 2, compare: 2.5, fleet: 3, settings: 4 };
-const TABS = NAV.map(([to]) => to);
-const rankOf = (path: string) => RANK[path.split("/")[1] ?? ""] ?? 0;
+// Which tab each screen belongs to, so detail screens keep their tab highlighted.
+const SECTION: Record<string, string> = {
+  "": "/", scan: "/scan", analyze: "/scan", retake: "/scan",
+  records: "/records", result: "/records", night: "/records", compare: "/records",
+  fleet: "/fleet", settings: "/settings",
+};
+// Position of each screen left to right: decides which way pages slide.
+const RANK: Record<string, number> = { "": 0, records: 1, result: 1.2, compare: 1.3, night: 1.4, scan: 2, analyze: 2.1, retake: 2.2, fleet: 3, settings: 4 };
+const SWIPE_TABS = ["/", "/records", "/fleet", "/settings"]; // swiping never opens the camera
+const first = (path: string) => path.split("/")[1] ?? "";
+const rankOf = (path: string) => RANK[first(path)] ?? 0;
 
 const slide = {
   enter: (d: number) => ({ x: `${d * 40}%`, opacity: 0 }),
   center: { x: 0, opacity: 1 },
   exit: (d: number) => ({ x: `${d * -40}%`, opacity: 0 }),
 };
-
-export function LangSwitch() {
-  const lang = useLang();
-  return (
-    <select
-      aria-label={t("set.lang")}
-      value={lang}
-      onChange={(e) => setLang(e.target.value as Lang)}
-      className="min-h-11 rounded-xl border border-[var(--line)] bg-night-700 px-3 font-medium"
-    >
-      {LANGS.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
-    </select>
-  );
-}
 
 /** Keeps a failed screen (e.g. a chunk that did not download) from blanking the app. */
 class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -71,9 +70,9 @@ export default function Layout() {
     ({ last, swipe: [sx], event }) => {
       if (!last || !sx) return;
       if ((event.target as Element).closest?.("[data-noswipe],input,canvas,.leaflet-container,[role=dialog]")) return;
-      const i = TABS.indexOf("/" + (pathname.split("/")[1] ?? ""));
+      const i = SWIPE_TABS.indexOf(pathname); // only from a tab's own screen, not from details
       if (i < 0) return;
-      const next = TABS[i - sx];
+      const next = SWIPE_TABS[i - sx];
       if (next) (navigator.vibrate?.(10), nav(next));
     },
     { axis: "x", filterTaps: true, pointer: { touch: true }, swipe: { distance: 60, velocity: 0.4 } },
@@ -83,10 +82,10 @@ export default function Layout() {
       <SmoothScroll />
       <header className="mx-auto flex h-16 max-w-xl items-center justify-between gap-3 px-4">
         <Link to="/" className="flex min-h-12 items-center gap-3 text-xl font-medium">
-          <span aria-hidden className="h-4 w-10 rounded-sm" style={{ background: "repeating-linear-gradient(90deg,#e5484d 0 10px,#fff 10px 20px)" }} />
+          <span aria-hidden className="h-3 w-8 rounded-sm" style={{ background: TAPE }} />
           {t("app.title")}
         </Link>
-        <div className="flex items-center gap-2"><SyncBadge /><LangSwitch /></div>
+        <SyncBadge />
       </header>
       <div {...bind()} style={{ touchAction: "pan-y" }} className="overflow-x-clip">
       <AnimatePresence mode="wait" custom={dir.current} initial={false}>
@@ -100,22 +99,18 @@ export default function Layout() {
         </motion.div>
       </AnimatePresence>
       </div>
-      <nav className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <div className="mx-auto flex max-w-xl rounded-3xl border border-[var(--line)] bg-night-800/95 p-1 backdrop-blur">
-          {NAV.map(([to, key, Icon]) => (
-            <NavLink key={to} to={to} className="relative flex min-h-14 flex-1 flex-col items-center justify-center gap-1 rounded-2xl text-sm font-medium">
-              {({ isActive }) => (
-                <>
-                  {isActive && <motion.span layoutId="nav" className="absolute inset-0 rounded-2xl bg-night-600 shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]" transition={{ type: "spring", stiffness: 420, damping: 30 }} />}
-                  <motion.span
-                    animate={isActive ? { scale: [1, 1.4, 0.9, 1.15], y: [0, -6, 1, -1], rotate: [0, -10, 6, 0] } : { scale: 1, y: 0, rotate: 0 }}
-                    transition={{ duration: 0.55, ease: "easeOut" }} className="relative"
-                  ><Icon /></motion.span>
-                  <span className={`relative ${isActive ? "text-fg" : "text-fg-3"}`}>{t(key)}</span>
-                </>
-              )}
-            </NavLink>
-          ))}
+      <nav aria-label={t("app.title")} className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-night-800/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+        <div className="mx-auto flex max-w-xl px-2">
+          {NAV.map(([to, key, Icon]) => {
+            const active = SECTION[first(pathname)] === to;
+            return (
+              <Link key={to} to={to} aria-current={active ? "page" : undefined} className={`relative flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-sm font-medium transition-colors ${active ? "text-fg" : "text-fg-3 hover:text-fg-2"}`}>
+                {active && <motion.span layoutId="nav-tape" aria-hidden className="absolute inset-x-4 top-0 h-1 rounded-b-sm" style={{ background: TAPE }} transition={{ duration: 0.3, ease: EASE }} />}
+                {to === "/scan" ? <span className="grid h-8 w-12 place-items-center rounded-lg bg-fg text-night-900"><Icon /></span> : <span className="grid h-8 place-items-center"><Icon /></span>}
+                <span>{t(key)}</span>
+              </Link>
+            );
+          })}
         </div>
       </nav>
       <Toasts />
