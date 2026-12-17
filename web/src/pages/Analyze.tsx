@@ -82,7 +82,6 @@ export default function Analyze() {
     <Page title={t("an.title")}>
       <div className="relative h-[38dvh] overflow-hidden rounded-2xl border border-[var(--line)] bg-black">
         {photo && <img src={photo} alt="" className="h-full w-full scale-150 object-contain" />}
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(#ffffff0d_1px,transparent_1px),linear-gradient(90deg,#ffffff0d_1px,transparent_1px)] bg-[size:28px_28px]" />
         {!still && (
           <motion.div aria-hidden className="absolute inset-x-0 top-0 h-full" animate={{ y: ["-100%", "0%", "-100%"] }} transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}>
             <div className="absolute inset-x-0 bottom-0 h-px bg-accent" />
